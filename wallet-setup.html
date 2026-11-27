@@ -1,486 +1,211 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-
-<title>ENERGON — Wallet Setup</title>
-<meta name="description" content="Connect MetaMask, Bifrost, or Ledger to Flare and set up EON and Energon Cube." />
-<meta name="robots" content="index,follow" />
-<link rel="canonical" href="https://wallet.energon.app/wallet-setup.html" />
-
-<meta property="og:title" content="ENERGON — Wallet Setup" />
-<meta property="og:description" content="Connect MetaMask, Bifrost, or Ledger to Flare and set up EON and Energon Cube." />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://wallet.energon.app/wallet-setup.html" />
-
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
-
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ENERGON — Wallet Setup</title><meta name="description" content="Wallet setup guide for Energon on Flare Mainnet."><link rel="icon" href="/assets/home-v2/official-logo.png" type="image/png">
 <style>
-:root {
-  --bg:#05060b;
-  --fg:rgba(255,255,255,0.92);
-  --muted:rgba(255,255,255,0.68);
-
-  --sheetA: rgba(12,14,22,0.72);
-  --sheetB: rgba(12,14,22,0.62);
-  --stroke: rgba(255,255,255,0.08);
-  --stroke2: rgba(255,255,255,0.06);
-  --accent: rgba(80,180,255,0.35);
-  --badge: rgba(120,220,255,0.25);
-  --glow: rgba(80,180,255,0.18);
-  --radius: 18px;
+:root{color-scheme:dark;--bg:#050c16;--panel:#0d1d30;--text:#eaf2ff;--muted:#bdccdc;--cyan:#22bde9;--violet:#9563ef;--green:#40e9ae;--gold:#ffd166;--pink:#ff477d;--border:#285c84;--radius:13px}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 48% 0,#0c1a31 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}button{font:inherit;color:inherit;cursor:pointer}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #a4f4ff;outline-offset:4px}img{max-width:100%;display:block}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.1rem,4vw,3.3rem);line-height:1.08;letter-spacing:.045em}h2{font-size:1.08rem;letter-spacing:.14em;text-transform:uppercase}h3{font-size:1.3rem}p{color:var(--muted)}.wrap{width:min(1450px,calc(100% - 64px));margin:auto}.top{border-bottom:1px solid #234760;background:#050c16;position:relative;z-index:4}.nav{min-height:69px;display:flex;align-items:center;gap:24px;justify-content:space-between;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px;white-space:nowrap}.brand img{width:43px;height:43px;object-fit:contain}.brand b{display:block;letter-spacing:.22em;font-size:1.02rem}.brand small{display:block;letter-spacing:.19em;font-size:.57rem}.navlinks,.navend{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.navlinks>a,.navlinks summary{font-weight:650;cursor:pointer;white-space:nowrap}.navlinks details{position:relative}.navlinks summary{list-style:none}.navlinks summary::after{content:'⌄';margin-left:.4em;color:var(--muted)}.drop{position:absolute;top:calc(100% + 9px);left:0;min-width:205px;padding:8px;background:#0c1c2b;border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 22px #0009}.drop a{display:block;padding:8px 10px;border-radius:6px}.drop a:hover{background:#183650}.btn,.copy,.step-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #477899;border-radius:8px;padding:9px 14px;background:linear-gradient(180deg,#14324a,#0a1929);font-weight:650;white-space:normal;text-align:center}.primary{border-color:var(--cyan);box-shadow:inset 0 0 14px #009dff55,0 0 12px #009dff33;background:linear-gradient(#125395,#092a57)}.locale{font-size:.85rem;border:1px solid #345675;border-radius:8px;padding:7px 11px;color:var(--muted)}.review{padding:7px 0;text-align:center;font-size:.75rem;color:#bacbdc;border-bottom:1px solid #1c344a}.hero{display:grid;grid-template-columns:190px minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;padding:24px 0 10px}.hero-left{width:100%;mask-image:radial-gradient(ellipse at center,#000 58%,transparent 78%)}.hero-copy{border-left:1px solid var(--cyan);padding-left:22px}.eyebrow{letter-spacing:.2em;font-size:.74rem;font-weight:700;margin-bottom:6px;color:#dceeff}.subtitle{font-size:1.45rem;color:var(--text);margin:4px 0}.hero-art{width:100%;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 96%,transparent)}.flow{margin:8px 0 22px;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);border-radius:10px;background:linear-gradient(#102940,#0a1929);overflow:hidden}.flow a{padding:12px;display:flex;gap:9px;align-items:center;justify-content:center;font-weight:650;text-align:center}.flow a+a{border-left:1px solid #284258}.flow span{color:var(--cyan);font-size:1.2rem}.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:15px;flex-wrap:wrap;margin:16px 0 12px}.section-head p{font-size:.9rem}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.wallet-card{--tone:var(--cyan);min-height:116px;border:1px solid var(--tone);border-radius:var(--radius);padding:16px;display:grid;grid-template-columns:52px 1fr 22px;gap:14px;align-items:center;background:linear-gradient(125deg,#0d2636,#07111f);box-shadow:inset 0 0 20px color-mix(in srgb,var(--tone) 10%,transparent)}.wallet-card[data-wallet=bifrost]{--tone:var(--green)}.wallet-card[data-wallet=ledger]{--tone:var(--gold)}.wallet-card[aria-current=true]{box-shadow:inset 0 0 20px color-mix(in srgb,var(--tone) 22%,transparent),0 0 15px color-mix(in srgb,var(--tone) 25%,transparent)}.wallet-icon{font-size:2.1rem;text-align:center}.wallet-card h3{font-size:1.2rem}.wallet-card p{font-size:.86rem;margin-top:3px}.wallet-card .arrow{color:var(--tone);font-size:1.3rem}.tag{font-size:.65rem;letter-spacing:.06em;color:#afffe1;border:1px solid #2c9c7b;border-radius:20px;padding:3px 7px;vertical-align:middle;margin-left:6px}.info-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:14px;margin:16px 0}.panel{border:1px solid var(--border);border-radius:var(--radius);padding:16px;background:linear-gradient(135deg,#0e2338,#091421);min-width:0}.security{border-color:#c7466a;background:radial-gradient(ellipse at 100% 100%,#611a48 0,transparent 52%),linear-gradient(135deg,#2b1727,#111421)}.security h2{color:#ffbacd}.security .note{margin-top:8px}.note{padding:10px 12px;border:1px solid #3c5870;border-radius:9px;color:var(--text);background:#06132166;font-size:.92rem}.note-danger{border-color:#c7466a;background:#39162a55}.security .note-danger{padding:0;background:transparent;border:0}.network h2{color:#c6f3ff}.kv{display:grid;grid-template-columns: minmax(95px,.6fr) minmax(0,1.4fr);gap:7px 12px;margin-top:12px;align-items:center;font-size:.88rem}.kv>div:nth-child(odd){color:var(--muted)}.value{display:flex;align-items:center;gap:6px;min-width:0}code{font: .86em/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;word-break:break-word;background:#152e45;border:1px solid #36556e;border-radius:6px;padding:2px 6px;color:var(--text)}.code-green{color:#a3ffe0;border-color:#2d937b;background:#123d36}.code-yellow{color:#ffe7a7;border-color:#ad853c;background:#46371b}.copy{font-size:.72rem;padding:3px 7px;flex:none}.network-more{margin-top:12px;border-top:1px solid #2b4c66;padding-top:10px}.network-more summary{cursor:pointer;color:#93eaff;font-weight:650}.guide{margin:18px 0 22px;padding:17px;background:linear-gradient(135deg,#10233b,#091522)}.guide-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px}.guide-head p{font-size:.84rem}.guide-shell{display:grid;grid-template-columns:minmax(190px,250px) minmax(0,1fr);gap:20px;border:1px solid #285a7b;border-radius:10px;padding:14px;background:#081827}.step-nav{border-right:1px solid #2e7295;padding-right:15px;display:flex;flex-direction:column;gap:7px}.step-btn{justify-content:flex-start;text-align:left;background:transparent;border-color:transparent;padding:8px;gap:10px}.step-btn .num{border:1px solid #7d94aa;border-radius:50%;width:25px;height:25px;flex:none;display:grid;place-items:center}.step-btn[aria-current=step]{background:linear-gradient(#126397,#092d50);border-color:var(--cyan);box-shadow:0 0 10px #008fdc33}.step-btn[aria-current=step] .num{border-color:#77f4ff;color:#c5fdff}.guide-content{min-width:0;padding:5px}.guide-content .intro{font-size:.85rem;color:var(--green);letter-spacing:.13em;font-weight:700;text-transform:uppercase}.guide-content h3{font-size:1.5rem;line-height:1.25;margin-top:4px}.guide-content .wallet-guide>h3{font-size:1rem;color:var(--muted);margin:0 0 10px}.phase{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,26%);gap:12px;align-items:start;padding:8px 0 16px}.phase-text{min-width:0}.phase-art{width:100%;margin:auto;mask-image:radial-gradient(ellipse,#000 50%,transparent 76%)}.steps{padding-left:1.6em;margin:10px 0 4px}.steps li{margin:8px 0;overflow-wrap:anywhere}.steps .btn{margin:8px 5px 0 0;font-size:.84rem;padding:8px 12px}.guide-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #254760;padding-top:12px}.guide-actions .right{display:flex;gap:8px;flex-wrap:wrap}.guardian{border-color:#8b753b;background:linear-gradient(135deg,#22251f,#0b1723)}.guardian h2{color:var(--gold);margin-bottom:8px}.footer{border-top:1px solid #254760;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding:20px 0 28px;font-size:.84rem;color:var(--muted)}[hidden]{display:none!important}.js-only{display:none}.enhanced .js-only{display:flex}.enhanced .guide-shell{grid-template-columns:minmax(190px,250px) minmax(0,1fr)}.guide-shell:not(.enhanced-placeholder){min-width:0}html:not(.enhanced) .guide-shell{grid-template-columns:1fr}html:not(.enhanced) .wallet-guide{margin-bottom:20px}html:not(.enhanced) .phase-art{display:none}@media(max-width:1150px){.nav{gap:12px;padding:10px 0}.navlinks{gap:12px}.hero{grid-template-columns:130px minmax(0,1fr) minmax(0,.85fr)}.wallet-card{grid-template-columns:40px 1fr 12px;gap:8px;padding:12px}.tag{display:inline-block;margin:3px 0}.phase{grid-template-columns:minmax(0,1fr)}.phase-art{max-width:220px;margin:0 auto}}@media(max-width:800px){.wrap{width:calc(100% - 28px)}.nav{align-items:flex-start}.brand img{width:34px;height:34px}.navlinks{width:100%;order:3;gap:13px;font-size:.87rem}.navend{gap:7px}.navend .btn{font-size:.8rem;padding:7px}.drop{position:static;min-width:0;margin-top:7px}.navlinks details[open]{width:100%}.hero{grid-template-columns:84px minmax(0,1fr);gap:12px;padding:20px 0 12px}.hero-copy{padding-left:13px}.hero-art{display:none}.hero .subtitle{font-size:1.08rem}.hero p{font-size:.88rem}.flow{grid-template-columns:repeat(2,1fr)}.flow a{font-size:.8rem;padding:9px}.flow a:nth-child(3){border-left:0}.flow a:nth-child(n+3){border-top:1px solid #284258}.cards,.info-grid{grid-template-columns:1fr}.wallet-card{min-height:85px}.guide,.panel{padding:13px}.guide-shell,.enhanced .guide-shell{grid-template-columns:1fr;gap:10px;padding:9px}.step-nav{border-right:0;border-bottom:1px solid #2e7295;padding:0 0 9px;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.step-btn{font-size:.8rem;padding:6px;gap:5px}.step-btn .num{width:22px;height:22px}.phase-art{display:none}.guide-content{padding:4px}.kv{grid-template-columns: minmax(76px,.65fr) minmax(0,1.35fr);gap:8px}.copy{font-size:.65rem}.guide-actions .btn{padding:8px;font-size:.8rem}.footer{font-size:.8rem}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.phase:not(:has(.phase-art)){grid-template-columns:minmax(0,1fr)}html:not(.enhanced) .js-only{display:none!important}.footer .btn{margin:3px; font-size:.8rem;padding:6px 9px}
+/* W04: desktop density, no content or interaction changes. */
+.wrap{width:min(1532px,calc(100% - 68px));}
+body{line-height:1.4}
+.hero{grid-template-columns:150px minmax(0,1.1fr) minmax(0,1fr);gap:18px;padding:16px 0 5px}
+.hero-copy{padding-left:20px}
+.hero h1{font-size:clamp(32px,3.5vw,48px)}
+.hero .subtitle{font-size:1.25rem;margin:3px 0}
+.hero-art{max-height:155px;object-fit:contain}
+.hero-left{max-height:140px;object-fit:contain}
+.review{padding:4px 12px}
+.flow{margin:8px 0 12px}
+.flow a{padding:9px 10px}
+.section-head{margin:12px 0 8px;gap:10px}
+.wallet-card{min-height:90px;padding:10px 14px;gap:10px}
+.wallet-card p{margin-top:2px}
+.info-grid{margin:12px 0;gap:14px;align-items:start}
+.panel{padding:13px 16px}
+.security .note{margin-top:7px}
+.kv{margin-top:8px;gap:5px 8px}
+.network-more{margin-top:8px;padding-top:7px}
+#copy-status:empty{display:none}
+.guide{margin:12px 0;padding:13px 16px}
+.guide-head{margin-bottom:9px}
+.guide-shell{gap:14px;padding:11px}
+.enhanced .guide-shell{grid-template-columns:minmax(180px,220px) minmax(0,1fr)}
+.step-nav{gap:3px;padding-right:12px}
+.step-btn{padding:5px 7px;gap:8px}
+.step-btn .num{width:24px;height:24px}
+.guide-content{padding:3px}
+.guide-content .wallet-guide>h3{margin-bottom:6px}
+.phase{padding:4px 0 9px}
+.phase-art{max-height:125px;object-fit:contain}
+.steps{margin:7px 0 3px}
+.steps li{margin:6px 0}
+.steps .btn{margin-top:6px;padding:7px 11px}
+.guide-actions{padding-top:8px}
+.guide-actions .btn{padding:7px 12px}
+.guardian h2{margin-bottom:6px}
+.guardian .note{padding:8px 10px}
+.footer{padding:10px 0 12px}
+@media(min-width:1250px){
+ .network > .kv{grid-template-columns:minmax(70px,.7fr) minmax(100px,1fr) minmax(67px,.65fr) minmax(0,2.9fr);grid-template-rows:repeat(3,auto);grid-auto-flow:row;align-items:center;gap:6px 8px}
+ .network > .kv > :nth-child(1){grid-area:1/1}.network > .kv > :nth-child(2){grid-area:1/2}
+ .network > .kv > :nth-child(3){grid-area:2/1}.network > .kv > :nth-child(4){grid-area:2/2}
+ .network > .kv > :nth-child(5){grid-area:3/1}.network > .kv > :nth-child(6){grid-area:3/2}
+ .network > .kv > :nth-child(7){grid-area:1/3}.network > .kv > :nth-child(8){grid-area:1/4}
+ .network > .kv > :nth-child(9){grid-area:2/3}.network > .kv > :nth-child(10){grid-area:2/4}
+ .network > .kv > :nth-child(11){grid-area:3/3}.network > .kv > :nth-child(12){grid-area:3/4}
+ .guardian{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}.guardian h2{grid-column:1/-1;margin:0}
+}
+@media(max-width:1150px){.hero{grid-template-columns:130px minmax(0,1fr) minmax(0,.85fr)}}
+@media(max-width:800px){.wrap{width:calc(100% - 32px)}.hero{grid-template-columns:84px minmax(0,1fr);gap:12px;padding:20px 0 12px}.hero-copy{padding-left:13px}.hero .subtitle{font-size:1.08rem}.hero-art{display:none}.wallet-card{min-height:85px;padding:12px}.enhanced .guide-shell,.guide-shell{grid-template-columns:1fr;gap:10px;padding:9px}.step-nav{padding:0 0 9px}.step-btn{padding:6px;gap:5px}.phase-art{display:none}.panel{padding:13px}.guide-content{padding:4px}.kv{grid-template-columns:minmax(76px,.65fr) minmax(0,1.35fr)}.footer{padding:12px 0 20px}}
+@media(min-width:1250px){
+ .network > .kv{grid-template-columns: minmax(65px, .65fr) minmax(145px,1.3fr) minmax(65px,.6fr) minmax(0,3fr);gap:4px 7px}
+ .network > .kv code{padding:1px 5px}
+ .network > .kv .copy{padding:2px 5px}
+ .enhanced .guide-shell{grid-template-columns:minmax(210px,240px) minmax(0,1fr)}
+ .step-btn{line-height:1.25;padding:4px 7px}
+ .step-nav{gap:2px}
+ .guide-content .wallet-guide>h3{margin-bottom:3px}
+ .guide-content h3{margin-top:2px}
+ .guide-head{margin-bottom:7px}
+ .guide-content #guide-status{margin-top:5px!important}
+ .section-head{margin:9px 0 7px}
+ .panel h2,.section-head h2{font-size:15px}
+ .hero{padding:12px 0 4px}
+ .hero-art{max-height:142px}
+ .hero-left{max-height:130px}
+ .wallet-card{min-height:84px}
+ .guardian .note{padding:7px 9px}
 }
 
-html { scroll-behavior: smooth; }
-html, body { height: 100%; }
 
-body{
-  margin:0;
-  color:var(--fg);
-  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
-  letter-spacing:0.2px;
+/* W05: seamless hero and distraction-free setup stages. */
+.hero{position:relative;isolation:isolate;overflow:hidden;grid-template-columns:150px minmax(0,1fr) minmax(0,.82fr);align-items:center}
+.hero-left,.hero-copy{position:relative;z-index:1}
+.hero-copy{max-width:660px}
+.hero-art{position:absolute;z-index:-1;right:0;top:50%;transform:translateY(-50%);width:54%;height:auto;max-height:none;object-fit:contain;object-position:right center;pointer-events:none;mix-blend-mode:screen;mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 92%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 12%,#000 85%,transparent 100%);mask-composite:intersect}
+.hero-copy{text-shadow:0 1px 5px #050c16}
+.phase{grid-template-columns:minmax(0,1fr);gap:0}
+@media(max-width:1150px){.hero{grid-template-columns:130px minmax(0,1fr) minmax(0,.68fr)}.hero-art{width:51%;opacity:.85}}
+@media(max-width:800px){.hero{grid-template-columns:84px minmax(0,1fr)}.hero-art{display:none}.hero-copy{background:none;text-shadow:none}}
 
-  background:
-    radial-gradient(circle at 30% 10%, rgba(27,42,90,0.95) 0%, rgba(5,6,11,1) 55%, #000 100%);
-  background-attachment: fixed;
-
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
-.wrap{
-  max-width: 920px;
-  margin: 0 auto;
-  padding: 48px 18px 72px;
-}
-
-/* Single continuous sheet (no split bands) */
-.sheet{
-  background: linear-gradient(180deg, var(--sheetA) 0%, var(--sheetB) 100%);
-  border:1px solid var(--stroke);
-  border-radius: var(--radius);
-  box-shadow: 0 18px 48px rgba(0,0,0,0.35);
-  overflow:hidden;
-  backdrop-filter: blur(10px);
-  transform: translateZ(0);
-}
-
-.inner{
-  padding: 28px;
-  position: relative;
-}
-.inner:before{
-  content:"";
-  position:absolute;
-  inset:-140px -140px auto auto;
-  width:280px;
-  height:280px;
-  background: radial-gradient(circle, var(--glow) 0%, rgba(0,0,0,0) 65%);
-  filter: blur(8px);
-  pointer-events:none;
-}
-
-a{ color: var(--fg); text-decoration:none; }
-
-.btn{
-  display:inline-block;
-  padding:9px 14px;
-  border-radius:999px;
-  border:1px solid var(--stroke2);
-  background:rgba(255,255,255,0.07);
-  font-size:13px;
-  font-weight:650;
-  margin-right:8px;
-  margin-bottom:8px;
-  transition: transform .08s ease, border-color .12s ease, background .12s ease;
-}
-.btn:hover{
-  transform: translateY(-1px);
-  border-color: var(--accent);
-  background: rgba(255,255,255,0.09);
-}
-
-h1{
-  margin: 0;
-  font-size:36px;
-  letter-spacing:2px;
-  position:relative;
-  z-index:1;
-}
-h2{
-  margin:6px 0 18px;
-  font-size:14px;
-  color:var(--muted);
-  letter-spacing:1.2px;
-  text-transform:uppercase;
-  position:relative;
-  z-index:1;
-}
-h3{
-  margin-top: 30px;
-  font-size:18px;
-  letter-spacing:0.6px;
-  position:relative;
-  z-index:1;
-}
-p{
-  line-height:1.6;
-  font-size:15px;
-  color:rgba(255,255,255,0.86);
-  position:relative;
-  z-index:1;
-}
-
-.kv{
-  display:grid;
-  grid-template-columns: 170px 1fr;
-  gap:8px 12px;
-  margin:18px 0;
-  position:relative;
-  z-index:1;
-}
-
-code{
-  background: rgba(255,255,255,0.06);
-  border:1px solid rgba(255,255,255,0.12);
-  padding:3px 6px;
-  border-radius:8px;
-  word-break: break-all;
-  color:#ffffff;
-}
-
-/* === SPECIAL CODE COLORS === */
-.code-green{
-  background: rgba(0,255,140,0.10);
-  border:1px solid rgba(0,255,140,0.35);
-  color:#ffffff;
-}
-
-.code-yellow{
-  background: rgba(255,200,0,0.12);
-  border:1px solid rgba(255,200,0,0.45);
-  color:#ffffff;
-}
-
-.note-danger{
-  background: rgba(255,60,60,0.08);
-  border:1px solid rgba(255,60,60,0.45);
-  color:#ffffff;
-  animation: dangerPulse 2.5s ease-in-out infinite;
-}
-
-@keyframes dangerPulse {
-  0%   { box-shadow: 0 0 0 1px rgba(255,80,80,0.25), 0 0 12px rgba(255,60,60,0.15); }
-  50%  { box-shadow: 0 0 0 1px rgba(255,80,80,0.45), 0 0 22px rgba(255,60,60,0.35); }
-  100% { box-shadow: 0 0 0 1px rgba(255,80,80,0.25), 0 0 12px rgba(255,60,60,0.15); }
-}
-
-.steps{
-  margin: 14px 0;
-  padding-left: 18px;
-  position:relative;
-  z-index:1;
-}
-.steps li{ margin-bottom: 14px; }
-
-.note{
-  margin:14px 0;
-  padding:12px 14px;
-  border:1px solid rgba(255,255,255,0.12);
-  background: rgba(0,0,0,0.14);
-  border-radius:12px;
-  font-size:13.5px;
-  color: rgba(255,255,255,0.8);
-  position:relative;
-  z-index:1;
-}
-
-/* Wallet chooser */
-.wallet-chooser{
-  display:grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
-  gap:14px;
-  margin: 22px 0 28px;
-  position:relative;
-  z-index:1;
-}
-.wallet-card{
-  position:relative;
-  border:1px solid var(--stroke2);
-  background: rgba(0,0,0,0.14);
-  border-radius:14px;
-  padding:18px 14px;
-  text-align:center;
-  transition: transform .12s ease, border-color .12s ease, background .12s ease;
-}
-.wallet-card:hover{
-  transform: translateY(-2px);
-  border-color: var(--accent);
-  background: rgba(0,0,0,0.18);
-}
-.wallet-icon{ font-size:34px; margin-bottom:10px; }
-.wallet-title{ font-weight:700; letter-spacing:.6px; }
-.wallet-sub{ font-size:13px; color: var(--muted); }
-.badge{
-  position:absolute;
-  top:10px;
-  right:10px;
-  padding:4px 8px;
-  font-size:11px;
-  font-weight:700;
-  border-radius:999px;
-  background: var(--badge);
-  border:1px solid var(--accent);
-  letter-spacing:.6px;
-}
-
-.sep{
-  height: 18px;
-  margin: 26px 0 18px;
-  border: 0;
-  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.10), rgba(255,255,255,0));
-  border-radius: 999px;
-  opacity: 0.55;
-}
-
-.footer{
-  margin-top:32px;
-  text-align:center;
-  font-size:12px;
-  color: rgba(255,255,255,0.55);
-  position:relative;
-  z-index:1;
-}
-</style>
-</head>
-
-<body>
-<div class="wrap">
-  <div class="sheet">
-    <div class="inner">
-
-      <a class="btn" href="https://energon.app/">← Back</a>
-      <a class="btn" target="_blank" rel="noreferrer" href="https://mint.energon.app/mint">Mint Site</a>
-      <a class="btn" target="_blank" rel="noreferrer" href="https://flare-explorer.flare.network/address/0x9458Cbb2e7DafFE6b3cf4d6F2AC75f2d2e0F7d79">EON Explorer</a>
-      <a class="btn" target="_blank" rel="noreferrer" href="https://flare-explorer.flare.network/token/0x30e1076bDf2B123B54486C2721125388af2d2061">CUBE Explorer</a>
-
-      <h1>WALLET SETUP</h1>
-      <h2>Flare Mainnet · Start Here</h2>
-
-      <p>
-        This guide walks you from wallet installation through your first verified
-        Energon Cube. <strong>Bifrost is the recommended mobile wallet</strong>,
-        followed by MetaMask. Ledger is available for users who prefer hardware-wallet signing.
-      </p>
-
-      <div class="note note-danger">
+</style></head><body>
+<header class="top"><nav class="nav wrap" aria-label="Main navigation"><a class="brand" href="https://energon.app/"><img src="/assets/home-v2/official-logo.png" alt=""><span><b>ENERGON</b><small>DETERMINISTIC PROTOCOL</small></span></a><div class="navlinks"><a href="https://energon.app/">Home</a><details><summary>Protocol</summary><div class="drop"><a href="https://energon.app/#protocol">Protocol overview</a><a href="https://why.energon.app/why-1-cube.html">Why One Cube</a><a href="https://flare-explorer.flare.network/address/0x9458Cbb2e7DafFE6b3cf4d6F2AC75f2d2e0F7d79">EON Explorer</a><a href="https://flare-explorer.flare.network/token/0x30e1076bDf2B123B54486C2721125388af2d2061">Cube Explorer</a></div></details><details><summary>Ecosystem</summary><div class="drop"><a href="https://mint.energon.app/mint">Energon Cube</a><a href="https://mint.energon.app/evault">EMP / EVault</a><a href="https://github.com/EnergonGrid/Energon-Project-Adapter">Energon Network</a><a href="https://earth.energon.app">E.A.R.T.H.</a><a href="https://dashboard.energon.app/dashboard">Main dashboard</a><a href="https://observer.energon.app/observer">Observer</a></div></details><details><summary>Resources</summary><div class="drop"><a href="#wallets" aria-current="page">Wallet Setup</a><a href="https://docs.energon.app/docs/energon-whitepaper.pdf">Whitepaper</a><a href="https://docs.energon.app/docs/energon-emp.pdf">EMP reference</a><a href="https://energon.app/#documentation">All documentation</a></div></details><details><summary>Community</summary><div class="drop"><a href="https://guardian.energon.app/guardian.html">Guardian Chronicle</a><a href="https://x.com/EnergonProtocol">X - @EnergonProtocol</a><a href="https://discord.gg/9fP8sr55Zw">Discord - EnergonGrid</a></div></details></div><div class="navend"><label class="locale" style="display:inline-flex;align-items:center;gap:5px"><span aria-hidden="true">&#9678;</span><select id="wallet-language" aria-label="Page language" style="color:inherit;background:#07101d;border:0;font:inherit;max-width:82px"><option value="en">EN</option><option value="es">ES</option><option value="pt-BR">PT-BR</option><option value="fr">FR</option><option value="id">ID</option><option value="ja">JA</option><option value="zh-CN">&#20013;&#25991;</option></select></label><a class="btn primary" href="https://energon.app/#ecosystem">Enter Energon →</a></div></nav></header>
+<div class="review">SETUP GUIDE · Instructions only. No wallet connection or transactions on this page.</div>
+<main class="wrap"><section class="hero" aria-labelledby="page-title"><img class="hero-left" src="/assets/wallet-v2/wallet-emblem.webp" alt=""><div class="hero-copy"><div class="eyebrow">SETUP &amp; ONBOARDING</div><h1 id="page-title">WALLET SETUP</h1><p class="subtitle">Flare Mainnet · Start Here</p><p>Get your wallet ready for Energon. Install a supported wallet, connect to Flare Mainnet, fund it with FLR, and mint your first Energon Cube.</p></div><img class="hero-art" src="/assets/wallet-v2/hero-network.webp" alt=""></section>
+<div class="flow" aria-label="Setup overview"><a href="#guide" data-phase="0"><span>↓</span> Install a Wallet</a><a href="#guide" data-phase="2"><span>◎</span> Select Flare</a><a href="#guide" data-phase="3"><span>◉</span> Fund with FLR</a><a href="https://mint.energon.app/mint"><span style="color:var(--violet)">◇</span> Mint an Energon Cube</a></div>
+<section id="wallets" aria-labelledby="choose-title"><div class="section-head"><h2 id="choose-title">Choose your setup method</h2><p>Bifrost is the recommended mobile wallet. Choose the method that fits your device.</p></div><div class="cards"><a class="wallet-card" data-wallet="bifrost" href="#bifrost"><span class="wallet-icon" aria-hidden="true">❄️</span><div><h3>Bifrost <span class="tag">RECOMMENDED</span></h3><p>Mobile · Flare Support</p><p>Mobile wallet with Flare support.</p></div><span class="arrow" aria-hidden="true">→</span></a><a class="wallet-card" data-wallet="metamask" href="#metamask"><span class="wallet-icon" aria-hidden="true">🦊</span><div><h3>MetaMask</h3><p>Browser &amp; Mobile</p><p>Browser extension or mobile wallet.</p></div><span class="arrow" aria-hidden="true">→</span></a><a class="wallet-card" data-wallet="ledger" href="#ledger"><span class="wallet-icon" aria-hidden="true">🔐</span><div><h3>Ledger</h3><p>Hardware Wallet</p><p>Hardware signing with MetaMask.</p></div><span class="arrow" aria-hidden="true">→</span></a></div></section>
+<div class="info-grid"><section class="panel security" aria-labelledby="security-title"><h2 id="security-title">◇ Security First</h2><div class="note note-danger">
         <strong>Before You Begin:</strong>
         Install wallets only from their official website or official app-store listing.
         Write your recovery phrase down and keep it offline. Never send it to anyone,
         never enter it into Energon, and never type it into any website.
-      </div>
-
-      <div class="note">
+      </div><div class="note note-danger">
+        <strong>Security:</strong> Always verify the mint URL is exactly
+        <code class="code-green">https://mint.energon.app/mint</code>.
+        Energon will never ask for your recovery phrase or private key.
+      </div></section><section class="panel network" aria-labelledby="network-title"><h2 id="network-title">◎ Flare Mainnet — Network Details</h2><div class="kv"><div>Network</div><div class="value"><code>Flare Mainnet</code><button type="button" class="copy js-only" aria-label="Copy Network">Copy</button></div><div>Chain ID</div><div class="value"><code>14</code><button type="button" class="copy js-only" aria-label="Copy Chain ID">Copy</button></div><div>Currency Symbol</div><div class="value"><code>FLR</code><button type="button" class="copy js-only" aria-label="Copy Currency Symbol">Copy</button></div><div>RPC URL</div><div class="value"><code>https://flare-api.flare.network/ext/C/rpc</code><button type="button" class="copy js-only" aria-label="Copy RPC URL">Copy</button></div><div>Explorer</div><div class="value"><code>https://flare-explorer.flare.network</code><button type="button" class="copy js-only" aria-label="Copy Explorer">Copy</button></div><div>Mint URL</div><div class="value"><code class="code-green">https://mint.energon.app/mint</code><button type="button" class="copy js-only" aria-label="Copy Mint URL">Copy</button></div></div><details class="network-more"><summary>Public EON and Energon Cube contract details</summary><div class="kv"><div>EON Token</div><div class="value"><code class="code-yellow">0x9458Cbb2e7DafFE6b3cf4d6F2AC75f2d2e0F7d79</code><button type="button" class="copy js-only" aria-label="Copy EON Token">Copy</button></div><div>EON Symbol</div><div class="value"><code>EON</code><button type="button" class="copy js-only" aria-label="Copy EON Symbol">Copy</button></div><div>EON Decimals</div><div class="value"><code>18</code><button type="button" class="copy js-only" aria-label="Copy EON Decimals">Copy</button></div><div>Energon Cube</div><div class="value"><code>0x30e1076bDf2B123B54486C2721125388af2d2061</code><button type="button" class="copy js-only" aria-label="Copy Energon Cube">Copy</button></div></div></details><p id="copy-status" role="status" aria-live="polite" style="font-size:.8rem;margin-top:6px"></p></section></div>
+<section class="panel guide" id="guide" aria-labelledby="guide-title"><div class="guide-head"><h2 id="guide-title">Guided setup journey</h2><p>Wallet-specific instructions · Navigation only, no on-chain verification</p></div><div class="guide-shell"><nav class="step-nav js-only" aria-label="Setup stages"><button type="button" class="step-btn" data-stage="0"><span class="num">1</span>Install Wallet</button><button type="button" class="step-btn" data-stage="1"><span class="num">2</span>Set Up &amp; Secure</button><button type="button" class="step-btn" data-stage="2"><span class="num">3</span>Select Flare Network</button><button type="button" class="step-btn" data-stage="3"><span class="num">4</span>Fund with FLR</button><button type="button" class="step-btn" data-stage="4"><span class="num">5</span>Add EON (if needed)</button><button type="button" class="step-btn" data-stage="5"><span class="num">6</span>Connect, Mint &amp; Verify</button></nav><div class="guide-content"><article class="wallet-guide" id="bifrost"><h3>Option A — Bifrost Wallet · Recommended</h3><section class="phase" data-stage="0"><div class="phase-text"><p class="intro">Step 1 of 6</p><h3>Install Wallet</h3><ol class="steps" start="1"><li>
+          Install Bifrost Wallet from the official app-store listing and create a new wallet,
+          or import a wallet you already control.
+          <br>
+          <a class="btn" rel="noreferrer"
+            href="https://apps.apple.com/us/app/bifrost-wallet/id1577198351">
+            iOS App Store
+          </a>
+          <a class="btn" rel="noreferrer"
+            href="https://play.google.com/store/apps/details?id=com.bifrostwallet.app">
+            Android / Google Play
+          </a>
+        </li></ol></div></section><section class="phase" data-stage="1"><div class="phase-text"><p class="intro">Step 2 of 6</p><h3>Set Up &amp; Secure</h3><ol class="steps" start="2"><li>
+          If creating a new wallet, write the recovery phrase down and store it securely offline.
+          Complete Bifrost's backup/verification process before funding the wallet.
+        </li><li>
+          Open Bifrost and make sure you are using the account you intend to use for Energon.
+        </li></ol></div></section><section class="phase" data-stage="2"><div class="phase-text"><p class="intro">Step 3 of 6</p><h3>Select Flare Network</h3><ol class="steps" start="4"><li>
+          Select <strong>Flare</strong> / <strong>Flare Mainnet</strong>.
+        </li></ol></div></section><section class="phase" data-stage="3"><div class="phase-text"><p class="intro">Step 4 of 6</p><h3>Fund with FLR</h3><div class="note">
         <strong>Funding:</strong> You need <strong>FLR on Flare Mainnet</strong> for network fees
         and the mint transaction. When withdrawing FLR from an exchange, confirm that the withdrawal
         network is <strong>Flare</strong>. For a first transfer, consider sending a small test amount
         before transferring the rest.
-      </div>
-
-      <div class="wallet-chooser">
-        <a href="#bifrost" class="wallet-card">
-          <div class="badge">RECOMMENDED</div>
-          <div class="wallet-icon">❄️</div>
-          <div class="wallet-title">Bifrost</div>
-          <div class="wallet-sub">Mobile · Flare Support</div>
-        </a>
-
-        <a href="#metamask" class="wallet-card">
-          <div class="wallet-icon">🦊</div>
-          <div class="wallet-title">MetaMask</div>
-          <div class="wallet-sub">Browser & Mobile</div>
-        </a>
-
-        <a href="#ledger" class="wallet-card">
-          <div class="wallet-icon">🔐</div>
-          <div class="wallet-title">Ledger</div>
-          <div class="wallet-sub">Hardware Wallet</div>
-        </a>
-      </div>
-
-      <h3>Official Energon / Flare Details</h3>
-      <div class="kv">
-        <div>Network</div><div>Flare Mainnet</div>
-        <div>Chain ID</div><div><code>14</code></div>
-        <div>Currency Symbol</div><div><code>FLR</code></div>
-        <div>RPC URL</div><div><code>https://flare-api.flare.network/ext/C/rpc</code></div>
-        <div>Explorer</div><div><code>https://flare-explorer.flare.network</code></div>
-        <div>Mint URL</div><div><code class="code-green">https://mint.energon.app/mint</code></div>
-        <div>EON Token</div><div><code class="code-yellow">0x9458Cbb2e7DafFE6b3cf4d6F2AC75f2d2e0F7d79</code></div>
-        <div>EON Symbol</div><div><code>EON</code></div>
-        <div>EON Decimals</div><div><code>18</code></div>
-        <div>Energon Cube</div><div><code>0x30e1076bDf2B123B54486C2721125388af2d2061</code></div>
-      </div>
-
-      <div class="note note-danger">
-        <strong>Security:</strong> Always verify the mint URL is exactly
-        <code class="code-green">https://mint.energon.app/mint</code>.
-        Energon will never ask for your recovery phrase or private key.
-      </div>
-
-      <div class="note">
-        <strong>Guardian Rule:</strong>
-        Zero cubes = <strong>SILENT</strong>.
-        Exactly one cube = <strong>COHERENT</strong>.
-        Two or more cubes = <strong>FRACTURED</strong>.
-        If this wallet already owns one Energon Cube, do not mint another into the same wallet.
-      </div>
-
-      <div class="sep" aria-hidden="true"></div>
-
-      <h3 id="bifrost">Option A — Bifrost Wallet · Recommended</h3>
-      <ol class="steps">
-        <li>
-          Install Bifrost Wallet from the official app-store listing and create a new wallet,
-          or import a wallet you already control.
-          <br>
-          <a class="btn" target="_blank" rel="noreferrer"
-            href="https://apps.apple.com/us/app/bifrost-wallet/id1577198351">
-            iOS App Store
-          </a>
-          <a class="btn" target="_blank" rel="noreferrer"
-            href="https://play.google.com/store/apps/details?id=com.bifrostwallet.app">
-            Android / Google Play
-          </a>
-        </li>
-
-        <li>
-          If creating a new wallet, write the recovery phrase down and store it securely offline.
-          Complete Bifrost's backup/verification process before funding the wallet.
-        </li>
-
-        <li>
-          Open Bifrost and make sure you are using the account you intend to use for Energon.
-        </li>
-
-        <li>
-          Select <strong>Flare</strong> / <strong>Flare Mainnet</strong>.
-        </li>
-
-        <li>
+      </div><ol class="steps" start="5"><li>
           Tap <strong>Receive</strong> and copy your Flare address. Confirm the address carefully
           before sending funds to it.
-        </li>
-
-        <li>
+        </li><li>
           <strong>Fund with FLR:</strong> Send or withdraw <strong>FLR using the Flare network</strong>
           to that address. If this is your first transfer, consider sending a small test amount first.
-        </li>
-
-        <li>
+        </li><li>
           Wait for the FLR balance to appear before continuing.
-        </li>
-
-        <li>
+        </li></ol></div></section><section class="phase" data-stage="4"><div class="phase-text"><p class="intro">Step 5 of 6</p><h3>Add EON (if needed)</h3><ol class="steps" start="8"><li>
           <strong>Add EON if it is not already visible:</strong>
           open <strong>Receive</strong>, search for <strong>Energon</strong> or <strong>EON</strong>,
           then choose <strong>Add Custom Token</strong> if needed. Select <strong>Flare</strong> and paste:
           <br><code class="code-yellow">0x9458Cbb2e7DafFE6b3cf4d6F2AC75f2d2e0F7d79</code><br>
           Verify the token shows <strong>EON</strong> before adding it.
-        </li>
-
-        <li>
+        </li></ol></div></section><section class="phase" data-stage="5"><div class="phase-text"><p class="intro">Step 6 of 6</p><h3>Connect, Mint &amp; Verify</h3><div class="note note-danger">
+        <strong>Security:</strong> Always verify the mint URL is exactly
+        <code class="code-green">https://mint.energon.app/mint</code>.
+        Energon will never ask for your recovery phrase or private key.
+      </div><div class="note">
+        <strong>Guardian Rule:</strong>
+        Zero cubes = <strong>SILENT</strong>.
+        Exactly one cube = <strong>COHERENT</strong>.
+        Two or more cubes = <strong>FRACTURED</strong>.
+        If this wallet already owns one Energon Cube, do not mint another into the same wallet.
+      </div><ol class="steps" start="9"><li>
           Open Bifrost's built-in <strong>Web3 browser</strong>.
-        </li>
-
-        <li>
+        </li><li>
           Enter the official Energon mint URL:
           <br><code class="code-green">https://mint.energon.app/mint</code>
-        </li>
-
-        <li>
+        </li><li>
           Verify the URL before connecting. Tap <strong>Connect Wallet</strong> on the Energon dApp
           and approve the connection request inside Bifrost.
-        </li>
-
-        <li>
+        </li><li>
           Make sure the connected account is the same address you funded and that the selected
           network is <strong>Flare</strong>.
-        </li>
-
-        <li>
+        </li><li>
           Before minting, confirm this wallet does <strong>not</strong> already hold an Energon Cube.
           If it already holds one, stop here.
-        </li>
-
-        <li>
+        </li><li>
           Follow the Energon dApp instructions to mint <strong>one Energon Cube</strong>.
-        </li>
-
-        <li>
+        </li><li>
           Review the transaction details in Bifrost, confirm you are signing on Flare,
           and approve the transaction.
-        </li>
-
-        <li>
+        </li><li>
           Wait for the transaction to confirm. Do not submit a second mint simply because
           the wallet display is slow to update.
-        </li>
-
-        <li>
+        </li><li>
           If the wallet display has not updated, use Flare Explorer to inspect the confirmed
           mint transaction and on-chain Cube activity:
           <br>
-          <a class="btn" target="_blank" rel="noreferrer"
+          <a class="btn" rel="noreferrer"
             href="https://flare-explorer.flare.network/token/0x30e1076bDf2B123B54486C2721125388af2d2061">
             Open CUBE on Explorer
           </a>
-        </li>
-
-        <li>
+        </li><li>
           Confirm that EON is visible in your wallet. If the token is not displayed automatically,
           use the EON contract address above to add it manually.
-        </li>
-
-        <li>
+        </li><li>
           Return to Energon and reconnect the same wallet. The intended Guardian state is
           <strong>COHERENT — exactly one Energon Cube</strong>.
-        </li>
-      </ol>
-
-      <div class="sep" aria-hidden="true"></div>
-
-      <h3 id="metamask">Option B — MetaMask</h3>
-      <ol class="steps">
-        <li>
+        </li></ol></div></section></article><article class="wallet-guide" id="metamask"><h3>Option B — MetaMask</h3><section class="phase" data-stage="0"><div class="phase-text"><p class="intro">Step 1 of 6</p><h3>Install Wallet</h3><ol class="steps" start="1"><li>
           Install MetaMask from the official MetaMask source or official app-store listing,
           then create or import your wallet.
           <br>
-          <a class="btn" target="_blank" rel="noreferrer"
+          <a class="btn" rel="noreferrer"
             href="https://metamask.io/download/">
             Desktop / Browser Extension
           </a>
-          <a class="btn" target="_blank" rel="noreferrer"
+          <a class="btn" rel="noreferrer"
             href="https://apps.apple.com/us/app/metamask-blockchain-wallet/id1438144202">
             iOS App Store
           </a>
-          <a class="btn" target="_blank" rel="noreferrer"
+          <a class="btn" rel="noreferrer"
             href="https://play.google.com/store/apps/details?id=io.metamask">
             Android / Google Play
           </a>
-        </li>
-
-        <li>
+        </li></ol></div></section><section class="phase" data-stage="1"><div class="phase-text"><p class="intro">Step 2 of 6</p><h3>Set Up &amp; Secure</h3><ol class="steps" start="2"><li>
           If creating a new wallet, write the recovery phrase down and store it securely offline.
           Complete MetaMask's backup/verification steps before funding the wallet.
-        </li>
-
-        <li>
+        </li></ol></div></section><section class="phase" data-stage="2"><div class="phase-text"><p class="intro">Step 3 of 6</p><h3>Select Flare Network</h3><ol class="steps" start="3"><li>
           Open the network selector. If <strong>Flare</strong> is available, add/select it.
           Otherwise choose <strong>Add a custom network</strong> and enter:
           <br><br>
@@ -489,98 +214,74 @@ code{
           Chain ID: <code>14</code><br>
           Currency symbol: <code>FLR</code><br>
           Block explorer: <code>https://flare-explorer.flare.network</code>
-        </li>
-
-        <li>
+        </li><li>
           Switch MetaMask to <strong>Flare Mainnet</strong>.
-        </li>
-
-        <li>
+        </li></ol></div></section><section class="phase" data-stage="3"><div class="phase-text"><p class="intro">Step 4 of 6</p><h3>Fund with FLR</h3><div class="note">
+        <strong>Funding:</strong> You need <strong>FLR on Flare Mainnet</strong> for network fees
+        and the mint transaction. When withdrawing FLR from an exchange, confirm that the withdrawal
+        network is <strong>Flare</strong>. For a first transfer, consider sending a small test amount
+        before transferring the rest.
+      </div><ol class="steps" start="5"><li>
           Select the MetaMask account you intend to use for Energon and copy its receive address.
-        </li>
-
-        <li>
+        </li><li>
           <strong>Fund with FLR:</strong> Send or withdraw <strong>FLR using the Flare network</strong>
           to that address. If this is your first transfer, consider sending a small test amount first.
-        </li>
-
-        <li>
+        </li><li>
           Wait for the FLR balance to appear before continuing.
-        </li>
-
-        <li>
+        </li></ol></div></section><section class="phase" data-stage="4"><div class="phase-text"><p class="intro">Step 5 of 6</p><h3>Add EON (if needed)</h3><ol class="steps" start="8"><li>
           <strong>Add EON:</strong> use MetaMask's token import / custom token option and paste:
           <br><code class="code-yellow">0x9458Cbb2e7DafFE6b3cf4d6F2AC75f2d2e0F7d79</code><br>
           Verify <strong>EON</strong> and <strong>18 decimals</strong> if MetaMask displays those fields,
           then import the token.
-        </li>
-
-        <li>
+        </li></ol></div></section><section class="phase" data-stage="5"><div class="phase-text"><p class="intro">Step 6 of 6</p><h3>Connect, Mint &amp; Verify</h3><div class="note note-danger">
+        <strong>Security:</strong> Always verify the mint URL is exactly
+        <code class="code-green">https://mint.energon.app/mint</code>.
+        Energon will never ask for your recovery phrase or private key.
+      </div><div class="note">
+        <strong>Guardian Rule:</strong>
+        Zero cubes = <strong>SILENT</strong>.
+        Exactly one cube = <strong>COHERENT</strong>.
+        Two or more cubes = <strong>FRACTURED</strong>.
+        If this wallet already owns one Energon Cube, do not mint another into the same wallet.
+      </div><ol class="steps" start="9"><li>
           On MetaMask Mobile, open the built-in browser. On desktop, open the Energon mint site
           in the browser where the MetaMask extension is installed.
-        </li>
-
-        <li>
+        </li><li>
           Navigate to:
           <br><code class="code-green">https://mint.energon.app/mint</code>
-        </li>
-
-        <li>
+        </li><li>
           Verify the URL, then tap/click <strong>Connect Wallet</strong> and approve the connection.
-        </li>
-
-        <li>
+        </li><li>
           Confirm that MetaMask is connected with the correct account and
           <strong>Flare Mainnet</strong>.
-        </li>
-
-        <li>
+        </li><li>
           Before minting, confirm this wallet does <strong>not</strong> already hold an Energon Cube.
           If it already holds one, stop here.
-        </li>
-
-        <li>
+        </li><li>
           Follow the Energon dApp instructions to mint <strong>one Energon Cube</strong>.
-        </li>
-
-        <li>
+        </li><li>
           Review the transaction details carefully, confirm the network is Flare, and approve it.
-        </li>
-
-        <li>
+        </li><li>
           Wait for confirmation. Do not submit another mint merely because the NFT display has
           not refreshed yet.
-        </li>
-
-        <li>
+        </li><li>
           If the wallet display has not updated, use Flare Explorer to inspect the confirmed
           mint transaction and on-chain Cube activity:
           <br>
-          <a class="btn" target="_blank" rel="noreferrer"
+          <a class="btn" rel="noreferrer"
             href="https://flare-explorer.flare.network/token/0x30e1076bDf2B123B54486C2721125388af2d2061">
             Open CUBE on Explorer
           </a>
-        </li>
-
-        <li>
+        </li><li>
           Confirm EON is visible in MetaMask. If necessary, import EON again using the official
           contract address above.
-        </li>
-
-        <li>
+        </li><li>
           Return to Energon and reconnect the same wallet. The intended Guardian state is
           <strong>COHERENT — exactly one Energon Cube</strong>.
-        </li>
-      </ol>
-
-      <div class="note">
+        </li></ol><div class="note">
         MetaMask network settings are device-specific. If you use the same account on another device,
         you may need to add Flare Mainnet there separately.
-      </div>
-
-      <div class="sep" aria-hidden="true"></div>
-
-      <h3 id="ledger">Option C — Ledger Hardware Wallet</h3>
+      </div></div></section></article><article class="wallet-guide" id="ledger"><h3>Option C — Ledger Hardware Wallet</h3><section class="phase" data-stage="0"><div class="phase-text"><p class="intro">Step 1 of 6</p><h3>Install Wallet</h3>
 
       <p>
         Ledger keeps transaction signing on the hardware device. For this setup,
@@ -588,119 +289,162 @@ code{
       </p>
 
       <p>
-        <a class="btn" target="_blank" rel="noreferrer"
+        <a class="btn" rel="noreferrer"
           href="https://shop.ledger.com/pages/referral-program?referral_code=1YJBE3FEYB4W9">
           Optional Ledger Purchase — Referral Link
         </a>
       </p>
 
-      <ol class="steps">
-        <li>
+      <ol class="steps" start="1"><li>
           Initialize your Ledger using Ledger's official setup process.
           Write the Ledger recovery phrase down and store it securely offline.
           Use only Ledger's official companion app for device setup and app installation.
           <br>
-          <a class="btn" target="_blank" rel="noreferrer"
+          <a class="btn" rel="noreferrer"
             href="https://www.ledger.com/ledger-live-download">
             Official Ledger App Download
           </a>
-        </li>
-
-        <li>
+        </li><li>
           In Ledger's official companion app, open the device app manager and install the
           <strong>Ethereum app</strong> on the Ledger device.
-        </li>
-
-        <li>
+        </li></ol></div></section><section class="phase" data-stage="1"><div class="phase-text"><p class="intro">Step 2 of 6</p><h3>Set Up &amp; Secure</h3><ol class="steps" start="3"><li>
           Install/open MetaMask and connect your Ledger as a hardware wallet.
-        </li>
-
-        <li>
+        </li><li>
           Select the Ledger account/address you intend to use and verify the address carefully.
           This is the Ledger-controlled address you will use with Energon.
-        </li>
-
-        <li>
+        </li></ol></div></section><section class="phase" data-stage="2"><div class="phase-text"><p class="intro">Step 3 of 6</p><h3>Select Flare Network</h3><ol class="steps" start="5"><li>
           Add or select <strong>Flare Mainnet</strong> in MetaMask using the network details above.
-        </li>
-
-        <li>
+        </li><li>
           Make sure MetaMask is showing the correct Ledger account while Flare Mainnet is selected.
-        </li>
-
-        <li>
+        </li></ol></div></section><section class="phase" data-stage="3"><div class="phase-text"><p class="intro">Step 4 of 6</p><h3>Fund with FLR</h3><div class="note">
+        <strong>Funding:</strong> You need <strong>FLR on Flare Mainnet</strong> for network fees
+        and the mint transaction. When withdrawing FLR from an exchange, confirm that the withdrawal
+        network is <strong>Flare</strong>. For a first transfer, consider sending a small test amount
+        before transferring the rest.
+      </div><ol class="steps" start="7"><li>
           <strong>Fund with FLR:</strong> send or withdraw <strong>FLR using the Flare network</strong>
           to that Ledger-controlled address. Consider a small test transfer first.
-        </li>
-
-        <li>
+        </li><li>
           Wait for the FLR balance to appear before continuing.
-        </li>
-
-        <li>
+        </li></ol></div></section><section class="phase" data-stage="4"><div class="phase-text"><p class="intro">Step 5 of 6</p><h3>Add EON (if needed)</h3><ol class="steps" start="9"><li>
           Add EON to MetaMask using:
           <br><code class="code-yellow">0x9458Cbb2e7DafFE6b3cf4d6F2AC75f2d2e0F7d79</code><br>
           Verify <strong>EON</strong> and <strong>18 decimals</strong> if those fields are displayed.
-        </li>
-
-        <li>
+        </li></ol></div></section><section class="phase" data-stage="5"><div class="phase-text"><p class="intro">Step 6 of 6</p><h3>Connect, Mint &amp; Verify</h3><div class="note note-danger">
+        <strong>Security:</strong> Always verify the mint URL is exactly
+        <code class="code-green">https://mint.energon.app/mint</code>.
+        Energon will never ask for your recovery phrase or private key.
+      </div><div class="note">
+        <strong>Guardian Rule:</strong>
+        Zero cubes = <strong>SILENT</strong>.
+        Exactly one cube = <strong>COHERENT</strong>.
+        Two or more cubes = <strong>FRACTURED</strong>.
+        If this wallet already owns one Energon Cube, do not mint another into the same wallet.
+      </div><ol class="steps" start="10"><li>
           Open:
           <br><code class="code-green">https://mint.energon.app/mint</code>
           <br>
           in the browser where your Ledger-connected MetaMask is available.
-        </li>
-
-        <li>
+        </li><li>
           Verify the URL, connect MetaMask, and make sure the selected account is the
           Ledger-controlled address you funded.
-        </li>
-
-        <li>
+        </li><li>
           Before minting, confirm that this Ledger address does <strong>not</strong> already hold
           an Energon Cube. If it already holds one, stop here.
-        </li>
-
-        <li>
+        </li><li>
           Follow the Energon dApp instructions to mint <strong>one Energon Cube</strong>.
-        </li>
-
-        <li>
+        </li><li>
           When MetaMask requests the transaction, review the details there and then verify the
           transaction on the Ledger device screen before physically approving it.
-        </li>
-
-        <li>
+        </li><li>
           Wait for confirmation. Do not repeat the mint simply because the wallet interface
           has not refreshed yet.
-        </li>
-
-        <li>
+        </li><li>
           If the wallet display has not updated, use Flare Explorer to inspect the confirmed
           mint transaction and on-chain Cube activity:
           <br>
-          <a class="btn" target="_blank" rel="noreferrer"
+          <a class="btn" rel="noreferrer"
             href="https://flare-explorer.flare.network/token/0x30e1076bDf2B123B54486C2721125388af2d2061">
             Open CUBE on Explorer
           </a>
-        </li>
-
-        <li>
+        </li><li>
           Confirm EON is visible in MetaMask and return to Energon with the same Ledger account.
           The intended Guardian state is <strong>COHERENT — exactly one Energon Cube</strong>.
-        </li>
-      </ol>
-
-      <div class="note note-danger">
+        </li></ol><div class="note note-danger">
         Never enter your Ledger recovery phrase into MetaMask, Energon, a browser, or any website.
         Energon will never request it.
-      </div>
+      </div></div></section></article><div class="guide-actions js-only"><button class="btn" id="prev" type="button">← Previous</button><div class="right"><button class="btn" id="full" type="button" aria-pressed="false">View full guide</button><button class="btn primary" id="next" type="button">Next Step →</button></div></div><p id="guide-status" role="status" aria-live="polite" style="font-size:.8rem;margin-top:8px"></p></div></div></section>
+<section class="panel guardian"><h2>Guardian rule &amp; funding</h2><div class="note">
+        <strong>Funding:</strong> You need <strong>FLR on Flare Mainnet</strong> for network fees
+        and the mint transaction. When withdrawing FLR from an exchange, confirm that the withdrawal
+        network is <strong>Flare</strong>. For a first transfer, consider sending a small test amount
+        before transferring the rest.
+      </div><div class="note">
+        <strong>Guardian Rule:</strong>
+        Zero cubes = <strong>SILENT</strong>.
+        Exactly one cube = <strong>COHERENT</strong>.
+        Two or more cubes = <strong>FRACTURED</strong>.
+        If this wallet already owns one Energon Cube, do not mint another into the same wallet.
+      </div></section><footer class="footer"><span>ENERGON · Minimal surface. Observable state.</span><span>
 
-      <div class="footer">
-        Minimal surface. Observable state. <code>ENERGON</code>
-      </div>
+      <a class="btn" href="https://energon.app/">← Back</a>
+      <a class="btn" rel="noreferrer" href="https://mint.energon.app/mint">Mint Site</a>
+      <a class="btn" rel="noreferrer" href="https://flare-explorer.flare.network/address/0x9458Cbb2e7DafFE6b3cf4d6F2AC75f2d2e0F7d79">EON Explorer</a>
+      <a class="btn" rel="noreferrer" href="https://flare-explorer.flare.network/token/0x30e1076bDf2B123B54486C2721125388af2d2061">CUBE Explorer</a>
 
-    </div>
-  </div>
-</div>
-</body>
-</html>
+      </span></footer></main>
+<script>
+(()=>{'use strict';
+const words={"en":{"Home":"Home","Protocol":"Protocol","Protocol overview":"Protocol overview","Why One Cube":"Why One Cube","Ecosystem":"Ecosystem","Energon Cube":"Energon Cube","EMP / EVault":"EMP / EVault","Energon Network":"Energon Network","E.A.R.T.H.":"E.A.R.T.H.","Observer":"Observer","Resources":"Resources","Wallet Setup":"Wallet Setup","Whitepaper":"Whitepaper","EMP reference":"EMP reference","All documentation":"All documentation","Community":"Community","Guardian Chronicle":"Guardian Chronicle","ENERGON":"ENERGON","DETERMINISTIC PROTOCOL":"DETERMINISTIC PROTOCOL","Main navigation":"Main navigation","EON Explorer":"EON Explorer","CUBE Explorer":"CUBE Explorer","Cube Explorer":"Cube Explorer","Main dashboard":"Main dashboard","WALLET SETUP":"WALLET SETUP","Enter Energon \u2192":"Enter Energon \u2192","SETUP & ONBOARDING":"SETUP & ONBOARDING","Flare Mainnet \u00b7 Start Here":"Flare Mainnet \u00b7 Start Here","Get your wallet ready for Energon. Install a supported wallet, connect to Flare Mainnet, fund it with FLR, and mint your first Energon Cube.":"Get your wallet ready for Energon. Install a supported wallet, connect to Flare Mainnet, fund it with FLR, and mint your first Energon Cube.","Install a Wallet":"Install a Wallet","Select Flare":"Select Flare","Fund with FLR":"Fund with FLR","Mint an Energon Cube":"Mint an Energon Cube","Choose your setup method":"Choose your setup method","Bifrost is the recommended mobile wallet. Choose the method that fits your device.":"Bifrost is the recommended mobile wallet. Choose the method that fits your device.","RECOMMENDED":"RECOMMENDED","Mobile \u00b7 Flare Support":"Mobile \u00b7 Flare Support","Mobile wallet with Flare support.":"Mobile wallet with Flare support.","Browser & Mobile":"Browser & Mobile","Browser extension or mobile wallet.":"Browser extension or mobile wallet.","Hardware Wallet":"Hardware Wallet","Hardware signing with MetaMask.":"Hardware signing with MetaMask.","\u25c7 Security First":"\u25c7 Security First","\u25ce Flare Mainnet \u2014 Network Details":"\u25ce Flare Mainnet \u2014 Network Details","Public EON and Energon Cube contract details":"Public EON and Energon Cube contract details","Network":"Network","Chain ID":"Chain ID","Currency Symbol":"Currency Symbol","RPC URL":"RPC URL","Explorer":"Explorer","Mint URL":"Mint URL","EON Token":"EON Token","EON Symbol":"EON Symbol","EON Decimals":"EON Decimals","Copy":"Copy","Guided setup journey":"Guided setup journey","Wallet-specific instructions \u00b7 Navigation only, no on-chain verification":"Wallet-specific instructions \u00b7 Navigation only, no on-chain verification","Install Wallet":"Install Wallet","Set Up & Secure":"Set Up & Secure","Select Flare Network":"Select Flare Network","Add EON (if needed)":"Add EON (if needed)","Connect, Mint & Verify":"Connect, Mint & Verify","Option A \u2014 Bifrost Wallet \u00b7 Recommended":"Option A \u2014 Bifrost Wallet \u00b7 Recommended","Option B \u2014 MetaMask":"Option B \u2014 MetaMask","Option C \u2014 Ledger Hardware Wallet":"Option C \u2014 Ledger Hardware Wallet","\u2190 Previous":"\u2190 Previous","Next Step \u2192":"Next Step \u2192","Final stage":"Final stage","View full guide":"View full guide","Show guided steps":"Show guided steps","Full guide":"Full guide","Stage {n} of 6":"Stage {n} of 6","Step {n} of 6":"Step {n} of 6","instructions only":"instructions only","Guardian rule & funding":"Guardian rule & funding","ENERGON \u00b7 Minimal surface. Observable state.":"ENERGON \u00b7 Minimal surface. Observable state.","\u2190 Back":"\u2190 Back","Mint Site":"Mint Site","Setup overview":"Setup overview","Setup stages":"Setup stages","Page language":"Page language","Public value copied. Verify before use.":"Public value copied. Verify before use.","Copy unavailable. Select and copy the displayed public value manually.":"Copy unavailable. Select and copy the displayed public value manually.","ENERGON \u2014 Wallet Setup":"ENERGON \u2014 Wallet Setup","Wallet setup guide for Energon on Flare Mainnet.":"Wallet setup guide for Energon on Flare Mainnet.","Step 1 of 6":"Step 1 of 6","Step 2 of 6":"Step 2 of 6","Step 3 of 6":"Step 3 of 6","Step 4 of 6":"Step 4 of 6","Step 5 of 6":"Step 5 of 6","Step 6 of 6":"Step 6 of 6","Copy Network":"Copy Network","Copy Chain ID":"Copy Chain ID","Copy Currency Symbol":"Copy Currency Symbol","Copy RPC URL":"Copy RPC URL","Copy Explorer":"Copy Explorer","Copy Mint URL":"Copy Mint URL","Copy EON Token":"Copy EON Token","Copy EON Symbol":"Copy EON Symbol","Copy EON Decimals":"Copy EON Decimals","Copy Energon Cube":"Copy Energon Cube","Bifrost":"Bifrost","MetaMask":"MetaMask","Ledger":"Ledger","X - @EnergonProtocol":"X - @EnergonProtocol","Discord - EnergonGrid":"Discord - EnergonGrid","Flare Mainnet":"Flare Mainnet","SETUP GUIDE \u00b7 Instructions only. No wallet connection or transactions on this page.":"SETUP GUIDE \u00b7 Instructions only. No wallet connection or transactions on this page."},"es":{"Home":"Inicio","Protocol":"Protocolo","Protocol overview":"Descripci\u00f3n del protocolo","Why One Cube":"\u00bfPor qu\u00e9 un solo Cube?","Ecosystem":"Ecosistema","Energon Cube":"Energon Cube","EMP / EVault":"EMP / EVault","Energon Network":"Energon Network","E.A.R.T.H.":"E.A.R.T.H.","Observer":"Observer","Resources":"Recursos","Wallet Setup":"Configurar billetera","Whitepaper":"Libro blanco","EMP reference":"Referencia EMP","All documentation":"Toda la documentaci\u00f3n","Community":"Comunidad","Guardian Chronicle":"Guardian Chronicle","ENERGON":"ENERGON","DETERMINISTIC PROTOCOL":"PROTOCOLO DETERMINISTA","Main navigation":"Navegaci\u00f3n principal","EON Explorer":"Explorador de EON","CUBE Explorer":"Explorador de Cube","Cube Explorer":"Explorador de Cube","Main dashboard":"Panel principal de la dApp","WALLET SETUP":"Configurar billetera","Enter Energon \u2192":"Entrar en Energon \u2192","SETUP & ONBOARDING":"CONFIGURACI\u00d3N E INCORPORACI\u00d3N","Flare Mainnet \u00b7 Start Here":"Flare Mainnet \u00b7 Empieza aqu\u00ed","Get your wallet ready for Energon. Install a supported wallet, connect to Flare Mainnet, fund it with FLR, and mint your first Energon Cube.":"Prepara tu billetera para Energon. Instala una billetera compatible, con\u00e9ctala a Flare Mainnet, a\u00f1ade FLR y acu\u00f1a tu primer Energon Cube.","Install a Wallet":"Instalar una billetera","Select Flare":"Seleccionar Flare","Fund with FLR":"A\u00f1adir FLR","Mint an Energon Cube":"Acu\u00f1ar un Energon Cube","Choose your setup method":"Elige tu m\u00e9todo de configuraci\u00f3n","Bifrost is the recommended mobile wallet. Choose the method that fits your device.":"Bifrost es la billetera m\u00f3vil recomendada. Elige el m\u00e9todo adecuado para tu dispositivo.","RECOMMENDED":"RECOMENDADO","Mobile \u00b7 Flare Support":"M\u00f3vil \u00b7 Compatible con Flare","Mobile wallet with Flare support.":"Billetera m\u00f3vil compatible con Flare.","Browser & Mobile":"Navegador y m\u00f3vil","Browser extension or mobile wallet.":"Extensi\u00f3n de navegador o billetera m\u00f3vil.","Hardware Wallet":"Billetera f\u00edsica","Hardware signing with MetaMask.":"Firma con dispositivo f\u00edsico mediante MetaMask.","\u25c7 Security First":"\u25c7 La seguridad primero","\u25ce Flare Mainnet \u2014 Network Details":"\u25ce Flare Mainnet \u2014 Datos de la red","Public EON and Energon Cube contract details":"Datos p\u00fablicos de los contratos EON y Energon Cube","Network":"Red","Chain ID":"ID de cadena","Currency Symbol":"S\u00edmbolo de moneda","RPC URL":"URL de RPC","Explorer":"Explorador","Mint URL":"URL de acu\u00f1aci\u00f3n","EON Token":"Token EON","EON Symbol":"S\u00edmbolo de EON","EON Decimals":"Decimales de EON","Copy":"Copiar","Guided setup journey":"Gu\u00eda de configuraci\u00f3n paso a paso","Wallet-specific instructions \u00b7 Navigation only, no on-chain verification":"Instrucciones por billetera \u00b7 Solo navegaci\u00f3n, sin verificaci\u00f3n en cadena","Install Wallet":"Instalar billetera","Set Up & Secure":"Configurar y proteger","Select Flare Network":"Seleccionar la red Flare","Add EON (if needed)":"A\u00f1adir EON (si es necesario)","Connect, Mint & Verify":"Conectar, acu\u00f1ar y verificar","Option A \u2014 Bifrost Wallet \u00b7 Recommended":"Opci\u00f3n A \u2014 Bifrost Wallet \u00b7 Recomendada","Option B \u2014 MetaMask":"Opci\u00f3n B \u2014 MetaMask","Option C \u2014 Ledger Hardware Wallet":"Opci\u00f3n C \u2014 Billetera f\u00edsica Ledger","\u2190 Previous":"\u2190 Anterior","Next Step \u2192":"Siguiente paso \u2192","Final stage":"Etapa final","View full guide":"Ver gu\u00eda completa","Show guided steps":"Mostrar pasos guiados","Full guide":"Gu\u00eda completa","Stage {n} of 6":"Etapa {n} de 6","Step {n} of 6":"Paso {n} de 6","instructions only":"solo instrucciones","Guardian rule & funding":"Regla del Guardi\u00e1n y financiaci\u00f3n","ENERGON \u00b7 Minimal surface. Observable state.":"ENERGON \u00b7 Superficie m\u00ednima. Estado observable.","\u2190 Back":"\u2190 Volver","Mint Site":"Sitio de acu\u00f1aci\u00f3n","Setup overview":"Resumen de configuraci\u00f3n","Setup stages":"Etapas de configuraci\u00f3n","Page language":"Idioma de la p\u00e1gina","Public value copied. Verify before use.":"Valor p\u00fablico copiado. Verifica antes de usarlo.","Copy unavailable. Select and copy the displayed public value manually.":"No se pudo copiar. Selecciona y copia el valor p\u00fablico manualmente.","ENERGON \u2014 Wallet Setup":"ENERGON \u2014 Configuraci\u00f3n de billetera","Wallet setup guide for Energon on Flare Mainnet.":"Gu\u00eda de configuraci\u00f3n de billetera para Energon en Flare Mainnet.","Step 1 of 6":"Paso 1 de 6","Step 2 of 6":"Paso 2 de 6","Step 3 of 6":"Paso 3 de 6","Step 4 of 6":"Paso 4 de 6","Step 5 of 6":"Paso 5 de 6","Step 6 of 6":"Paso 6 de 6","Copy Network":"Copiar \u00b7 Red","Copy Chain ID":"Copiar \u00b7 ID de cadena","Copy Currency Symbol":"Copiar \u00b7 S\u00edmbolo de moneda","Copy RPC URL":"Copiar \u00b7 URL de RPC","Copy Explorer":"Copiar \u00b7 Explorador","Copy Mint URL":"Copiar \u00b7 URL de acu\u00f1aci\u00f3n","Copy EON Token":"Copiar \u00b7 Token EON","Copy EON Symbol":"Copiar \u00b7 S\u00edmbolo de EON","Copy EON Decimals":"Copiar \u00b7 Decimales de EON","Copy Energon Cube":"Copiar \u00b7 Energon Cube","Bifrost":"Bifrost","MetaMask":"MetaMask","Ledger":"Ledger","X - @EnergonProtocol":"X - @EnergonProtocol","Discord - EnergonGrid":"Discord - EnergonGrid","Flare Mainnet":"Flare Mainnet","SETUP GUIDE \u00b7 Instructions only. No wallet connection or transactions on this page.":"GU\u00cdA DE CONFIGURACI\u00d3N \u00b7 Solo instrucciones. Esta p\u00e1gina no conecta carteras ni realiza transacciones."},"pt-BR":{"Home":"In\u00edcio","Protocol":"Protocolo","Protocol overview":"Vis\u00e3o geral do protocolo","Why One Cube":"Por que apenas um Cube?","Ecosystem":"Ecossistema","Energon Cube":"Energon Cube","EMP / EVault":"EMP / EVault","Energon Network":"Energon Network","E.A.R.T.H.":"E.A.R.T.H.","Observer":"Observer","Resources":"Recursos","Wallet Setup":"Configurar carteira","Whitepaper":"Whitepaper","EMP reference":"Refer\u00eancia EMP","All documentation":"Toda a documenta\u00e7\u00e3o","Community":"Comunidade","Guardian Chronicle":"Guardian Chronicle","ENERGON":"ENERGON","DETERMINISTIC PROTOCOL":"PROTOCOLO DETERMIN\u00cdSTICO","Main navigation":"Navega\u00e7\u00e3o principal","EON Explorer":"Explorador de EON","CUBE Explorer":"Explorador de Cube","Cube Explorer":"Explorador de Cube","Main dashboard":"Painel principal da dApp","WALLET SETUP":"Configurar carteira","Enter Energon \u2192":"Entrar no Energon \u2192","SETUP & ONBOARDING":"CONFIGURA\u00c7\u00c3O E IN\u00cdCIO","Flare Mainnet \u00b7 Start Here":"Flare Mainnet \u00b7 Comece aqui","Get your wallet ready for Energon. Install a supported wallet, connect to Flare Mainnet, fund it with FLR, and mint your first Energon Cube.":"Prepare sua carteira para o Energon. Instale uma carteira compat\u00edvel, conecte-a \u00e0 Flare Mainnet, adicione FLR e cunhe seu primeiro Energon Cube.","Install a Wallet":"Instalar uma carteira","Select Flare":"Selecionar Flare","Fund with FLR":"Adicionar FLR","Mint an Energon Cube":"Cunhar um Energon Cube","Choose your setup method":"Escolha seu m\u00e9todo de configura\u00e7\u00e3o","Bifrost is the recommended mobile wallet. Choose the method that fits your device.":"Bifrost \u00e9 a carteira m\u00f3vel recomendada. Escolha o m\u00e9todo adequado ao seu dispositivo.","RECOMMENDED":"RECOMENDADO","Mobile \u00b7 Flare Support":"M\u00f3vel \u00b7 Suporte a Flare","Mobile wallet with Flare support.":"Carteira m\u00f3vel com suporte a Flare.","Browser & Mobile":"Navegador e celular","Browser extension or mobile wallet.":"Extens\u00e3o de navegador ou carteira m\u00f3vel.","Hardware Wallet":"Carteira de hardware","Hardware signing with MetaMask.":"Assinatura por hardware com MetaMask.","\u25c7 Security First":"\u25c7 Seguran\u00e7a em primeiro lugar","\u25ce Flare Mainnet \u2014 Network Details":"\u25ce Flare Mainnet \u2014 Dados da rede","Public EON and Energon Cube contract details":"Dados p\u00fablicos dos contratos EON e Energon Cube","Network":"Rede","Chain ID":"ID da rede","Currency Symbol":"S\u00edmbolo da moeda","RPC URL":"URL RPC","Explorer":"Explorador","Mint URL":"URL de cunhagem","EON Token":"Token EON","EON Symbol":"S\u00edmbolo EON","EON Decimals":"Decimais EON","Copy":"Copiar","Guided setup journey":"Guia de configura\u00e7\u00e3o passo a passo","Wallet-specific instructions \u00b7 Navigation only, no on-chain verification":"Instru\u00e7\u00f5es por carteira \u00b7 Apenas navega\u00e7\u00e3o, sem verifica\u00e7\u00e3o on-chain","Install Wallet":"Instalar carteira","Set Up & Secure":"Configurar e proteger","Select Flare Network":"Selecionar a rede Flare","Add EON (if needed)":"Adicionar EON (se necess\u00e1rio)","Connect, Mint & Verify":"Conectar, cunhar e verificar","Option A \u2014 Bifrost Wallet \u00b7 Recommended":"Op\u00e7\u00e3o A \u2014 Bifrost Wallet \u00b7 Recomendada","Option B \u2014 MetaMask":"Op\u00e7\u00e3o B \u2014 MetaMask","Option C \u2014 Ledger Hardware Wallet":"Op\u00e7\u00e3o C \u2014 Carteira de hardware Ledger","\u2190 Previous":"\u2190 Anterior","Next Step \u2192":"Pr\u00f3xima etapa \u2192","Final stage":"Etapa final","View full guide":"Ver guia completo","Show guided steps":"Mostrar etapas guiadas","Full guide":"Guia completo","Stage {n} of 6":"Etapa {n} de 6","Step {n} of 6":"Etapa {n} de 6","instructions only":"apenas instru\u00e7\u00f5es","Guardian rule & funding":"Regra do Guardi\u00e3o e saldo","ENERGON \u00b7 Minimal surface. Observable state.":"ENERGON \u00b7 Superf\u00edcie m\u00ednima. Estado observ\u00e1vel.","\u2190 Back":"\u2190 Voltar","Mint Site":"Site de cunhagem","Setup overview":"Vis\u00e3o geral da configura\u00e7\u00e3o","Setup stages":"Etapas de configura\u00e7\u00e3o","Page language":"Idioma da p\u00e1gina","Public value copied. Verify before use.":"Valor p\u00fablico copiado. Verifique antes de usar.","Copy unavailable. Select and copy the displayed public value manually.":"N\u00e3o foi poss\u00edvel copiar. Selecione e copie o valor p\u00fablico manualmente.","ENERGON \u2014 Wallet Setup":"ENERGON \u2014 Configura\u00e7\u00e3o de carteira","Wallet setup guide for Energon on Flare Mainnet.":"Guia de configura\u00e7\u00e3o de carteira para Energon na Flare Mainnet.","Step 1 of 6":"Etapa 1 de 6","Step 2 of 6":"Etapa 2 de 6","Step 3 of 6":"Etapa 3 de 6","Step 4 of 6":"Etapa 4 de 6","Step 5 of 6":"Etapa 5 de 6","Step 6 of 6":"Etapa 6 de 6","Copy Network":"Copiar \u00b7 Rede","Copy Chain ID":"Copiar \u00b7 ID da rede","Copy Currency Symbol":"Copiar \u00b7 S\u00edmbolo da moeda","Copy RPC URL":"Copiar \u00b7 URL RPC","Copy Explorer":"Copiar \u00b7 Explorador","Copy Mint URL":"Copiar \u00b7 URL de cunhagem","Copy EON Token":"Copiar \u00b7 Token EON","Copy EON Symbol":"Copiar \u00b7 S\u00edmbolo EON","Copy EON Decimals":"Copiar \u00b7 Decimais EON","Copy Energon Cube":"Copiar \u00b7 Energon Cube","Bifrost":"Bifrost","MetaMask":"MetaMask","Ledger":"Ledger","X - @EnergonProtocol":"X - @EnergonProtocol","Discord - EnergonGrid":"Discord - EnergonGrid","Flare Mainnet":"Flare Mainnet","SETUP GUIDE \u00b7 Instructions only. No wallet connection or transactions on this page.":"GUIA DE CONFIGURA\u00c7\u00c3O \u00b7 Apenas instru\u00e7\u00f5es. Esta p\u00e1gina n\u00e3o conecta carteiras nem realiza transa\u00e7\u00f5es."},"fr":{"Home":"Accueil","Protocol":"Protocole","Protocol overview":"Pr\u00e9sentation du protocole","Why One Cube":"Pourquoi un seul Cube ?","Ecosystem":"\u00c9cosyst\u00e8me","Energon Cube":"Energon Cube","EMP / EVault":"EMP / EVault","Energon Network":"Energon Network","E.A.R.T.H.":"E.A.R.T.H.","Observer":"Observer","Resources":"Ressources","Wallet Setup":"Configurer le portefeuille","Whitepaper":"Livre blanc","EMP reference":"R\u00e9f\u00e9rence EMP","All documentation":"Toute la documentation","Community":"Communaut\u00e9","Guardian Chronicle":"Guardian Chronicle","ENERGON":"ENERGON","DETERMINISTIC PROTOCOL":"PROTOCOLE D\u00c9TERMINISTE","Main navigation":"Navigation principale","EON Explorer":"Explorateur EON","CUBE Explorer":"Explorateur Cube","Cube Explorer":"Explorateur Cube","Main dashboard":"Tableau de bord principal de la dApp","WALLET SETUP":"Configurer le portefeuille","Enter Energon \u2192":"Acc\u00e9der \u00e0 Energon \u2192","SETUP & ONBOARDING":"CONFIGURATION ET D\u00c9MARRAGE","Flare Mainnet \u00b7 Start Here":"Flare Mainnet \u00b7 Commencer ici","Get your wallet ready for Energon. Install a supported wallet, connect to Flare Mainnet, fund it with FLR, and mint your first Energon Cube.":"Pr\u00e9parez votre portefeuille pour Energon. Installez un portefeuille compatible, connectez-le \u00e0 Flare Mainnet, approvisionnez-le en FLR et frappez votre premier Energon Cube.","Install a Wallet":"Installer un portefeuille","Select Flare":"S\u00e9lectionner Flare","Fund with FLR":"Approvisionner en FLR","Mint an Energon Cube":"Frapper un Energon Cube","Choose your setup method":"Choisissez votre m\u00e9thode de configuration","Bifrost is the recommended mobile wallet. Choose the method that fits your device.":"Bifrost est le portefeuille mobile recommand\u00e9. Choisissez la m\u00e9thode adapt\u00e9e \u00e0 votre appareil.","RECOMMENDED":"RECOMMAND\u00c9","Mobile \u00b7 Flare Support":"Mobile \u00b7 Compatible Flare","Mobile wallet with Flare support.":"Portefeuille mobile compatible avec Flare.","Browser & Mobile":"Navigateur et mobile","Browser extension or mobile wallet.":"Extension de navigateur ou portefeuille mobile.","Hardware Wallet":"Portefeuille mat\u00e9riel","Hardware signing with MetaMask.":"Signature mat\u00e9rielle avec MetaMask.","\u25c7 Security First":"\u25c7 La s\u00e9curit\u00e9 avant tout","\u25ce Flare Mainnet \u2014 Network Details":"\u25ce Flare Mainnet \u2014 Param\u00e8tres r\u00e9seau","Public EON and Energon Cube contract details":"D\u00e9tails publics des contrats EON et Energon Cube","Network":"R\u00e9seau","Chain ID":"ID de cha\u00eene","Currency Symbol":"Symbole de devise","RPC URL":"URL RPC","Explorer":"Explorateur","Mint URL":"URL de frappe","EON Token":"Jeton EON","EON Symbol":"Symbole EON","EON Decimals":"D\u00e9cimales EON","Copy":"Copier","Guided setup journey":"Parcours de configuration guid\u00e9","Wallet-specific instructions \u00b7 Navigation only, no on-chain verification":"Instructions par portefeuille \u00b7 Navigation uniquement, sans v\u00e9rification on-chain","Install Wallet":"Installer le portefeuille","Set Up & Secure":"Configurer et s\u00e9curiser","Select Flare Network":"S\u00e9lectionner le r\u00e9seau Flare","Add EON (if needed)":"Ajouter EON (si n\u00e9cessaire)","Connect, Mint & Verify":"Connecter, frapper et v\u00e9rifier","Option A \u2014 Bifrost Wallet \u00b7 Recommended":"Option A \u2014 Bifrost Wallet \u00b7 Recommand\u00e9","Option B \u2014 MetaMask":"Option B \u2014 MetaMask","Option C \u2014 Ledger Hardware Wallet":"Option C \u2014 Portefeuille mat\u00e9riel Ledger","\u2190 Previous":"\u2190 Pr\u00e9c\u00e9dent","Next Step \u2192":"\u00c9tape suivante \u2192","Final stage":"Derni\u00e8re \u00e9tape","View full guide":"Voir le guide complet","Show guided steps":"Afficher les \u00e9tapes guid\u00e9es","Full guide":"Guide complet","Stage {n} of 6":"\u00c9tape {n} sur 6","Step {n} of 6":"\u00c9tape {n} sur 6","instructions only":"instructions uniquement","Guardian rule & funding":"R\u00e8gle du Gardien et approvisionnement","ENERGON \u00b7 Minimal surface. Observable state.":"ENERGON \u00b7 Surface minimale. \u00c9tat observable.","\u2190 Back":"\u2190 Retour","Mint Site":"Site de frappe","Setup overview":"Aper\u00e7u de la configuration","Setup stages":"\u00c9tapes de configuration","Page language":"Langue de la page","Public value copied. Verify before use.":"Valeur publique copi\u00e9e. V\u00e9rifiez avant utilisation.","Copy unavailable. Select and copy the displayed public value manually.":"Copie indisponible. S\u00e9lectionnez et copiez la valeur publique manuellement.","ENERGON \u2014 Wallet Setup":"ENERGON \u2014 Configuration du portefeuille","Wallet setup guide for Energon on Flare Mainnet.":"Guide de configuration du portefeuille Energon sur Flare Mainnet.","Step 1 of 6":"\u00c9tape 1 sur 6","Step 2 of 6":"\u00c9tape 2 sur 6","Step 3 of 6":"\u00c9tape 3 sur 6","Step 4 of 6":"\u00c9tape 4 sur 6","Step 5 of 6":"\u00c9tape 5 sur 6","Step 6 of 6":"\u00c9tape 6 sur 6","Copy Network":"Copier \u00b7 R\u00e9seau","Copy Chain ID":"Copier \u00b7 ID de cha\u00eene","Copy Currency Symbol":"Copier \u00b7 Symbole de devise","Copy RPC URL":"Copier \u00b7 URL RPC","Copy Explorer":"Copier \u00b7 Explorateur","Copy Mint URL":"Copier \u00b7 URL de frappe","Copy EON Token":"Copier \u00b7 Jeton EON","Copy EON Symbol":"Copier \u00b7 Symbole EON","Copy EON Decimals":"Copier \u00b7 D\u00e9cimales EON","Copy Energon Cube":"Copier \u00b7 Energon Cube","Bifrost":"Bifrost","MetaMask":"MetaMask","Ledger":"Ledger","X - @EnergonProtocol":"X - @EnergonProtocol","Discord - EnergonGrid":"Discord - EnergonGrid","Flare Mainnet":"Flare Mainnet","SETUP GUIDE \u00b7 Instructions only. No wallet connection or transactions on this page.":"GUIDE DE CONFIGURATION \u00b7 Instructions uniquement. Cette page ne connecte aucun portefeuille et ne r\u00e9alise aucune transaction."},"id":{"Home":"Beranda","Protocol":"Protokol","Protocol overview":"Ikhtisar protokol","Why One Cube":"Mengapa hanya satu Cube?","Ecosystem":"Ekosistem","Energon Cube":"Energon Cube","EMP / EVault":"EMP / EVault","Energon Network":"Energon Network","E.A.R.T.H.":"E.A.R.T.H.","Observer":"Observer","Resources":"Sumber daya","Wallet Setup":"Siapkan dompet","Whitepaper":"Whitepaper","EMP reference":"Referensi EMP","All documentation":"Semua dokumentasi","Community":"Komunitas","Guardian Chronicle":"Guardian Chronicle","ENERGON":"ENERGON","DETERMINISTIC PROTOCOL":"PROTOKOL DETERMINISTIK","Main navigation":"Navigasi utama","EON Explorer":"Penjelajah EON","CUBE Explorer":"Penjelajah Cube","Cube Explorer":"Penjelajah Cube","Main dashboard":"Dasbor utama dApp","WALLET SETUP":"Siapkan dompet","Enter Energon \u2192":"Masuk Energon \u2192","SETUP & ONBOARDING":"PENYIAPAN & PANDUAN AWAL","Flare Mainnet \u00b7 Start Here":"Flare Mainnet \u00b7 Mulai di sini","Get your wallet ready for Energon. Install a supported wallet, connect to Flare Mainnet, fund it with FLR, and mint your first Energon Cube.":"Siapkan dompet Anda untuk Energon. Instal dompet yang didukung, hubungkan ke Flare Mainnet, isi dengan FLR, dan cetak Energon Cube pertama Anda.","Install a Wallet":"Instal dompet","Select Flare":"Pilih Flare","Fund with FLR":"Isi dengan FLR","Mint an Energon Cube":"Cetak Energon Cube","Choose your setup method":"Pilih metode penyiapan","Bifrost is the recommended mobile wallet. Choose the method that fits your device.":"Bifrost adalah dompet seluler yang direkomendasikan. Pilih metode yang sesuai dengan perangkat Anda.","RECOMMENDED":"DIREKOMENDASIKAN","Mobile \u00b7 Flare Support":"Seluler \u00b7 Mendukung Flare","Mobile wallet with Flare support.":"Dompet seluler dengan dukungan Flare.","Browser & Mobile":"Peramban & seluler","Browser extension or mobile wallet.":"Ekstensi peramban atau dompet seluler.","Hardware Wallet":"Dompet perangkat keras","Hardware signing with MetaMask.":"Penandatanganan perangkat keras dengan MetaMask.","\u25c7 Security First":"\u25c7 Utamakan keamanan","\u25ce Flare Mainnet \u2014 Network Details":"\u25ce Flare Mainnet \u2014 Detail jaringan","Public EON and Energon Cube contract details":"Detail kontrak publik EON dan Energon Cube","Network":"Jaringan","Chain ID":"ID rantai","Currency Symbol":"Simbol mata uang","RPC URL":"URL RPC","Explorer":"Penjelajah","Mint URL":"URL pencetakan","EON Token":"Token EON","EON Symbol":"Simbol EON","EON Decimals":"Desimal EON","Copy":"Salin","Guided setup journey":"Panduan penyiapan bertahap","Wallet-specific instructions \u00b7 Navigation only, no on-chain verification":"Petunjuk khusus dompet \u00b7 Hanya navigasi, tanpa verifikasi on-chain","Install Wallet":"Instal dompet","Set Up & Secure":"Siapkan & amankan","Select Flare Network":"Pilih jaringan Flare","Add EON (if needed)":"Tambahkan EON (jika perlu)","Connect, Mint & Verify":"Hubungkan, cetak & verifikasi","Option A \u2014 Bifrost Wallet \u00b7 Recommended":"Opsi A \u2014 Bifrost Wallet \u00b7 Direkomendasikan","Option B \u2014 MetaMask":"Opsi B \u2014 MetaMask","Option C \u2014 Ledger Hardware Wallet":"Opsi C \u2014 Dompet perangkat keras Ledger","\u2190 Previous":"\u2190 Sebelumnya","Next Step \u2192":"Langkah berikutnya \u2192","Final stage":"Tahap akhir","View full guide":"Lihat panduan lengkap","Show guided steps":"Tampilkan langkah terpandu","Full guide":"Panduan lengkap","Stage {n} of 6":"Tahap {n} dari 6","Step {n} of 6":"Langkah {n} dari 6","instructions only":"petunjuk saja","Guardian rule & funding":"Aturan Guardian & pendanaan","ENERGON \u00b7 Minimal surface. Observable state.":"ENERGON \u00b7 Permukaan minimal. Status dapat diamati.","\u2190 Back":"\u2190 Kembali","Mint Site":"Situs pencetakan","Setup overview":"Ringkasan penyiapan","Setup stages":"Tahap penyiapan","Page language":"Bahasa halaman","Public value copied. Verify before use.":"Nilai publik disalin. Verifikasi sebelum digunakan.","Copy unavailable. Select and copy the displayed public value manually.":"Tidak dapat menyalin. Pilih dan salin nilai publik secara manual.","ENERGON \u2014 Wallet Setup":"ENERGON \u2014 Penyiapan dompet","Wallet setup guide for Energon on Flare Mainnet.":"Panduan penyiapan dompet Energon di Flare Mainnet.","Step 1 of 6":"Langkah 1 dari 6","Step 2 of 6":"Langkah 2 dari 6","Step 3 of 6":"Langkah 3 dari 6","Step 4 of 6":"Langkah 4 dari 6","Step 5 of 6":"Langkah 5 dari 6","Step 6 of 6":"Langkah 6 dari 6","Copy Network":"Salin \u00b7 Jaringan","Copy Chain ID":"Salin \u00b7 ID rantai","Copy Currency Symbol":"Salin \u00b7 Simbol mata uang","Copy RPC URL":"Salin \u00b7 URL RPC","Copy Explorer":"Salin \u00b7 Penjelajah","Copy Mint URL":"Salin \u00b7 URL pencetakan","Copy EON Token":"Salin \u00b7 Token EON","Copy EON Symbol":"Salin \u00b7 Simbol EON","Copy EON Decimals":"Salin \u00b7 Desimal EON","Copy Energon Cube":"Salin \u00b7 Energon Cube","Bifrost":"Bifrost","MetaMask":"MetaMask","Ledger":"Ledger","X - @EnergonProtocol":"X - @EnergonProtocol","Discord - EnergonGrid":"Discord - EnergonGrid","Flare Mainnet":"Flare Mainnet","SETUP GUIDE \u00b7 Instructions only. No wallet connection or transactions on this page.":"PANDUAN PENYIAPAN \u00b7 Hanya petunjuk. Halaman ini tidak menghubungkan dompet atau melakukan transaksi."},"ja":{"Home":"\u30db\u30fc\u30e0","Protocol":"\u30d7\u30ed\u30c8\u30b3\u30eb","Protocol overview":"\u30d7\u30ed\u30c8\u30b3\u30eb\u6982\u8981","Why One Cube":"\u306a\u305cCube\u306f1\u500b\u306a\u306e\u304b","Ecosystem":"\u30a8\u30b3\u30b7\u30b9\u30c6\u30e0","Energon Cube":"Energon Cube","EMP / EVault":"EMP / EVault","Energon Network":"Energon Network","E.A.R.T.H.":"E.A.R.T.H.","Observer":"Observer","Resources":"\u30ea\u30bd\u30fc\u30b9","Wallet Setup":"\u30a6\u30a9\u30ec\u30c3\u30c8\u8a2d\u5b9a","Whitepaper":"\u30db\u30ef\u30a4\u30c8\u30da\u30fc\u30d1\u30fc","EMP reference":"EMP\u30ea\u30d5\u30a1\u30ec\u30f3\u30b9","All documentation":"\u3059\u3079\u3066\u306e\u8cc7\u6599","Community":"\u30b3\u30df\u30e5\u30cb\u30c6\u30a3","Guardian Chronicle":"Guardian Chronicle","ENERGON":"ENERGON","DETERMINISTIC PROTOCOL":"\u6c7a\u5b9a\u8ad6\u7684\u30d7\u30ed\u30c8\u30b3\u30eb","Main navigation":"\u30e1\u30a4\u30f3\u30ca\u30d3\u30b2\u30fc\u30b7\u30e7\u30f3","EON Explorer":"EON\u30a8\u30af\u30b9\u30d7\u30ed\u30fc\u30e9\u30fc","CUBE Explorer":"Cube\u30a8\u30af\u30b9\u30d7\u30ed\u30fc\u30e9\u30fc","Cube Explorer":"Cube\u30a8\u30af\u30b9\u30d7\u30ed\u30fc\u30e9\u30fc","Main dashboard":"dApp\u30e1\u30a4\u30f3\u30c0\u30c3\u30b7\u30e5\u30dc\u30fc\u30c9","WALLET SETUP":"\u30a6\u30a9\u30ec\u30c3\u30c8\u8a2d\u5b9a","Enter Energon \u2192":"Energon\u3078 \u2192","SETUP & ONBOARDING":"\u30bb\u30c3\u30c8\u30a2\u30c3\u30d7\u3068\u5229\u7528\u958b\u59cb","Flare Mainnet \u00b7 Start Here":"Flare Mainnet \u00b7 \u3053\u3053\u304b\u3089\u958b\u59cb","Get your wallet ready for Energon. Install a supported wallet, connect to Flare Mainnet, fund it with FLR, and mint your first Energon Cube.":"Energon \u3092\u5229\u7528\u3059\u308b\u6e96\u5099\u3092\u3057\u307e\u3057\u3087\u3046\u3002\u5bfe\u5fdc\u30a6\u30a9\u30ec\u30c3\u30c8\u3092\u30a4\u30f3\u30b9\u30c8\u30fc\u30eb\u3057\u3001Flare Mainnet \u306b\u63a5\u7d9a\u3057\u3066 FLR \u3092\u5165\u91d1\u3057\u3001\u6700\u521d\u306e Energon Cube \u3092\u30df\u30f3\u30c8\u3057\u307e\u3059\u3002","Install a Wallet":"\u30a6\u30a9\u30ec\u30c3\u30c8\u3092\u30a4\u30f3\u30b9\u30c8\u30fc\u30eb","Select Flare":"Flare \u3092\u9078\u629e","Fund with FLR":"FLR \u3092\u5165\u91d1","Mint an Energon Cube":"Energon Cube \u3092\u30df\u30f3\u30c8","Choose your setup method":"\u8a2d\u5b9a\u65b9\u6cd5\u3092\u9078\u629e","Bifrost is the recommended mobile wallet. Choose the method that fits your device.":"\u30e2\u30d0\u30a4\u30eb\u3067\u306f Bifrost \u3092\u63a8\u5968\u3057\u307e\u3059\u3002\u7aef\u672b\u306b\u5408\u3063\u305f\u65b9\u6cd5\u3092\u9078\u3093\u3067\u304f\u3060\u3055\u3044\u3002","RECOMMENDED":"\u63a8\u5968","Mobile \u00b7 Flare Support":"\u30e2\u30d0\u30a4\u30eb \u00b7 Flare \u5bfe\u5fdc","Mobile wallet with Flare support.":"Flare \u5bfe\u5fdc\u306e\u30e2\u30d0\u30a4\u30eb\u30a6\u30a9\u30ec\u30c3\u30c8\u3002","Browser & Mobile":"\u30d6\u30e9\u30a6\u30b6\u30fc\u3068\u30e2\u30d0\u30a4\u30eb","Browser extension or mobile wallet.":"\u30d6\u30e9\u30a6\u30b6\u30fc\u62e1\u5f35\u6a5f\u80fd\u307e\u305f\u306f\u30e2\u30d0\u30a4\u30eb\u30a6\u30a9\u30ec\u30c3\u30c8\u3002","Hardware Wallet":"\u30cf\u30fc\u30c9\u30a6\u30a7\u30a2\u30a6\u30a9\u30ec\u30c3\u30c8","Hardware signing with MetaMask.":"MetaMask \u3068\u9023\u643a\u3057\u305f\u30cf\u30fc\u30c9\u30a6\u30a7\u30a2\u7f72\u540d\u3002","\u25c7 Security First":"\u25c7 \u30bb\u30ad\u30e5\u30ea\u30c6\u30a3\u512a\u5148","\u25ce Flare Mainnet \u2014 Network Details":"\u25ce Flare Mainnet \u2014 \u30cd\u30c3\u30c8\u30ef\u30fc\u30af\u60c5\u5831","Public EON and Energon Cube contract details":"EON \u3068 Energon Cube \u306e\u516c\u958b\u30b3\u30f3\u30c8\u30e9\u30af\u30c8\u60c5\u5831","Network":"\u30cd\u30c3\u30c8\u30ef\u30fc\u30af","Chain ID":"\u30c1\u30a7\u30fc\u30f3 ID","Currency Symbol":"\u901a\u8ca8\u30b7\u30f3\u30dc\u30eb","RPC URL":"RPC URL","Explorer":"\u30a8\u30af\u30b9\u30d7\u30ed\u30fc\u30e9\u30fc","Mint URL":"\u30df\u30f3\u30c8 URL","EON Token":"EON \u30c8\u30fc\u30af\u30f3","EON Symbol":"EON \u30b7\u30f3\u30dc\u30eb","EON Decimals":"EON \u5c0f\u6570\u6841\u6570","Copy":"\u30b3\u30d4\u30fc","Guided setup journey":"\u30bb\u30c3\u30c8\u30a2\u30c3\u30d7\u30ac\u30a4\u30c9","Wallet-specific instructions \u00b7 Navigation only, no on-chain verification":"\u30a6\u30a9\u30ec\u30c3\u30c8\u5225\u306e\u624b\u9806 \u00b7 \u30ca\u30d3\u30b2\u30fc\u30b7\u30e7\u30f3\u306e\u307f\u3001\u30aa\u30f3\u30c1\u30a7\u30fc\u30f3\u691c\u8a3c\u306a\u3057","Install Wallet":"\u30a6\u30a9\u30ec\u30c3\u30c8\u306e\u30a4\u30f3\u30b9\u30c8\u30fc\u30eb","Set Up & Secure":"\u8a2d\u5b9a\u3068\u4fdd\u8b77","Select Flare Network":"Flare \u30cd\u30c3\u30c8\u30ef\u30fc\u30af\u3092\u9078\u629e","Add EON (if needed)":"EON \u3092\u8ffd\u52a0\uff08\u5fc5\u8981\u306a\u5834\u5408\uff09","Connect, Mint & Verify":"\u63a5\u7d9a\u30fb\u30df\u30f3\u30c8\u30fb\u78ba\u8a8d","Option A \u2014 Bifrost Wallet \u00b7 Recommended":"\u65b9\u6cd5 A \u2014 Bifrost Wallet \u00b7 \u63a8\u5968","Option B \u2014 MetaMask":"\u65b9\u6cd5 B \u2014 MetaMask","Option C \u2014 Ledger Hardware Wallet":"\u65b9\u6cd5 C \u2014 Ledger \u30cf\u30fc\u30c9\u30a6\u30a7\u30a2\u30a6\u30a9\u30ec\u30c3\u30c8","\u2190 Previous":"\u2190 \u524d\u3078","Next Step \u2192":"\u6b21\u306e\u30b9\u30c6\u30c3\u30d7 \u2192","Final stage":"\u6700\u7d42\u30b9\u30c6\u30c3\u30d7","View full guide":"\u5168\u624b\u9806\u3092\u8868\u793a","Show guided steps":"\u30b9\u30c6\u30c3\u30d7\u8868\u793a\u306b\u623b\u308b","Full guide":"\u5168\u624b\u9806","Stage {n} of 6":"\u51686\u6bb5\u968e\u306e {n}","Step {n} of 6":"\u51686\u30b9\u30c6\u30c3\u30d7\u306e {n}","instructions only":"\u624b\u9806\u306e\u307f","Guardian rule & funding":"\u30ac\u30fc\u30c7\u30a3\u30a2\u30f3\u30eb\u30fc\u30eb\u3068\u5165\u91d1","ENERGON \u00b7 Minimal surface. Observable state.":"ENERGON \u00b7 \u6700\u5c0f\u9650\u306e\u30a4\u30f3\u30bf\u30fc\u30d5\u30a7\u30fc\u30b9\u3002\u89b3\u6e2c\u53ef\u80fd\u306a\u72b6\u614b\u3002","\u2190 Back":"\u2190 \u623b\u308b","Mint Site":"\u30df\u30f3\u30c8\u30b5\u30a4\u30c8","Setup overview":"\u8a2d\u5b9a\u306e\u6982\u8981","Setup stages":"\u8a2d\u5b9a\u30b9\u30c6\u30c3\u30d7","Page language":"\u30da\u30fc\u30b8\u306e\u8a00\u8a9e","Public value copied. Verify before use.":"\u516c\u958b\u60c5\u5831\u3092\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f\u3002\u4f7f\u7528\u524d\u306b\u78ba\u8a8d\u3057\u3066\u304f\u3060\u3055\u3044\u3002","Copy unavailable. Select and copy the displayed public value manually.":"\u30b3\u30d4\u30fc\u3067\u304d\u307e\u305b\u3093\u3002\u8868\u793a\u3055\u308c\u305f\u516c\u958b\u60c5\u5831\u3092\u624b\u52d5\u3067\u9078\u629e\u3057\u3066\u30b3\u30d4\u30fc\u3057\u3066\u304f\u3060\u3055\u3044\u3002","ENERGON \u2014 Wallet Setup":"ENERGON \u2014 \u30a6\u30a9\u30ec\u30c3\u30c8\u8a2d\u5b9a","Wallet setup guide for Energon on Flare Mainnet.":"Flare Mainnet \u4e0a\u306e Energon \u30a6\u30a9\u30ec\u30c3\u30c8\u8a2d\u5b9a\u30ac\u30a4\u30c9\u3002","Step 1 of 6":"\u51686\u30b9\u30c6\u30c3\u30d7\u306e 1","Step 2 of 6":"\u51686\u30b9\u30c6\u30c3\u30d7\u306e 2","Step 3 of 6":"\u51686\u30b9\u30c6\u30c3\u30d7\u306e 3","Step 4 of 6":"\u51686\u30b9\u30c6\u30c3\u30d7\u306e 4","Step 5 of 6":"\u51686\u30b9\u30c6\u30c3\u30d7\u306e 5","Step 6 of 6":"\u51686\u30b9\u30c6\u30c3\u30d7\u306e 6","Copy Network":"\u30b3\u30d4\u30fc \u00b7 \u30cd\u30c3\u30c8\u30ef\u30fc\u30af","Copy Chain ID":"\u30b3\u30d4\u30fc \u00b7 \u30c1\u30a7\u30fc\u30f3 ID","Copy Currency Symbol":"\u30b3\u30d4\u30fc \u00b7 \u901a\u8ca8\u30b7\u30f3\u30dc\u30eb","Copy RPC URL":"\u30b3\u30d4\u30fc \u00b7 RPC URL","Copy Explorer":"\u30b3\u30d4\u30fc \u00b7 \u30a8\u30af\u30b9\u30d7\u30ed\u30fc\u30e9\u30fc","Copy Mint URL":"\u30b3\u30d4\u30fc \u00b7 \u30df\u30f3\u30c8 URL","Copy EON Token":"\u30b3\u30d4\u30fc \u00b7 EON \u30c8\u30fc\u30af\u30f3","Copy EON Symbol":"\u30b3\u30d4\u30fc \u00b7 EON \u30b7\u30f3\u30dc\u30eb","Copy EON Decimals":"\u30b3\u30d4\u30fc \u00b7 EON \u5c0f\u6570\u6841\u6570","Copy Energon Cube":"\u30b3\u30d4\u30fc \u00b7 Energon Cube","Bifrost":"Bifrost","MetaMask":"MetaMask","Ledger":"Ledger","X - @EnergonProtocol":"X - @EnergonProtocol","Discord - EnergonGrid":"Discord - EnergonGrid","Flare Mainnet":"Flare Mainnet","SETUP GUIDE \u00b7 Instructions only. No wallet connection or transactions on this page.":"\u30bb\u30c3\u30c8\u30a2\u30c3\u30d7\u30ac\u30a4\u30c9 \u00b7 \u624b\u9806\u306e\u6848\u5185\u306e\u307f\u3002\u3053\u306e\u30da\u30fc\u30b8\u3067\u306f\u30a6\u30a9\u30ec\u30c3\u30c8\u63a5\u7d9a\u3084\u53d6\u5f15\u306f\u884c\u3044\u307e\u305b\u3093\u3002"},"zh-CN":{"Home":"\u9996\u9875","Protocol":"\u534f\u8bae","Protocol overview":"\u534f\u8bae\u6982\u89c8","Why One Cube":"\u4e3a\u4f55\u53ea\u80fd\u6301\u6709\u4e00\u4e2a Cube","Ecosystem":"\u751f\u6001\u7cfb\u7edf","Energon Cube":"Energon Cube","EMP / EVault":"EMP / EVault","Energon Network":"Energon Network","E.A.R.T.H.":"E.A.R.T.H.","Observer":"Observer","Resources":"\u8d44\u6e90","Wallet Setup":"\u94b1\u5305\u8bbe\u7f6e","Whitepaper":"\u767d\u76ae\u4e66","EMP reference":"EMP \u53c2\u8003\u6587\u6863","All documentation":"\u5168\u90e8\u6587\u6863","Community":"\u793e\u533a","Guardian Chronicle":"Guardian Chronicle","ENERGON":"ENERGON","DETERMINISTIC PROTOCOL":"\u786e\u5b9a\u6027\u534f\u8bae","Main navigation":"\u4e3b\u5bfc\u822a","EON Explorer":"EON \u6d4f\u89c8\u5668","CUBE Explorer":"Cube \u6d4f\u89c8\u5668","Cube Explorer":"Cube \u6d4f\u89c8\u5668","Main dashboard":"dApp \u4e3b\u4eea\u8868\u677f","WALLET SETUP":"\u94b1\u5305\u8bbe\u7f6e","Enter Energon \u2192":"\u8fdb\u5165 Energon \u2192","SETUP & ONBOARDING":"\u8bbe\u7f6e\u4e0e\u5165\u95e8","Flare Mainnet \u00b7 Start Here":"Flare \u4e3b\u7f51 \u00b7 \u4ece\u8fd9\u91cc\u5f00\u59cb","Get your wallet ready for Energon. Install a supported wallet, connect to Flare Mainnet, fund it with FLR, and mint your first Energon Cube.":"\u4e3a Energon \u51c6\u5907\u94b1\u5305\u3002\u5b89\u88c5\u53d7\u652f\u6301\u7684\u94b1\u5305\uff0c\u8fde\u63a5 Flare \u4e3b\u7f51\uff0c\u8f6c\u5165 FLR\uff0c\u5e76\u94f8\u9020\u60a8\u7684\u9996\u4e2a Energon Cube\u3002","Install a Wallet":"\u5b89\u88c5\u94b1\u5305","Select Flare":"\u9009\u62e9 Flare","Fund with FLR":"\u8f6c\u5165 FLR","Mint an Energon Cube":"\u94f8\u9020 Energon Cube","Choose your setup method":"\u9009\u62e9\u8bbe\u7f6e\u65b9\u5f0f","Bifrost is the recommended mobile wallet. Choose the method that fits your device.":"\u63a8\u8350\u4f7f\u7528 Bifrost \u79fb\u52a8\u94b1\u5305\u3002\u8bf7\u9009\u62e9\u9002\u5408\u60a8\u8bbe\u5907\u7684\u65b9\u5f0f\u3002","RECOMMENDED":"\u63a8\u8350","Mobile \u00b7 Flare Support":"\u79fb\u52a8\u7aef \u00b7 \u652f\u6301 Flare","Mobile wallet with Flare support.":"\u652f\u6301 Flare \u7684\u79fb\u52a8\u94b1\u5305\u3002","Browser & Mobile":"\u6d4f\u89c8\u5668\u4e0e\u79fb\u52a8\u7aef","Browser extension or mobile wallet.":"\u6d4f\u89c8\u5668\u6269\u5c55\u7a0b\u5e8f\u6216\u79fb\u52a8\u94b1\u5305\u3002","Hardware Wallet":"\u786c\u4ef6\u94b1\u5305","Hardware signing with MetaMask.":"\u901a\u8fc7 MetaMask \u8fdb\u884c\u786c\u4ef6\u7b7e\u540d\u3002","\u25c7 Security First":"\u25c7 \u5b89\u5168\u7b2c\u4e00","\u25ce Flare Mainnet \u2014 Network Details":"\u25ce Flare \u4e3b\u7f51 \u2014 \u7f51\u7edc\u4fe1\u606f","Public EON and Energon Cube contract details":"EON \u4e0e Energon Cube \u516c\u5f00\u5408\u7ea6\u8be6\u60c5","Network":"\u7f51\u7edc","Chain ID":"\u94fe ID","Currency Symbol":"\u8d27\u5e01\u7b26\u53f7","RPC URL":"RPC URL","Explorer":"\u533a\u5757\u6d4f\u89c8\u5668","Mint URL":"\u94f8\u9020\u7f51\u5740","EON Token":"EON \u4ee3\u5e01","EON Symbol":"EON \u7b26\u53f7","EON Decimals":"EON \u5c0f\u6570\u4f4d\u6570","Copy":"\u590d\u5236","Guided setup journey":"\u5206\u6b65\u8bbe\u7f6e\u6307\u5357","Wallet-specific instructions \u00b7 Navigation only, no on-chain verification":"\u94b1\u5305\u4e13\u7528\u6307\u5357 \u00b7 \u4ec5\u7528\u4e8e\u5bfc\u822a\uff0c\u4e0d\u8fdb\u884c\u94fe\u4e0a\u9a8c\u8bc1","Install Wallet":"\u5b89\u88c5\u94b1\u5305","Set Up & Secure":"\u8bbe\u7f6e\u4e0e\u5b89\u5168","Select Flare Network":"\u9009\u62e9 Flare \u7f51\u7edc","Add EON (if needed)":"\u6dfb\u52a0 EON\uff08\u5982\u9700\u8981\uff09","Connect, Mint & Verify":"\u8fde\u63a5\u3001\u94f8\u9020\u4e0e\u9a8c\u8bc1","Option A \u2014 Bifrost Wallet \u00b7 Recommended":"\u65b9\u5f0f A \u2014 Bifrost \u94b1\u5305 \u00b7 \u63a8\u8350","Option B \u2014 MetaMask":"\u65b9\u5f0f B \u2014 MetaMask","Option C \u2014 Ledger Hardware Wallet":"\u65b9\u5f0f C \u2014 Ledger \u786c\u4ef6\u94b1\u5305","\u2190 Previous":"\u2190 \u4e0a\u4e00\u6b65","Next Step \u2192":"\u4e0b\u4e00\u6b65 \u2192","Final stage":"\u6700\u540e\u4e00\u6b65","View full guide":"\u67e5\u770b\u5b8c\u6574\u6307\u5357","Show guided steps":"\u663e\u793a\u5206\u6b65\u6307\u5357","Full guide":"\u5b8c\u6574\u6307\u5357","Stage {n} of 6":"\u7b2c {n} \u9636\u6bb5\uff0c\u5171 6 \u9636\u6bb5","Step {n} of 6":"\u7b2c {n} \u6b65\uff0c\u5171 6 \u6b65","instructions only":"\u4ec5\u4e3a\u64cd\u4f5c\u6307\u5357","Guardian rule & funding":"\u5b88\u62a4\u8005\u89c4\u5219\u4e0e\u8d44\u91d1\u51c6\u5907","ENERGON \u00b7 Minimal surface. Observable state.":"ENERGON \u00b7 \u6700\u5c0f\u754c\u9762\u3002\u53ef\u89c2\u5bdf\u72b6\u6001\u3002","\u2190 Back":"\u2190 \u8fd4\u56de","Mint Site":"\u94f8\u9020\u7f51\u7ad9","Setup overview":"\u8bbe\u7f6e\u6982\u89c8","Setup stages":"\u8bbe\u7f6e\u9636\u6bb5","Page language":"\u9875\u9762\u8bed\u8a00","Public value copied. Verify before use.":"\u5df2\u590d\u5236\u516c\u5f00\u4fe1\u606f\u3002\u4f7f\u7528\u524d\u8bf7\u6838\u5b9e\u3002","Copy unavailable. Select and copy the displayed public value manually.":"\u65e0\u6cd5\u590d\u5236\u3002\u8bf7\u624b\u52a8\u9009\u62e9\u5e76\u590d\u5236\u663e\u793a\u7684\u516c\u5f00\u4fe1\u606f\u3002","ENERGON \u2014 Wallet Setup":"ENERGON \u2014 \u94b1\u5305\u8bbe\u7f6e","Wallet setup guide for Energon on Flare Mainnet.":"Flare \u4e3b\u7f51\u4e0a\u7684 Energon \u94b1\u5305\u8bbe\u7f6e\u6307\u5357\u3002","Step 1 of 6":"\u7b2c 1 \u6b65\uff0c\u5171 6 \u6b65","Step 2 of 6":"\u7b2c 2 \u6b65\uff0c\u5171 6 \u6b65","Step 3 of 6":"\u7b2c 3 \u6b65\uff0c\u5171 6 \u6b65","Step 4 of 6":"\u7b2c 4 \u6b65\uff0c\u5171 6 \u6b65","Step 5 of 6":"\u7b2c 5 \u6b65\uff0c\u5171 6 \u6b65","Step 6 of 6":"\u7b2c 6 \u6b65\uff0c\u5171 6 \u6b65","Copy Network":"\u590d\u5236 \u00b7 \u7f51\u7edc","Copy Chain ID":"\u590d\u5236 \u00b7 \u94fe ID","Copy Currency Symbol":"\u590d\u5236 \u00b7 \u8d27\u5e01\u7b26\u53f7","Copy RPC URL":"\u590d\u5236 \u00b7 RPC URL","Copy Explorer":"\u590d\u5236 \u00b7 \u533a\u5757\u6d4f\u89c8\u5668","Copy Mint URL":"\u590d\u5236 \u00b7 \u94f8\u9020\u7f51\u5740","Copy EON Token":"\u590d\u5236 \u00b7 EON \u4ee3\u5e01","Copy EON Symbol":"\u590d\u5236 \u00b7 EON \u7b26\u53f7","Copy EON Decimals":"\u590d\u5236 \u00b7 EON \u5c0f\u6570\u4f4d\u6570","Copy Energon Cube":"\u590d\u5236 \u00b7 Energon Cube","Bifrost":"Bifrost","MetaMask":"MetaMask","Ledger":"Ledger","X - @EnergonProtocol":"X - @EnergonProtocol","Discord - EnergonGrid":"Discord - EnergonGrid","Flare Mainnet":"Flare Mainnet","SETUP GUIDE \u00b7 Instructions only. No wallet connection or transactions on this page.":"\u8bbe\u7f6e\u6307\u5357 \u00b7 \u4ec5\u63d0\u4f9b\u64cd\u4f5c\u8bf4\u660e\u3002\u672c\u9875\u9762\u4e0d\u8fde\u63a5\u94b1\u5305\uff0c\u4e5f\u4e0d\u6267\u884c\u4ea4\u6613\u3002"}};
+const select=document.getElementById('wallet-language');
+const localeKey='energon.homepage.locale.v1';
+function valid(v){if(v==='pt')v='pt-BR';if(v==='zh')v='zh-CN';return Object.prototype.hasOwnProperty.call(words,v)?v:null;}
+let locale='en';try{locale=valid(localStorage.getItem(localeKey))||'en';}catch(e){}
+locale=valid(new URLSearchParams(location.search).get('lang'))||locale;
+function tr(k){return words[locale][k]??k;}
+const texts=[],attrs=[];
+const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+while(walk.nextNode()){const n=walk.currentNode,raw=n.nodeValue,k=raw.trim();if(k&&Object.prototype.hasOwnProperty.call(words.en,k)&&!n.parentElement.closest('script,style,select,code,li,.note,#prev,#next,#full,#guide-status,#copy-status,.phase-text>p:not(.intro)'))texts.push([n,k,raw.match(/^\s*/)[0],raw.match(/\s*$/)[0]]);}
+for(const el of document.querySelectorAll('[aria-label]')){const k=el.getAttribute('aria-label');if(Object.prototype.hasOwnProperty.call(words.en,k))attrs.push([el,k]);}
+for(const el of document.querySelectorAll('li,.note,.phase-text>p:not(.intro)'))el.lang='en';
+
+const guideTranslations={"es":{"b_install":"Instala Bifrost Wallet desde su ficha oficial en la tienda de aplicaciones y crea una cartera nueva o importa una que ya controles.","m_install":"Instala MetaMask desde su fuente oficial o ficha oficial de la tienda de aplicaciones; despu\u00e9s crea o importa tu cartera.","backup":"Si creas una cartera nueva, anota la frase de recuperaci\u00f3n y gu\u00e1rdala de forma segura sin conexi\u00f3n. Completa el proceso de copia de seguridad y verificaci\u00f3n de @W@ antes de enviar fondos.","b_account":"Abre Bifrost y comprueba que utilizas la cuenta que quieres usar con Energon.","b_network":"Selecciona Flare / Flare Mainnet.","b_receive":"Pulsa Recibir (Receive) y copia tu direcci\u00f3n de Flare. Compru\u00e9bala cuidadosamente antes de enviar fondos.","fund":"Env\u00eda o retira FLR mediante la red Flare a esa direcci\u00f3n. Si es tu primera transferencia, considera enviar primero una peque\u00f1a cantidad de prueba.","wait_balance":"Espera a que aparezca el saldo de FLR antes de continuar.","b_token":"Si EON a\u00fan no aparece, abre Recibir (Receive), busca Energon o EON y elige A\u00f1adir token personalizado (Add Custom Token) si hace falta. Selecciona Flare y pega: [[0]] . Verifica que el token muestra EON antes de a\u00f1adirlo.","b_browser":"Abre el navegador Web3 integrado de Bifrost.","mint_url":"Abre la URL oficial de acu\u00f1aci\u00f3n de Energon: [[0]] .","connect":"Verifica la URL antes de conectar. Pulsa Conectar cartera (Connect Wallet) en la dApp de Energon y aprueba la solicitud de conexi\u00f3n en @W@.","account_network":"Comprueba que la cuenta conectada sea la misma que financiaste y que la red seleccionada sea Flare Mainnet.","no_cube":"Antes de acu\u00f1ar, confirma que esta cartera no contiene ya un Energon Cube. Si ya tiene uno, detente aqu\u00ed.","mint_one":"Sigue las instrucciones de la dApp de Energon para acu\u00f1ar un solo Energon Cube.","review":"Revisa cuidadosamente los detalles de la transacci\u00f3n en @W@, confirma que firmas en Flare y aprueba la transacci\u00f3n.","wait_mint":"Espera la confirmaci\u00f3n de la transacci\u00f3n. No env\u00edes otra acu\u00f1aci\u00f3n solo porque la cartera tarde en actualizarse.","explorer":"Si la cartera no se ha actualizado, usa Flare Explorer para revisar la transacci\u00f3n de acu\u00f1aci\u00f3n confirmada y la actividad del Cube en cadena.","visible_eon":"Confirma que EON aparece en @W@. Si no aparece autom\u00e1ticamente, utiliza la direcci\u00f3n oficial del contrato EON indicada arriba para a\u00f1adirlo manualmente.","return":"Vuelve a Energon y reconecta la misma cartera. El estado Guardian previsto es COHERENT (coherente): exactamente un Energon Cube.","m_custom":"Abre el selector de red. Si Flare est\u00e1 disponible, a\u00f1\u00e1dela o selecci\u00f3nala. Si no, elige A\u00f1adir red personalizada (Add a custom network) e introduce: nombre de red: Flare Mainnet; RPC: [[0]] ; ID de cadena: [[1]] ; s\u00edmbolo: [[2]] ; explorador: [[3]] .","m_switch":"Cambia MetaMask a Flare Mainnet.","m_account":"Selecciona la cuenta de MetaMask que usar\u00e1s con Energon y copia su direcci\u00f3n de recepci\u00f3n.","m_token":"A\u00f1ade EON con la opci\u00f3n de importar token o token personalizado de MetaMask y pega: [[0]] . Comprueba EON y 18 decimales si MetaMask muestra esos campos; despu\u00e9s importa el token.","m_browser":"En MetaMask m\u00f3vil, abre el navegador integrado. En escritorio, abre el sitio de acu\u00f1aci\u00f3n de Energon en el navegador con la extensi\u00f3n MetaMask instalada.","l_init":"Inicializa Ledger siguiendo su procedimiento oficial. Anota su frase de recuperaci\u00f3n y gu\u00e1rdala de forma segura sin conexi\u00f3n. Usa exclusivamente la aplicaci\u00f3n complementaria oficial de Ledger para configurar el dispositivo e instalar aplicaciones.","l_eth":"En la aplicaci\u00f3n complementaria oficial de Ledger, abre el gestor de dispositivos e instala la aplicaci\u00f3n Ethereum en Ledger.","l_connect_hw":"Instala o abre MetaMask y conecta Ledger como cartera de hardware.","l_account":"Selecciona la cuenta o direcci\u00f3n de Ledger que quieres usar y compru\u00e9bala cuidadosamente. Esa es la direcci\u00f3n controlada por Ledger que utilizar\u00e1s con Energon.","l_network":"A\u00f1ade o selecciona Flare Mainnet en MetaMask con los datos de red indicados arriba.","l_check":"Comprueba que MetaMask muestra la cuenta correcta de Ledger con Flare Mainnet seleccionado.","l_fund":"Env\u00eda o retira FLR mediante la red Flare a esa direcci\u00f3n controlada por Ledger. Considera primero una peque\u00f1a transferencia de prueba.","l_token":"A\u00f1ade EON a MetaMask con: [[0]] . Comprueba EON y 18 decimales si se muestran esos campos.","l_open":"Abre [[0]] en el navegador donde est\u00e9 disponible MetaMask conectado a Ledger.","l_verify":"Verifica la URL, conecta MetaMask y confirma que la cuenta seleccionada sea la direcci\u00f3n controlada por Ledger que financiaste.","l_no_cube":"Antes de acu\u00f1ar, confirma que esta direcci\u00f3n de Ledger no contiene ya un Energon Cube. Si ya tiene uno, detente aqu\u00ed.","l_review":"Cuando MetaMask solicite la transacci\u00f3n, revisa all\u00ed los detalles y verifica la transacci\u00f3n en la pantalla del dispositivo Ledger antes de aprobarla f\u00edsicamente.","l_return":"Confirma que EON aparece en MetaMask y vuelve a Energon con la misma cuenta Ledger. El estado Guardian previsto es COHERENT (coherente): exactamente un Energon Cube.","security_start":"Antes de empezar: instala carteras solo desde su sitio oficial o la ficha oficial de la tienda. Anota tu frase de recuperaci\u00f3n y gu\u00e1rdala sin conexi\u00f3n. Nunca la env\u00edes a nadie, nunca la introduzcas en Energon y nunca la escribas en ning\u00fan sitio web.","security_url":"Seguridad: comprueba siempre que la URL de acu\u00f1aci\u00f3n sea exactamente [[0]] . Energon nunca te pedir\u00e1 tu frase de recuperaci\u00f3n ni tu clave privada.","fund_note":"Fondos: necesitas FLR en Flare Mainnet para las comisiones de red y la transacci\u00f3n de acu\u00f1aci\u00f3n. Al retirar FLR de un exchange, verifica que la red de retiro sea Flare. Para una primera transferencia, considera enviar primero una peque\u00f1a cantidad de prueba.","guardian":"Regla Guardian: cero Cubes = SILENT (silencioso). Exactamente uno = COHERENT (coherente). Dos o m\u00e1s = FRACTURED (fracturado). Si esta cartera ya tiene un Energon Cube, no acu\u00f1es otro en la misma cartera.","m_note":"La configuraci\u00f3n de red de MetaMask es espec\u00edfica de cada dispositivo. Si utilizas la misma cuenta en otro dispositivo, quiz\u00e1 debas a\u00f1adir Flare Mainnet all\u00ed por separado.","l_note":"Nunca introduzcas la frase de recuperaci\u00f3n de Ledger en MetaMask, Energon, un navegador ni ning\u00fan sitio web. Energon nunca te la pedir\u00e1.","l_intro":"Ledger mantiene la firma de transacciones en el dispositivo de hardware. Para esta configuraci\u00f3n, usa Ledger junto con MetaMask para interactuar con Flare y Energon.","review_label":"REVISI\u00d3N LOCAL \u00b7 Gu\u00eda multiling\u00fce en evaluaci\u00f3n. Sin conexi\u00f3n de cartera ni transacciones.","app_ios":"App Store (iOS)","app_android":"Android / Google Play","app_desktop":"Escritorio / extensi\u00f3n de navegador","app_explorer":"Abrir CUBE en Explorer","app_referral":"Compra opcional de Ledger \u2014 enlace de referido","app_ledger":"Descarga oficial de la aplicaci\u00f3n Ledger"},"pt-BR":{"b_install":"Instale a Bifrost Wallet pela loja oficial de aplicativos e crie uma carteira nova ou importe uma que voc\u00ea j\u00e1 controla.","m_install":"Instale a MetaMask pela fonte oficial ou loja oficial de aplicativos; depois crie ou importe sua carteira.","backup":"Se criar uma carteira nova, anote a frase de recupera\u00e7\u00e3o e guarde-a com seguran\u00e7a offline. Conclua o processo de backup e verifica\u00e7\u00e3o da @W@ antes de depositar fundos.","b_account":"Abra a Bifrost e confirme que est\u00e1 usando a conta escolhida para o Energon.","b_network":"Selecione Flare / Flare Mainnet.","b_receive":"Toque em Receber (Receive) e copie seu endere\u00e7o Flare. Confira o endere\u00e7o cuidadosamente antes de enviar fundos.","fund":"Envie ou retire FLR pela rede Flare para esse endere\u00e7o. Se for a primeira transfer\u00eancia, considere enviar primeiro uma pequena quantia de teste.","wait_balance":"Aguarde o saldo de FLR aparecer antes de continuar.","b_token":"Se EON ainda n\u00e3o aparecer, abra Receber (Receive), procure Energon ou EON e escolha Adicionar token personalizado (Add Custom Token), se necess\u00e1rio. Selecione Flare e cole: [[0]] . Verifique se o token mostra EON antes de adicion\u00e1-lo.","b_browser":"Abra o navegador Web3 integrado da Bifrost.","mint_url":"Abra a URL oficial de mintagem do Energon: [[0]] .","connect":"Verifique a URL antes de conectar. Toque/clique em Conectar carteira (Connect Wallet) na dApp Energon e aprove a solicita\u00e7\u00e3o de conex\u00e3o na @W@.","account_network":"Confirme que a conta conectada \u00e9 a mesma que recebeu os fundos e que a rede selecionada \u00e9 Flare Mainnet.","no_cube":"Antes de mintar, confirme que esta carteira ainda n\u00e3o possui um Energon Cube. Se j\u00e1 possuir um, pare aqui.","mint_one":"Siga as instru\u00e7\u00f5es da dApp Energon para mintar apenas um Energon Cube.","review":"Revise cuidadosamente os detalhes da transa\u00e7\u00e3o na @W@, confirme que est\u00e1 assinando na Flare e aprove a transa\u00e7\u00e3o.","wait_mint":"Aguarde a confirma\u00e7\u00e3o da transa\u00e7\u00e3o. N\u00e3o envie outra mintagem apenas porque a carteira demora a atualizar.","explorer":"Se a carteira ainda n\u00e3o tiver atualizado, use o Flare Explorer para verificar a transa\u00e7\u00e3o de mintagem confirmada e a atividade do Cube on-chain.","visible_eon":"Confirme que EON est\u00e1 vis\u00edvel na @W@. Se n\u00e3o aparecer automaticamente, use o endere\u00e7o oficial do contrato EON acima para adicion\u00e1-lo manualmente.","return":"Volte ao Energon e reconecte a mesma carteira. O estado Guardian pretendido \u00e9 COHERENT (coerente): exatamente um Energon Cube.","m_custom":"Abra o seletor de redes. Se Flare estiver dispon\u00edvel, adicione ou selecione. Caso contr\u00e1rio, escolha Adicionar rede personalizada (Add a custom network) e informe: nome: Flare Mainnet; RPC: [[0]] ; ID da rede: [[1]] ; s\u00edmbolo: [[2]] ; explorador: [[3]] .","m_switch":"Mude a MetaMask para Flare Mainnet.","m_account":"Selecione a conta MetaMask que usar\u00e1 com o Energon e copie o endere\u00e7o de recebimento.","m_token":"Adicione EON pela op\u00e7\u00e3o de importar token/token personalizado da MetaMask e cole: [[0]] . Confira EON e 18 casas decimais se a MetaMask exibir esses campos; depois importe o token.","m_browser":"Na MetaMask Mobile, abra o navegador integrado. No computador, abra o site de mintagem do Energon no navegador com a extens\u00e3o MetaMask instalada.","l_init":"Inicialize o Ledger pelo procedimento oficial. Anote a frase de recupera\u00e7\u00e3o e guarde-a com seguran\u00e7a offline. Use somente o aplicativo oficial do Ledger para configurar o dispositivo e instalar aplicativos.","l_eth":"No aplicativo oficial do Ledger, abra o gerenciador do dispositivo e instale o aplicativo Ethereum no Ledger.","l_connect_hw":"Instale ou abra a MetaMask e conecte o Ledger como carteira de hardware.","l_account":"Selecione a conta ou endere\u00e7o Ledger que pretende usar e confira com cuidado. Esse \u00e9 o endere\u00e7o controlado pelo Ledger que ser\u00e1 usado no Energon.","l_network":"Adicione ou selecione Flare Mainnet na MetaMask usando os dados de rede acima.","l_check":"Confirme que a MetaMask mostra a conta Ledger correta com Flare Mainnet selecionada.","l_fund":"Envie ou retire FLR pela rede Flare para esse endere\u00e7o controlado pelo Ledger. Considere primeiro uma pequena transfer\u00eancia de teste.","l_token":"Adicione EON \u00e0 MetaMask usando: [[0]] . Confira EON e 18 casas decimais se esses campos forem exibidos.","l_open":"Abra [[0]] no navegador em que a MetaMask conectada ao Ledger est\u00e1 dispon\u00edvel.","l_verify":"Verifique a URL, conecte a MetaMask e confirme que a conta selecionada \u00e9 o endere\u00e7o controlado pelo Ledger que recebeu os fundos.","l_no_cube":"Antes de mintar, confirme que esse endere\u00e7o Ledger ainda n\u00e3o possui um Energon Cube. Se j\u00e1 possuir um, pare aqui.","l_review":"Quando a MetaMask solicitar a transa\u00e7\u00e3o, revise os detalhes nela e verifique a transa\u00e7\u00e3o na tela do dispositivo Ledger antes de aprov\u00e1-la fisicamente.","l_return":"Confirme que EON est\u00e1 vis\u00edvel na MetaMask e volte ao Energon com a mesma conta Ledger. O estado Guardian pretendido \u00e9 COHERENT (coerente): exatamente um Energon Cube.","security_start":"Antes de come\u00e7ar: instale carteiras apenas pelo site oficial ou pela loja oficial. Anote a frase de recupera\u00e7\u00e3o e mantenha-a offline. Nunca a envie a ningu\u00e9m, nunca a informe no Energon e nunca a digite em nenhum site.","security_url":"Seguran\u00e7a: confirme sempre que a URL de mintagem seja exatamente [[0]] . O Energon nunca solicitar\u00e1 sua frase de recupera\u00e7\u00e3o nem sua chave privada.","fund_note":"Fundos: voc\u00ea precisa de FLR na Flare Mainnet para as taxas da rede e a transa\u00e7\u00e3o de mintagem. Ao retirar FLR de uma corretora, confirme que a rede de retirada \u00e9 Flare. Na primeira transfer\u00eancia, considere enviar primeiro uma pequena quantia de teste.","guardian":"Regra Guardian: zero Cubes = SILENT (silencioso). Exatamente um = COHERENT (coerente). Dois ou mais = FRACTURED (fraturado). Se esta carteira j\u00e1 possui um Energon Cube, n\u00e3o minte outro na mesma carteira.","m_note":"As configura\u00e7\u00f5es de rede da MetaMask s\u00e3o espec\u00edficas de cada dispositivo. Se usar a mesma conta em outro dispositivo, talvez precise adicionar Flare Mainnet separadamente.","l_note":"Nunca digite a frase de recupera\u00e7\u00e3o do Ledger na MetaMask, no Energon, em um navegador ou em qualquer site. O Energon nunca a solicitar\u00e1.","l_intro":"O Ledger mant\u00e9m a assinatura das transa\u00e7\u00f5es no dispositivo de hardware. Nesta configura\u00e7\u00e3o, use Ledger com MetaMask para interagir com Flare e Energon.","review_label":"REVIS\u00c3O LOCAL \u00b7 Guia multil\u00edngue em avalia\u00e7\u00e3o. Sem conex\u00e3o de carteira ou transa\u00e7\u00f5es.","app_ios":"App Store (iOS)","app_android":"Android / Google Play","app_desktop":"Computador / extens\u00e3o de navegador","app_explorer":"Abrir CUBE no Explorer","app_referral":"Compra opcional de Ledger \u2014 link de indica\u00e7\u00e3o","app_ledger":"Download oficial do aplicativo Ledger"},"fr":{"b_install":"Installez Bifrost Wallet depuis sa fiche officielle dans la boutique d\u2019applications, puis cr\u00e9ez un portefeuille ou importez-en un que vous contr\u00f4lez d\u00e9j\u00e0.","m_install":"Installez MetaMask depuis sa source officielle ou sa fiche officielle dans la boutique d\u2019applications, puis cr\u00e9ez ou importez votre portefeuille.","backup":"Si vous cr\u00e9ez un portefeuille, notez la phrase de r\u00e9cup\u00e9ration et conservez-la en s\u00e9curit\u00e9 hors ligne. Terminez la proc\u00e9dure de sauvegarde et de v\u00e9rification de @W@ avant de l\u2019alimenter.","b_account":"Ouvrez Bifrost et v\u00e9rifiez que vous utilisez le compte pr\u00e9vu pour Energon.","b_network":"S\u00e9lectionnez Flare / Flare Mainnet.","b_receive":"Appuyez sur Recevoir (Receive) et copiez votre adresse Flare. V\u00e9rifiez-la attentivement avant d\u2019envoyer des fonds.","fund":"Envoyez ou retirez des FLR via le r\u00e9seau Flare vers cette adresse. Pour un premier transfert, envisagez d\u2019envoyer d\u2019abord un petit montant de test.","wait_balance":"Attendez que le solde de FLR s\u2019affiche avant de continuer.","b_token":"Si EON n\u2019appara\u00eet pas, ouvrez Recevoir (Receive), recherchez Energon ou EON, puis choisissez Ajouter un jeton personnalis\u00e9 (Add Custom Token) si n\u00e9cessaire. S\u00e9lectionnez Flare et collez : [[0]] . V\u00e9rifiez que le jeton affiche EON avant de l\u2019ajouter.","b_browser":"Ouvrez le navigateur Web3 int\u00e9gr\u00e9 de Bifrost.","mint_url":"Ouvrez l\u2019URL officielle de cr\u00e9ation Energon : [[0]] .","connect":"V\u00e9rifiez l\u2019URL avant de vous connecter. Appuyez sur Connect Wallet (Connecter le portefeuille) dans la dApp Energon et approuvez la demande dans @W@.","account_network":"V\u00e9rifiez que le compte connect\u00e9 est celui que vous avez aliment\u00e9 et que le r\u00e9seau s\u00e9lectionn\u00e9 est Flare Mainnet.","no_cube":"Avant de cr\u00e9er un Cube, v\u00e9rifiez que ce portefeuille ne d\u00e9tient pas d\u00e9j\u00e0 un Energon Cube. S\u2019il en d\u00e9tient un, arr\u00eatez-vous ici.","mint_one":"Suivez les instructions de la dApp Energon pour cr\u00e9er un seul Energon Cube.","review":"Examinez attentivement les d\u00e9tails de la transaction dans @W@, confirmez que vous signez sur Flare, puis approuvez la transaction.","wait_mint":"Attendez la confirmation de la transaction. Ne relancez pas la cr\u00e9ation simplement parce que l\u2019affichage du portefeuille tarde \u00e0 s\u2019actualiser.","explorer":"Si le portefeuille ne s\u2019est pas actualis\u00e9, utilisez Flare Explorer pour examiner la transaction de cr\u00e9ation confirm\u00e9e et l\u2019activit\u00e9 du Cube sur la blockchain.","visible_eon":"V\u00e9rifiez qu\u2019EON est visible dans @W@. S\u2019il ne s\u2019affiche pas automatiquement, utilisez l\u2019adresse officielle du contrat EON ci-dessus pour l\u2019ajouter manuellement.","return":"Revenez sur Energon et reconnectez le m\u00eame portefeuille. L\u2019\u00e9tat Guardian vis\u00e9 est COHERENT (coh\u00e9rent) : exactement un Energon Cube.","m_custom":"Ouvrez le s\u00e9lecteur de r\u00e9seau. Si Flare est disponible, ajoutez-le ou s\u00e9lectionnez-le. Sinon, choisissez Add a custom network (Ajouter un r\u00e9seau personnalis\u00e9) et saisissez : nom : Flare Mainnet ; RPC : [[0]] ; ID de cha\u00eene : [[1]] ; symbole : [[2]] ; explorateur : [[3]] .","m_switch":"Basculez MetaMask sur Flare Mainnet.","m_account":"S\u00e9lectionnez le compte MetaMask pr\u00e9vu pour Energon et copiez son adresse de r\u00e9ception.","m_token":"Ajoutez EON via l\u2019option d\u2019importation de jeton ou de jeton personnalis\u00e9 de MetaMask et collez : [[0]] . V\u00e9rifiez EON et 18 d\u00e9cimales si MetaMask affiche ces champs, puis importez le jeton.","m_browser":"Sur MetaMask Mobile, ouvrez le navigateur int\u00e9gr\u00e9. Sur ordinateur, ouvrez le site de cr\u00e9ation Energon dans le navigateur o\u00f9 l\u2019extension MetaMask est install\u00e9e.","l_init":"Initialisez Ledger selon la proc\u00e9dure officielle. Notez sa phrase de r\u00e9cup\u00e9ration et conservez-la en s\u00e9curit\u00e9 hors ligne. Utilisez uniquement l\u2019application compagnon officielle de Ledger pour configurer l\u2019appareil et installer les applications.","l_eth":"Dans l\u2019application compagnon officielle de Ledger, ouvrez le gestionnaire de l\u2019appareil et installez l\u2019application Ethereum sur Ledger.","l_connect_hw":"Installez ou ouvrez MetaMask et connectez Ledger en tant que portefeuille mat\u00e9riel.","l_account":"S\u00e9lectionnez le compte ou l\u2019adresse Ledger souhait\u00e9 et v\u00e9rifiez-le attentivement. C\u2019est l\u2019adresse contr\u00f4l\u00e9e par Ledger que vous utiliserez avec Energon.","l_network":"Ajoutez ou s\u00e9lectionnez Flare Mainnet dans MetaMask \u00e0 l\u2019aide des informations r\u00e9seau ci-dessus.","l_check":"V\u00e9rifiez que MetaMask affiche le bon compte Ledger et que Flare Mainnet est s\u00e9lectionn\u00e9.","l_fund":"Envoyez ou retirez des FLR via Flare vers cette adresse contr\u00f4l\u00e9e par Ledger. Envisagez d\u2019abord un petit transfert de test.","l_token":"Ajoutez EON \u00e0 MetaMask avec : [[0]] . V\u00e9rifiez EON et 18 d\u00e9cimales si ces champs sont affich\u00e9s.","l_open":"Ouvrez [[0]] dans le navigateur o\u00f9 MetaMask connect\u00e9 \u00e0 Ledger est disponible.","l_verify":"V\u00e9rifiez l\u2019URL, connectez MetaMask et assurez-vous que le compte s\u00e9lectionn\u00e9 est l\u2019adresse contr\u00f4l\u00e9e par Ledger que vous avez aliment\u00e9e.","l_no_cube":"Avant de cr\u00e9er un Cube, v\u00e9rifiez que cette adresse Ledger ne d\u00e9tient pas d\u00e9j\u00e0 un Energon Cube. Si elle en d\u00e9tient un, arr\u00eatez-vous ici.","l_review":"Lorsque MetaMask demande la transaction, examinez-y les d\u00e9tails, puis v\u00e9rifiez la transaction sur l\u2019\u00e9cran de l\u2019appareil Ledger avant de l\u2019approuver physiquement.","l_return":"V\u00e9rifiez qu\u2019EON est visible dans MetaMask et revenez sur Energon avec le m\u00eame compte Ledger. L\u2019\u00e9tat Guardian vis\u00e9 est COHERENT (coh\u00e9rent) : exactement un Energon Cube.","security_start":"Avant de commencer : installez les portefeuilles uniquement depuis leur site officiel ou leur fiche officielle en boutique. Notez la phrase de r\u00e9cup\u00e9ration et gardez-la hors ligne. Ne l\u2019envoyez \u00e0 personne, ne la saisissez jamais dans Energon ni sur aucun site web.","security_url":"S\u00e9curit\u00e9 : v\u00e9rifiez toujours que l\u2019URL de cr\u00e9ation est exactement [[0]] . Energon ne demandera jamais votre phrase de r\u00e9cup\u00e9ration ni votre cl\u00e9 priv\u00e9e.","fund_note":"Financement : vous avez besoin de FLR sur Flare Mainnet pour les frais r\u00e9seau et la transaction de cr\u00e9ation. En retirant des FLR d\u2019une plateforme d\u2019\u00e9change, v\u00e9rifiez que le r\u00e9seau de retrait est Flare. Pour un premier transfert, envisagez d\u2019abord un petit montant de test.","guardian":"R\u00e8gle Guardian : z\u00e9ro Cube = SILENT (silencieux). Exactement un = COHERENT (coh\u00e9rent). Deux ou plus = FRACTURED (fractur\u00e9). Si ce portefeuille poss\u00e8de d\u00e9j\u00e0 un Energon Cube, n\u2019en cr\u00e9ez pas un autre dans le m\u00eame portefeuille.","m_note":"Les param\u00e8tres r\u00e9seau de MetaMask sont propres \u00e0 chaque appareil. Si vous utilisez le m\u00eame compte sur un autre appareil, vous devrez peut-\u00eatre y ajouter Flare Mainnet s\u00e9par\u00e9ment.","l_note":"Ne saisissez jamais la phrase de r\u00e9cup\u00e9ration Ledger dans MetaMask, Energon, un navigateur ou un site web. Energon ne la demandera jamais.","l_intro":"Ledger conserve la signature des transactions sur l\u2019appareil mat\u00e9riel. Pour cette configuration, utilisez Ledger avec MetaMask pour interagir avec Flare et Energon.","review_label":"APER\u00c7U LOCAL \u00b7 Guide multilingue en cours de validation. Sans connexion de portefeuille ni transaction.","app_ios":"App Store (iOS)","app_android":"Android / Google Play","app_desktop":"Ordinateur / extension de navigateur","app_explorer":"Ouvrir CUBE dans Explorer","app_referral":"Achat facultatif Ledger \u2014 lien de parrainage","app_ledger":"T\u00e9l\u00e9chargement officiel de l\u2019application Ledger"},"id":{"b_install":"Instal Bifrost Wallet dari halaman resmi toko aplikasi, lalu buat dompet baru atau impor dompet yang sudah Anda kendalikan.","m_install":"Instal MetaMask dari sumber resmi atau halaman resmi toko aplikasi, lalu buat atau impor dompet Anda.","backup":"Jika membuat dompet baru, tulis frasa pemulihan dan simpan dengan aman secara offline. Selesaikan pencadangan dan verifikasi @W@ sebelum mengisi dana.","b_account":"Buka Bifrost dan pastikan Anda memakai akun yang ingin digunakan untuk Energon.","b_network":"Pilih Flare / Flare Mainnet.","b_receive":"Ketuk Terima (Receive) dan salin alamat Flare Anda. Periksa alamat dengan teliti sebelum mengirim dana.","fund":"Kirim atau tarik FLR melalui jaringan Flare ke alamat tersebut. Jika ini transfer pertama, pertimbangkan mengirim jumlah kecil sebagai uji coba terlebih dahulu.","wait_balance":"Tunggu hingga saldo FLR muncul sebelum melanjutkan.","b_token":"Jika EON belum terlihat, buka Terima (Receive), cari Energon atau EON, lalu pilih Add Custom Token jika diperlukan. Pilih Flare dan tempel: [[0]] . Pastikan token menampilkan EON sebelum menambahkannya.","b_browser":"Buka peramban Web3 bawaan Bifrost.","mint_url":"Buka URL mint resmi Energon: [[0]] .","connect":"Periksa URL sebelum menghubungkan. Ketuk/klik Connect Wallet di dApp Energon dan setujui permintaan koneksi di @W@.","account_network":"Pastikan akun yang terhubung sama dengan akun yang telah diisi dana dan jaringan yang dipilih adalah Flare Mainnet.","no_cube":"Sebelum mint, pastikan dompet ini belum memiliki Energon Cube. Jika sudah memiliki satu, berhenti di sini.","mint_one":"Ikuti petunjuk dApp Energon untuk mint satu Energon Cube saja.","review":"Tinjau detail transaksi di @W@ dengan teliti, pastikan Anda menandatangani di Flare, lalu setujui transaksi.","wait_mint":"Tunggu konfirmasi transaksi. Jangan mengirim mint kedua hanya karena tampilan dompet belum diperbarui.","explorer":"Jika tampilan dompet belum diperbarui, gunakan Flare Explorer untuk memeriksa transaksi mint yang terkonfirmasi dan aktivitas Cube on-chain.","visible_eon":"Pastikan EON terlihat di @W@. Jika tidak muncul otomatis, gunakan alamat kontrak resmi EON di atas untuk menambahkannya secara manual.","return":"Kembali ke Energon dan hubungkan kembali dompet yang sama. Status Guardian yang dituju adalah COHERENT (koheren): tepat satu Energon Cube.","m_custom":"Buka pemilih jaringan. Jika Flare tersedia, tambah atau pilih. Jika tidak, pilih Add a custom network dan masukkan: nama jaringan Flare Mainnet; RPC [[0]] ; ID rantai [[1]] ; simbol [[2]] ; penjelajah [[3]] .","m_switch":"Alihkan MetaMask ke Flare Mainnet.","m_account":"Pilih akun MetaMask yang akan digunakan untuk Energon dan salin alamat penerimaannya.","m_token":"Tambahkan EON melalui opsi impor token/token khusus MetaMask dan tempel: [[0]] . Periksa EON dan 18 desimal jika bidang tersebut muncul, lalu impor token.","m_browser":"Di MetaMask Mobile, buka peramban bawaan. Di desktop, buka situs mint Energon pada peramban yang memiliki ekstensi MetaMask.","l_init":"Inisialisasi Ledger melalui proses resmi. Tulis frasa pemulihan Ledger dan simpan dengan aman secara offline. Gunakan hanya aplikasi pendamping resmi Ledger untuk menyiapkan perangkat dan memasang aplikasi.","l_eth":"Di aplikasi pendamping resmi Ledger, buka pengelola perangkat dan instal aplikasi Ethereum pada perangkat Ledger.","l_connect_hw":"Instal atau buka MetaMask dan hubungkan Ledger sebagai dompet perangkat keras.","l_account":"Pilih akun atau alamat Ledger yang akan digunakan dan periksa dengan teliti. Ini adalah alamat yang dikendalikan Ledger untuk digunakan dengan Energon.","l_network":"Tambah atau pilih Flare Mainnet di MetaMask menggunakan detail jaringan di atas.","l_check":"Pastikan MetaMask menampilkan akun Ledger yang benar saat Flare Mainnet dipilih.","l_fund":"Kirim atau tarik FLR melalui jaringan Flare ke alamat yang dikendalikan Ledger tersebut. Pertimbangkan transfer uji coba kecil terlebih dahulu.","l_token":"Tambahkan EON ke MetaMask menggunakan: [[0]] . Periksa EON dan 18 desimal jika bidang tersebut ditampilkan.","l_open":"Buka [[0]] di peramban yang menyediakan MetaMask yang terhubung ke Ledger.","l_verify":"Periksa URL, hubungkan MetaMask, dan pastikan akun yang dipilih adalah alamat yang dikendalikan Ledger dan telah diisi dana.","l_no_cube":"Sebelum mint, pastikan alamat Ledger ini belum memiliki Energon Cube. Jika sudah memiliki satu, berhenti di sini.","l_review":"Saat MetaMask meminta transaksi, tinjau detailnya di sana, lalu periksa transaksi pada layar perangkat Ledger sebelum menyetujuinya secara fisik.","l_return":"Pastikan EON terlihat di MetaMask dan kembali ke Energon dengan akun Ledger yang sama. Status Guardian yang dituju adalah COHERENT (koheren): tepat satu Energon Cube.","security_start":"Sebelum memulai: instal dompet hanya dari situs resmi atau halaman resmi toko aplikasi. Tulis frasa pemulihan dan simpan secara offline. Jangan pernah mengirimkannya kepada siapa pun, memasukkannya ke Energon, atau mengetiknya di situs web mana pun.","security_url":"Keamanan: selalu pastikan URL mint tepat [[0]] . Energon tidak akan pernah meminta frasa pemulihan atau kunci privat Anda.","fund_note":"Pendanaan: Anda memerlukan FLR di Flare Mainnet untuk biaya jaringan dan transaksi mint. Saat menarik FLR dari bursa, pastikan jaringan penarikan adalah Flare. Untuk transfer pertama, pertimbangkan mengirim jumlah kecil sebagai uji coba terlebih dahulu.","guardian":"Aturan Guardian: nol Cube = SILENT (diam). Tepat satu = COHERENT (koheren). Dua atau lebih = FRACTURED (terpecah). Jika dompet ini sudah memiliki satu Energon Cube, jangan mint lagi ke dompet yang sama.","m_note":"Pengaturan jaringan MetaMask berlaku per perangkat. Jika memakai akun yang sama di perangkat lain, Anda mungkin perlu menambahkan Flare Mainnet secara terpisah.","l_note":"Jangan pernah memasukkan frasa pemulihan Ledger ke MetaMask, Energon, peramban, atau situs web mana pun. Energon tidak akan pernah memintanya.","l_intro":"Ledger menjaga penandatanganan transaksi pada perangkat keras. Untuk pengaturan ini, gunakan Ledger bersama MetaMask untuk berinteraksi dengan Flare dan Energon.","review_label":"TINJAUAN LOKAL \u00b7 Panduan multibahasa dalam evaluasi. Tanpa koneksi dompet atau transaksi.","app_ios":"App Store (iOS)","app_android":"Android / Google Play","app_desktop":"Desktop / ekstensi peramban","app_explorer":"Buka CUBE di Explorer","app_referral":"Pembelian Ledger opsional \u2014 tautan rujukan","app_ledger":"Unduhan aplikasi resmi Ledger"},"ja":{"b_install":"\u516c\u5f0f\u30a2\u30d7\u30ea\u30b9\u30c8\u30a2\u304b\u3089Bifrost Wallet\u3092\u30a4\u30f3\u30b9\u30c8\u30fc\u30eb\u3057\u3001\u65b0\u3057\u3044\u30a6\u30a9\u30ec\u30c3\u30c8\u3092\u4f5c\u6210\u3059\u308b\u304b\u3001\u81ea\u5206\u304c\u7ba1\u7406\u3057\u3066\u3044\u308b\u65e2\u5b58\u306e\u30a6\u30a9\u30ec\u30c3\u30c8\u3092\u30a4\u30f3\u30dd\u30fc\u30c8\u3057\u307e\u3059\u3002","m_install":"MetaMask\u306e\u516c\u5f0f\u914d\u5e03\u5143\u307e\u305f\u306f\u516c\u5f0f\u30a2\u30d7\u30ea\u30b9\u30c8\u30a2\u304b\u3089\u30a4\u30f3\u30b9\u30c8\u30fc\u30eb\u3057\u3001\u30a6\u30a9\u30ec\u30c3\u30c8\u3092\u4f5c\u6210\u307e\u305f\u306f\u30a4\u30f3\u30dd\u30fc\u30c8\u3057\u307e\u3059\u3002","backup":"\u65b0\u898f\u30a6\u30a9\u30ec\u30c3\u30c8\u3092\u4f5c\u6210\u3059\u308b\u5834\u5408\u306f\u5fa9\u5143\u30d5\u30ec\u30fc\u30ba\u3092\u66f8\u304d\u7559\u3081\u3001\u5b89\u5168\u306b\u30aa\u30d5\u30e9\u30a4\u30f3\u3067\u4fdd\u7ba1\u3057\u307e\u3059\u3002\u5165\u91d1\u524d\u306b@W@\u306e\u30d0\u30c3\u30af\u30a2\u30c3\u30d7\u30fb\u78ba\u8a8d\u624b\u9806\u3092\u5b8c\u4e86\u3057\u3066\u304f\u3060\u3055\u3044\u3002","b_account":"Bifrost\u3092\u958b\u304d\u3001Energon\u3067\u4f7f\u7528\u3059\u308b\u4e88\u5b9a\u306e\u30a2\u30ab\u30a6\u30f3\u30c8\u3067\u3042\u308b\u3053\u3068\u3092\u78ba\u8a8d\u3057\u307e\u3059\u3002","b_network":"Flare / Flare Mainnet\u3092\u9078\u629e\u3057\u307e\u3059\u3002","b_receive":"\u300cReceive\u300d\uff08\u53d7\u53d6\uff09\u3092\u30bf\u30c3\u30d7\u3057\u3066Flare\u30a2\u30c9\u30ec\u30b9\u3092\u30b3\u30d4\u30fc\u3057\u3001\u9001\u91d1\u524d\u306b\u30a2\u30c9\u30ec\u30b9\u3092\u5341\u5206\u78ba\u8a8d\u3057\u307e\u3059\u3002","fund":"\u305d\u306e\u30a2\u30c9\u30ec\u30b9\u306bFlare\u30cd\u30c3\u30c8\u30ef\u30fc\u30af\u3092\u4f7f\u7528\u3057\u3066FLR\u3092\u9001\u91d1\u307e\u305f\u306f\u51fa\u91d1\u3057\u307e\u3059\u3002\u521d\u56de\u306f\u5c11\u984d\u306e\u30c6\u30b9\u30c8\u9001\u91d1\u3092\u691c\u8a0e\u3057\u3066\u304f\u3060\u3055\u3044\u3002","wait_balance":"FLR\u6b8b\u9ad8\u304c\u8868\u793a\u3055\u308c\u308b\u307e\u3067\u5f85\u3063\u3066\u304b\u3089\u7d9a\u3051\u307e\u3059\u3002","b_token":"EON\u304c\u8868\u793a\u3055\u308c\u306a\u3044\u5834\u5408\u306f\u300cReceive\u300d\u3092\u958b\u304d\u3001Energon\u307e\u305f\u306fEON\u3092\u691c\u7d22\u3057\u3001\u5fc5\u8981\u306b\u5fdc\u3058\u3066\u300cAdd Custom Token\u300d\u3092\u9078\u629e\u3057\u307e\u3059\u3002Flare\u3092\u9078\u3093\u3067\u6b21\u3092\u8cbc\u308a\u4ed8\u3051\u307e\u3059\uff1a[[0]] \u3002\u8ffd\u52a0\u524d\u306b\u30c8\u30fc\u30af\u30f3\u304cEON\u3068\u8868\u793a\u3055\u308c\u308b\u3053\u3068\u3092\u78ba\u8a8d\u3057\u307e\u3059\u3002","b_browser":"Bifrost\u5185\u8535\u306eWeb3\u30d6\u30e9\u30a6\u30b6\u3092\u958b\u304d\u307e\u3059\u3002","mint_url":"Energon\u306e\u516c\u5f0f\u30df\u30f3\u30c8URL\u3092\u958b\u304d\u307e\u3059\uff1a[[0]] \u3002","connect":"\u63a5\u7d9a\u524d\u306bURL\u3092\u78ba\u8a8d\u3057\u3001Energon dApp\u3067\u300cConnect Wallet\u300d\u3092\u62bc\u3057\u3066\u3001@W@\u3067\u63a5\u7d9a\u30ea\u30af\u30a8\u30b9\u30c8\u3092\u627f\u8a8d\u3057\u307e\u3059\u3002","account_network":"\u63a5\u7d9a\u4e2d\u306e\u30a2\u30ab\u30a6\u30f3\u30c8\u304c\u5165\u91d1\u3057\u305f\u30a2\u30ab\u30a6\u30f3\u30c8\u3068\u540c\u4e00\u3067\u3001\u9078\u629e\u3057\u305f\u30cd\u30c3\u30c8\u30ef\u30fc\u30af\u304cFlare Mainnet\u3067\u3042\u308b\u3053\u3068\u3092\u78ba\u8a8d\u3057\u307e\u3059\u3002","no_cube":"\u30df\u30f3\u30c8\u524d\u306b\u3001\u3053\u306e\u30a6\u30a9\u30ec\u30c3\u30c8\u304cEnergon Cube\u3092\u3059\u3067\u306b\u4fdd\u6709\u3057\u3066\u3044\u306a\u3044\u3053\u3068\u3092\u78ba\u8a8d\u3057\u307e\u3059\u30021\u500b\u4fdd\u6709\u3057\u3066\u3044\u308b\u5834\u5408\u306f\u3053\u3053\u3067\u4e2d\u6b62\u3057\u307e\u3059\u3002","mint_one":"Energon dApp\u306e\u6307\u793a\u306b\u5f93\u3044\u3001Energon Cube\u30921\u500b\u3060\u3051\u30df\u30f3\u30c8\u3057\u307e\u3059\u3002","review":"@W@\u3067\u53d6\u5f15\u5185\u5bb9\u3092\u614e\u91cd\u306b\u78ba\u8a8d\u3057\u3001Flare\u4e0a\u306e\u7f72\u540d\u3067\u3042\u308b\u3053\u3068\u3092\u78ba\u8a8d\u3057\u3066\u304b\u3089\u53d6\u5f15\u3092\u627f\u8a8d\u3057\u307e\u3059\u3002","wait_mint":"\u53d6\u5f15\u306e\u78ba\u5b9a\u3092\u5f85\u3061\u307e\u3059\u3002\u30a6\u30a9\u30ec\u30c3\u30c8\u306e\u8868\u793a\u66f4\u65b0\u304c\u9045\u3044\u3060\u3051\u3067\u518d\u5ea6\u30df\u30f3\u30c8\u3057\u306a\u3044\u3067\u304f\u3060\u3055\u3044\u3002","explorer":"\u30a6\u30a9\u30ec\u30c3\u30c8\u8868\u793a\u304c\u66f4\u65b0\u3055\u308c\u306a\u3044\u5834\u5408\u306f\u3001Flare Explorer\u3067\u78ba\u5b9a\u6e08\u307f\u30df\u30f3\u30c8\u53d6\u5f15\u3068Cube\u306e\u30aa\u30f3\u30c1\u30a7\u30fc\u30f3\u6d3b\u52d5\u3092\u78ba\u8a8d\u3057\u307e\u3059\u3002","visible_eon":"@W@\u306bEON\u304c\u8868\u793a\u3055\u308c\u308b\u3053\u3068\u3092\u78ba\u8a8d\u3057\u307e\u3059\u3002\u81ea\u52d5\u8868\u793a\u3055\u308c\u306a\u3044\u5834\u5408\u306f\u4e0a\u8a18\u306e\u516c\u5f0fEON\u30b3\u30f3\u30c8\u30e9\u30af\u30c8\u30a2\u30c9\u30ec\u30b9\u3067\u624b\u52d5\u8ffd\u52a0\u3057\u307e\u3059\u3002","return":"Energon\u306b\u623b\u308a\u3001\u540c\u3058\u30a6\u30a9\u30ec\u30c3\u30c8\u3092\u518d\u63a5\u7d9a\u3057\u307e\u3059\u3002\u76ee\u6a19\u306eGuardian\u72b6\u614b\u306fCOHERENT\uff08\u6574\u5408\uff09\uff1aEnergon Cube\u3092\u3061\u3087\u3046\u30691\u500b\u4fdd\u6709\u3059\u308b\u3053\u3068\u3067\u3059\u3002","m_custom":"\u30cd\u30c3\u30c8\u30ef\u30fc\u30af\u9078\u629e\u753b\u9762\u3092\u958b\u304d\u3001Flare\u304c\u3042\u308c\u3070\u8ffd\u52a0\u307e\u305f\u306f\u9078\u629e\u3057\u307e\u3059\u3002\u306a\u3051\u308c\u3070\u300cAdd a custom network\u300d\u3092\u9078\u3073\u3001\u30cd\u30c3\u30c8\u30ef\u30fc\u30af\u540d Flare Mainnet\u3001RPC [[0]] \u3001\u30c1\u30a7\u30fc\u30f3ID [[1]] \u3001\u901a\u8ca8\u8a18\u53f7 [[2]] \u3001\u30d6\u30ed\u30c3\u30af\u30a8\u30af\u30b9\u30d7\u30ed\u30fc\u30e9\u30fc [[3]] \u3092\u5165\u529b\u3057\u307e\u3059\u3002","m_switch":"MetaMask\u3092Flare Mainnet\u306b\u5207\u308a\u66ff\u3048\u307e\u3059\u3002","m_account":"Energon\u3067\u4f7f\u7528\u3059\u308bMetaMask\u30a2\u30ab\u30a6\u30f3\u30c8\u3092\u9078\u3073\u3001\u53d7\u53d6\u30a2\u30c9\u30ec\u30b9\u3092\u30b3\u30d4\u30fc\u3057\u307e\u3059\u3002","m_token":"MetaMask\u306e\u30c8\u30fc\u30af\u30f3\u30a4\u30f3\u30dd\u30fc\u30c8\uff0f\u30ab\u30b9\u30bf\u30e0\u30c8\u30fc\u30af\u30f3\u6a5f\u80fd\u3067EON\u3092\u8ffd\u52a0\u3057\u3001\u6b21\u3092\u8cbc\u308a\u4ed8\u3051\u307e\u3059\uff1a[[0]] \u3002\u8a72\u5f53\u6b04\u304c\u8868\u793a\u3055\u308c\u308b\u5834\u5408\u306fEON\u3068\u5c0f\u6570\u70b9\u4ee5\u4e0b18\u6841\u3092\u78ba\u8a8d\u3057\u3066\u304b\u3089\u30a4\u30f3\u30dd\u30fc\u30c8\u3057\u307e\u3059\u3002","m_browser":"MetaMask Mobile\u3067\u306f\u5185\u8535\u30d6\u30e9\u30a6\u30b6\u3092\u958b\u304d\u307e\u3059\u3002\u30c7\u30b9\u30af\u30c8\u30c3\u30d7\u3067\u306fMetaMask\u62e1\u5f35\u6a5f\u80fd\u3092\u5165\u308c\u305f\u30d6\u30e9\u30a6\u30b6\u3067Energon\u306e\u30df\u30f3\u30c8\u30b5\u30a4\u30c8\u3092\u958b\u304d\u307e\u3059\u3002","l_init":"Ledger\u306e\u516c\u5f0f\u624b\u9806\u3067\u521d\u671f\u8a2d\u5b9a\u3057\u307e\u3059\u3002\u5fa9\u5143\u30d5\u30ec\u30fc\u30ba\u3092\u66f8\u304d\u7559\u3081\u3001\u5b89\u5168\u306b\u30aa\u30d5\u30e9\u30a4\u30f3\u3067\u4fdd\u7ba1\u3057\u3066\u304f\u3060\u3055\u3044\u3002\u30c7\u30d0\u30a4\u30b9\u8a2d\u5b9a\u3068\u30a2\u30d7\u30ea\u5c0e\u5165\u306b\u306fLedger\u516c\u5f0f\u30b3\u30f3\u30d1\u30cb\u30aa\u30f3\u30a2\u30d7\u30ea\u306e\u307f\u3092\u4f7f\u7528\u3057\u307e\u3059\u3002","l_eth":"Ledger\u516c\u5f0f\u30b3\u30f3\u30d1\u30cb\u30aa\u30f3\u30a2\u30d7\u30ea\u306e\u30c7\u30d0\u30a4\u30b9\u7ba1\u7406\u3092\u958b\u304d\u3001Ledger\u672c\u4f53\u306bEthereum\u30a2\u30d7\u30ea\u3092\u30a4\u30f3\u30b9\u30c8\u30fc\u30eb\u3057\u307e\u3059\u3002","l_connect_hw":"MetaMask\u3092\u30a4\u30f3\u30b9\u30c8\u30fc\u30eb\u307e\u305f\u306f\u958b\u304d\u3001Ledger\u3092\u30cf\u30fc\u30c9\u30a6\u30a7\u30a2\u30a6\u30a9\u30ec\u30c3\u30c8\u3068\u3057\u3066\u63a5\u7d9a\u3057\u307e\u3059\u3002","l_account":"\u4f7f\u7528\u3059\u308bLedger\u30a2\u30ab\u30a6\u30f3\u30c8\uff0f\u30a2\u30c9\u30ec\u30b9\u3092\u9078\u3073\u3001\u5341\u5206\u78ba\u8a8d\u3057\u307e\u3059\u3002\u3053\u308c\u304cEnergon\u3067\u4f7f\u7528\u3059\u308bLedger\u7ba1\u7406\u306e\u30a2\u30c9\u30ec\u30b9\u3067\u3059\u3002","l_network":"\u4e0a\u8a18\u306e\u30cd\u30c3\u30c8\u30ef\u30fc\u30af\u60c5\u5831\u3092\u4f7f\u3063\u3066MetaMask\u3067Flare Mainnet\u3092\u8ffd\u52a0\u307e\u305f\u306f\u9078\u629e\u3057\u307e\u3059\u3002","l_check":"Flare Mainnet\u9078\u629e\u4e2d\u306b\u3001MetaMask\u304c\u6b63\u3057\u3044Ledger\u30a2\u30ab\u30a6\u30f3\u30c8\u3092\u8868\u793a\u3057\u3066\u3044\u308b\u3053\u3068\u3092\u78ba\u8a8d\u3057\u307e\u3059\u3002","l_fund":"\u305d\u306eLedger\u7ba1\u7406\u30a2\u30c9\u30ec\u30b9\u3078Flare\u30cd\u30c3\u30c8\u30ef\u30fc\u30af\u3092\u4f7f\u3063\u3066FLR\u3092\u9001\u91d1\u307e\u305f\u306f\u51fa\u91d1\u3057\u307e\u3059\u3002\u5148\u306b\u5c11\u984d\u306e\u30c6\u30b9\u30c8\u9001\u91d1\u3092\u691c\u8a0e\u3057\u3066\u304f\u3060\u3055\u3044\u3002","l_token":"MetaMask\u306b\u6b21\u306e\u30a2\u30c9\u30ec\u30b9\u3067EON\u3092\u8ffd\u52a0\u3057\u307e\u3059\uff1a[[0]] \u3002\u8a72\u5f53\u6b04\u304c\u8868\u793a\u3055\u308c\u308b\u5834\u5408\u306fEON\u3068\u5c0f\u6570\u70b9\u4ee5\u4e0b18\u6841\u3092\u78ba\u8a8d\u3057\u307e\u3059\u3002","l_open":"Ledger\u306b\u63a5\u7d9a\u3057\u305fMetaMask\u304c\u5229\u7528\u3067\u304d\u308b\u30d6\u30e9\u30a6\u30b6\u3067[[0]] \u3092\u958b\u304d\u307e\u3059\u3002","l_verify":"URL\u3092\u78ba\u8a8d\u3057\u3066MetaMask\u3092\u63a5\u7d9a\u3057\u3001\u9078\u629e\u30a2\u30ab\u30a6\u30f3\u30c8\u304c\u5165\u91d1\u3057\u305fLedger\u7ba1\u7406\u30a2\u30c9\u30ec\u30b9\u3067\u3042\u308b\u3053\u3068\u3092\u78ba\u8a8d\u3057\u307e\u3059\u3002","l_no_cube":"\u30df\u30f3\u30c8\u524d\u306b\u3001\u3053\u306eLedger\u30a2\u30c9\u30ec\u30b9\u304cEnergon Cube\u3092\u3059\u3067\u306b\u4fdd\u6709\u3057\u3066\u3044\u306a\u3044\u3053\u3068\u3092\u78ba\u8a8d\u3057\u307e\u3059\u30021\u500b\u4fdd\u6709\u3057\u3066\u3044\u308b\u5834\u5408\u306f\u3053\u3053\u3067\u4e2d\u6b62\u3057\u307e\u3059\u3002","l_review":"MetaMask\u304c\u53d6\u5f15\u3092\u8981\u6c42\u3057\u305f\u3089\u5185\u5bb9\u3092\u78ba\u8a8d\u3057\u3001\u7269\u7406\u7684\u306b\u627f\u8a8d\u3059\u308b\u524d\u306bLedger\u672c\u4f53\u306e\u753b\u9762\u3067\u3082\u53d6\u5f15\u3092\u78ba\u8a8d\u3057\u307e\u3059\u3002","l_return":"MetaMask\u306bEON\u304c\u8868\u793a\u3055\u308c\u308b\u3053\u3068\u3092\u78ba\u8a8d\u3057\u3001\u540c\u3058Ledger\u30a2\u30ab\u30a6\u30f3\u30c8\u3067Energon\u306b\u623b\u308a\u307e\u3059\u3002\u76ee\u6a19\u306eGuardian\u72b6\u614b\u306fCOHERENT\uff08\u6574\u5408\uff09\uff1aEnergon Cube\u3092\u3061\u3087\u3046\u30691\u500b\u4fdd\u6709\u3059\u308b\u3053\u3068\u3067\u3059\u3002","security_start":"\u59cb\u3081\u308b\u524d\u306b\uff1a\u30a6\u30a9\u30ec\u30c3\u30c8\u306f\u516c\u5f0f\u30b5\u30a4\u30c8\u307e\u305f\u306f\u516c\u5f0f\u30a2\u30d7\u30ea\u30b9\u30c8\u30a2\u304b\u3089\u306e\u307f\u30a4\u30f3\u30b9\u30c8\u30fc\u30eb\u3057\u3066\u304f\u3060\u3055\u3044\u3002\u5fa9\u5143\u30d5\u30ec\u30fc\u30ba\u3092\u66f8\u304d\u7559\u3081\u3066\u30aa\u30d5\u30e9\u30a4\u30f3\u3067\u4fdd\u7ba1\u3057\u3001\u8ab0\u306b\u3082\u9001\u3089\u305a\u3001Energon\u306b\u3082\u3044\u304b\u306a\u308b\u30a6\u30a7\u30d6\u30b5\u30a4\u30c8\u306b\u3082\u5165\u529b\u3057\u306a\u3044\u3067\u304f\u3060\u3055\u3044\u3002","security_url":"\u30bb\u30ad\u30e5\u30ea\u30c6\u30a3\uff1a\u30df\u30f3\u30c8URL\u304c\u5fc5\u305a\u6b63\u78ba\u306b[[0]] \u3067\u3042\u308b\u3053\u3068\u3092\u78ba\u8a8d\u3057\u3066\u304f\u3060\u3055\u3044\u3002Energon\u304c\u5fa9\u5143\u30d5\u30ec\u30fc\u30ba\u3084\u79d8\u5bc6\u9375\u3092\u6c42\u3081\u308b\u3053\u3068\u306f\u3042\u308a\u307e\u305b\u3093\u3002","fund_note":"\u8cc7\u91d1\uff1a\u30cd\u30c3\u30c8\u30ef\u30fc\u30af\u624b\u6570\u6599\u3068\u30df\u30f3\u30c8\u53d6\u5f15\u306b\u306fFlare Mainnet\u4e0a\u306eFLR\u304c\u5fc5\u8981\u3067\u3059\u3002\u53d6\u5f15\u6240\u304b\u3089FLR\u3092\u51fa\u91d1\u3059\u308b\u969b\u306f\u51fa\u91d1\u30cd\u30c3\u30c8\u30ef\u30fc\u30af\u304cFlare\u3067\u3042\u308b\u3053\u3068\u3092\u78ba\u8a8d\u3057\u307e\u3059\u3002\u521d\u56de\u306f\u5c11\u984d\u306e\u30c6\u30b9\u30c8\u9001\u91d1\u3092\u691c\u8a0e\u3057\u3066\u304f\u3060\u3055\u3044\u3002","guardian":"Guardian\u30eb\u30fc\u30eb\uff1aCube\u304c0\u500b\uff1dSILENT\uff08\u6c88\u9ed9\uff09\u3001\u3061\u3087\u3046\u30691\u500b\uff1dCOHERENT\uff08\u6574\u5408\uff09\u30012\u500b\u4ee5\u4e0a\uff1dFRACTURED\uff08\u5206\u88c2\uff09\u3002\u3059\u3067\u306bEnergon Cube\u30921\u500b\u4fdd\u6709\u3057\u3066\u3044\u308b\u5834\u5408\u3001\u540c\u3058\u30a6\u30a9\u30ec\u30c3\u30c8\u306b\u8ffd\u52a0\u30df\u30f3\u30c8\u3057\u306a\u3044\u3067\u304f\u3060\u3055\u3044\u3002","m_note":"MetaMask\u306e\u30cd\u30c3\u30c8\u30ef\u30fc\u30af\u8a2d\u5b9a\u306f\u7aef\u672b\u3054\u3068\u3067\u3059\u3002\u540c\u3058\u30a2\u30ab\u30a6\u30f3\u30c8\u3092\u5225\u7aef\u672b\u3067\u4f7f\u7528\u3059\u308b\u5834\u5408\u306f\u3001\u305d\u306e\u7aef\u672b\u306b\u3082Flare Mainnet\u3092\u8ffd\u52a0\u3059\u308b\u5fc5\u8981\u304c\u3042\u308b\u3053\u3068\u304c\u3042\u308a\u307e\u3059\u3002","l_note":"Ledger\u306e\u5fa9\u5143\u30d5\u30ec\u30fc\u30ba\u3092MetaMask\u3001Energon\u3001\u30d6\u30e9\u30a6\u30b6\u3001\u3044\u304b\u306a\u308b\u30a6\u30a7\u30d6\u30b5\u30a4\u30c8\u306b\u3082\u5165\u529b\u3057\u306a\u3044\u3067\u304f\u3060\u3055\u3044\u3002Energon\u304c\u6c42\u3081\u308b\u3053\u3068\u306f\u3042\u308a\u307e\u305b\u3093\u3002","l_intro":"Ledger\u306f\u53d6\u5f15\u7f72\u540d\u3092\u30cf\u30fc\u30c9\u30a6\u30a7\u30a2\u7aef\u672b\u4e0a\u3067\u884c\u3044\u307e\u3059\u3002\u3053\u306e\u8a2d\u5b9a\u3067\u306fLedger\u3068MetaMask\u3092\u4f75\u7528\u3057\u3066Flare\u304a\u3088\u3073Energon\u3092\u5229\u7528\u3057\u307e\u3059\u3002","review_label":"\u30ed\u30fc\u30ab\u30eb\u30ec\u30d3\u30e5\u30fc \u00b7 \u591a\u8a00\u8a9e\u30ac\u30a4\u30c9\u3092\u691c\u8a3c\u4e2d\u3002\u30a6\u30a9\u30ec\u30c3\u30c8\u63a5\u7d9a\u30fb\u53d6\u5f15\u6a5f\u80fd\u306a\u3057\u3002","app_ios":"iOS App Store","app_android":"Android / Google Play","app_desktop":"\u30c7\u30b9\u30af\u30c8\u30c3\u30d7\uff0f\u30d6\u30e9\u30a6\u30b6\u62e1\u5f35\u6a5f\u80fd","app_explorer":"Explorer\u3067CUBE\u3092\u958b\u304f","app_referral":"Ledger\u8cfc\u5165\uff08\u4efb\u610f\uff09\u2014 \u7d39\u4ecb\u30ea\u30f3\u30af","app_ledger":"Ledger\u516c\u5f0f\u30a2\u30d7\u30ea\u306e\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9"},"zh-CN":{"b_install":"\u4ece\u5b98\u65b9\u5e94\u7528\u5546\u5e97\u9875\u9762\u5b89\u88c5 Bifrost Wallet\uff0c\u521b\u5efa\u65b0\u94b1\u5305\u6216\u5bfc\u5165\u60a8\u5df2\u7ecf\u638c\u63a7\u7684\u94b1\u5305\u3002","m_install":"\u4ece MetaMask \u5b98\u65b9\u6765\u6e90\u6216\u5b98\u65b9\u5e94\u7528\u5546\u5e97\u9875\u9762\u5b89\u88c5 MetaMask\uff0c\u7136\u540e\u521b\u5efa\u6216\u5bfc\u5165\u94b1\u5305\u3002","backup":"\u5982\u679c\u521b\u5efa\u65b0\u94b1\u5305\uff0c\u8bf7\u5199\u4e0b\u6062\u590d\u52a9\u8bb0\u8bcd\u5e76\u5b89\u5168\u5730\u79bb\u7ebf\u4fdd\u5b58\u3002\u5728\u8f6c\u5165\u8d44\u91d1\u524d\u5b8c\u6210 @W@ \u7684\u5907\u4efd\u548c\u9a8c\u8bc1\u6d41\u7a0b\u3002","b_account":"\u6253\u5f00 Bifrost\uff0c\u786e\u4fdd\u4f7f\u7528\u60a8\u8ba1\u5212\u7528\u4e8e Energon \u7684\u8d26\u6237\u3002","b_network":"\u9009\u62e9 Flare / Flare Mainnet\u3002","b_receive":"\u70b9\u51fb\u63a5\u6536\uff08Receive\uff09\u5e76\u590d\u5236\u60a8\u7684 Flare \u5730\u5740\u3002\u8f6c\u5165\u8d44\u91d1\u524d\u4ed4\u7ec6\u6838\u5bf9\u5730\u5740\u3002","fund":"\u901a\u8fc7 Flare \u7f51\u7edc\u5411\u8be5\u5730\u5740\u8f6c\u5165\u6216\u63d0\u53d6 FLR\u3002\u9996\u6b21\u8f6c\u8d26\u65f6\uff0c\u53ef\u8003\u8651\u5148\u53d1\u9001\u5c11\u91cf\u8d44\u91d1\u8fdb\u884c\u6d4b\u8bd5\u3002","wait_balance":"\u7b49\u5f85 FLR \u4f59\u989d\u663e\u793a\u540e\u518d\u7ee7\u7eed\u3002","b_token":"\u5982\u679c EON \u5c1a\u672a\u663e\u793a\uff0c\u6253\u5f00\u63a5\u6536\uff08Receive\uff09\uff0c\u641c\u7d22 Energon \u6216 EON\uff0c\u5fc5\u8981\u65f6\u9009\u62e9\u6dfb\u52a0\u81ea\u5b9a\u4e49\u4ee3\u5e01\uff08Add Custom Token\uff09\u3002\u9009\u62e9 Flare \u5e76\u7c98\u8d34\uff1a[[0]] \u3002\u6dfb\u52a0\u524d\u786e\u8ba4\u4ee3\u5e01\u663e\u793a\u4e3a EON\u3002","b_browser":"\u6253\u5f00 Bifrost \u5185\u7f6e\u7684 Web3 \u6d4f\u89c8\u5668\u3002","mint_url":"\u6253\u5f00 Energon \u5b98\u65b9\u94f8\u9020\u7f51\u5740\uff1a[[0]] \u3002","connect":"\u8fde\u63a5\u524d\u6838\u5bf9\u7f51\u5740\u3002\u5728 Energon dApp \u4e2d\u70b9\u51fb\u8fde\u63a5\u94b1\u5305\uff08Connect Wallet\uff09\uff0c\u5e76\u5728 @W@ \u4e2d\u6279\u51c6\u8fde\u63a5\u8bf7\u6c42\u3002","account_network":"\u786e\u8ba4\u5df2\u8fde\u63a5\u8d26\u6237\u4e0e\u5df2\u8f6c\u5165\u8d44\u91d1\u7684\u8d26\u6237\u76f8\u540c\uff0c\u4e14\u9009\u5b9a\u7f51\u7edc\u4e3a Flare Mainnet\u3002","no_cube":"\u94f8\u9020\u524d\u786e\u8ba4\u8be5\u94b1\u5305\u5c1a\u672a\u6301\u6709 Energon Cube\u3002\u5982\u679c\u5df2\u7ecf\u6301\u6709\u4e00\u4e2a\uff0c\u8bf7\u5728\u6b64\u505c\u6b62\u3002","mint_one":"\u6309\u7167 Energon dApp \u7684\u8bf4\u660e\uff0c\u4ec5\u94f8\u9020\u4e00\u4e2a Energon Cube\u3002","review":"\u5728 @W@ \u4e2d\u4ed4\u7ec6\u68c0\u67e5\u4ea4\u6613\u8be6\u60c5\uff0c\u786e\u8ba4\u5728 Flare \u7f51\u7edc\u4e0a\u7b7e\u540d\u540e\u518d\u6279\u51c6\u4ea4\u6613\u3002","wait_mint":"\u7b49\u5f85\u4ea4\u6613\u786e\u8ba4\u3002\u4e0d\u8981\u4ec5\u56e0\u94b1\u5305\u663e\u793a\u66f4\u65b0\u7f13\u6162\u800c\u518d\u6b21\u63d0\u4ea4\u94f8\u9020\u3002","explorer":"\u5982\u679c\u94b1\u5305\u663e\u793a\u5c1a\u672a\u66f4\u65b0\uff0c\u8bf7\u4f7f\u7528 Flare Explorer \u67e5\u770b\u5df2\u786e\u8ba4\u7684\u94f8\u9020\u4ea4\u6613\u53ca Cube \u94fe\u4e0a\u6d3b\u52a8\u3002","visible_eon":"\u786e\u8ba4 EON \u5728 @W@ \u4e2d\u53ef\u89c1\u3002\u5982\u679c\u672a\u81ea\u52a8\u663e\u793a\uff0c\u8bf7\u4f7f\u7528\u4e0a\u65b9\u5b98\u65b9 EON \u5408\u7ea6\u5730\u5740\u624b\u52a8\u6dfb\u52a0\u3002","return":"\u8fd4\u56de Energon \u5e76\u91cd\u65b0\u8fde\u63a5\u540c\u4e00\u94b1\u5305\u3002\u9884\u671f Guardian \u72b6\u6001\u4e3a COHERENT\uff08\u4e00\u81f4\uff09\uff1a\u6070\u597d\u6301\u6709\u4e00\u4e2a Energon Cube\u3002","m_custom":"\u6253\u5f00\u7f51\u7edc\u9009\u62e9\u5668\u3002\u5982\u679c Flare \u53ef\u7528\uff0c\u8bf7\u6dfb\u52a0\u6216\u9009\u62e9\u5b83\u3002\u5426\u5219\u9009\u62e9\u6dfb\u52a0\u81ea\u5b9a\u4e49\u7f51\u7edc\uff08Add a custom network\uff09\uff0c\u8f93\u5165\uff1a\u7f51\u7edc\u540d\u79f0 Flare Mainnet\uff1bRPC [[0]] \uff1b\u94fe ID [[1]] \uff1b\u8d27\u5e01\u7b26\u53f7 [[2]] \uff1b\u533a\u5757\u6d4f\u89c8\u5668 [[3]] \u3002","m_switch":"\u5c06 MetaMask \u5207\u6362\u81f3 Flare Mainnet\u3002","m_account":"\u9009\u62e9\u8ba1\u5212\u7528\u4e8e Energon \u7684 MetaMask \u8d26\u6237\uff0c\u5e76\u590d\u5236\u5176\u63a5\u6536\u5730\u5740\u3002","m_token":"\u4f7f\u7528 MetaMask \u7684\u5bfc\u5165\u4ee3\u5e01\uff0f\u81ea\u5b9a\u4e49\u4ee3\u5e01\u529f\u80fd\u6dfb\u52a0 EON \u5e76\u7c98\u8d34\uff1a[[0]] \u3002\u5982\u679c MetaMask \u663e\u793a\u76f8\u5e94\u5b57\u6bb5\uff0c\u8bf7\u786e\u8ba4 EON \u548c 18 \u4f4d\u5c0f\u6570\uff0c\u518d\u5bfc\u5165\u4ee3\u5e01\u3002","m_browser":"\u5728 MetaMask \u79fb\u52a8\u7aef\u6253\u5f00\u5185\u7f6e\u6d4f\u89c8\u5668\uff1b\u5728\u684c\u9762\u7aef\u4f7f\u7528\u5df2\u5b89\u88c5 MetaMask \u6269\u5c55\u7a0b\u5e8f\u7684\u6d4f\u89c8\u5668\u6253\u5f00 Energon \u94f8\u9020\u7f51\u7ad9\u3002","l_init":"\u6309\u7167 Ledger \u5b98\u65b9\u6d41\u7a0b\u521d\u59cb\u5316\u8bbe\u5907\u3002\u5199\u4e0b Ledger \u6062\u590d\u52a9\u8bb0\u8bcd\u5e76\u5b89\u5168\u79bb\u7ebf\u4fdd\u5b58\u3002\u4ec5\u4f7f\u7528 Ledger \u5b98\u65b9\u914d\u5957\u5e94\u7528\u8bbe\u7f6e\u8bbe\u5907\u548c\u5b89\u88c5\u5e94\u7528\u3002","l_eth":"\u5728 Ledger \u5b98\u65b9\u914d\u5957\u5e94\u7528\u4e2d\u6253\u5f00\u8bbe\u5907\u5e94\u7528\u7ba1\u7406\u5668\uff0c\u5e76\u5728 Ledger \u8bbe\u5907\u4e0a\u5b89\u88c5 Ethereum \u5e94\u7528\u3002","l_connect_hw":"\u5b89\u88c5\u6216\u6253\u5f00 MetaMask\uff0c\u5e76\u5c06 Ledger \u4f5c\u4e3a\u786c\u4ef6\u94b1\u5305\u8fde\u63a5\u3002","l_account":"\u9009\u62e9\u8ba1\u5212\u4f7f\u7528\u7684 Ledger \u8d26\u6237\uff0f\u5730\u5740\u5e76\u4ed4\u7ec6\u6838\u5bf9\u3002\u8fd9\u662f\u60a8\u7528\u4e8e Energon \u7684 Ledger \u63a7\u5236\u5730\u5740\u3002","l_network":"\u4f7f\u7528\u4e0a\u65b9\u7f51\u7edc\u4fe1\u606f\uff0c\u5728 MetaMask \u4e2d\u6dfb\u52a0\u6216\u9009\u62e9 Flare Mainnet\u3002","l_check":"\u786e\u8ba4 MetaMask \u5728\u9009\u5b9a Flare Mainnet \u65f6\u663e\u793a\u6b63\u786e\u7684 Ledger \u8d26\u6237\u3002","l_fund":"\u901a\u8fc7 Flare \u7f51\u7edc\u5411\u8be5 Ledger \u63a7\u5236\u5730\u5740\u8f6c\u5165\u6216\u63d0\u53d6 FLR\u3002\u53ef\u8003\u8651\u5148\u8fdb\u884c\u5c0f\u989d\u6d4b\u8bd5\u8f6c\u8d26\u3002","l_token":"\u4f7f\u7528\u4ee5\u4e0b\u5730\u5740\u5c06 EON \u6dfb\u52a0\u5230 MetaMask\uff1a[[0]] \u3002\u5982\u679c\u663e\u793a\u76f8\u5e94\u5b57\u6bb5\uff0c\u8bf7\u786e\u8ba4 EON \u548c 18 \u4f4d\u5c0f\u6570\u3002","l_open":"\u5728\u5df2\u8fde\u63a5 Ledger \u7684 MetaMask \u6240\u5728\u6d4f\u89c8\u5668\u4e2d\u6253\u5f00 [[0]] \u3002","l_verify":"\u6838\u5bf9\u7f51\u5740\uff0c\u8fde\u63a5 MetaMask\uff0c\u5e76\u786e\u8ba4\u9009\u5b9a\u8d26\u6237\u662f\u60a8\u5df2\u8f6c\u5165\u8d44\u91d1\u7684 Ledger \u63a7\u5236\u5730\u5740\u3002","l_no_cube":"\u94f8\u9020\u524d\u786e\u8ba4\u8be5 Ledger \u5730\u5740\u5c1a\u672a\u6301\u6709 Energon Cube\u3002\u5982\u679c\u5df2\u7ecf\u6301\u6709\u4e00\u4e2a\uff0c\u8bf7\u5728\u6b64\u505c\u6b62\u3002","l_review":"\u5f53 MetaMask \u8bf7\u6c42\u4ea4\u6613\u65f6\uff0c\u5148\u5728\u5176\u4e2d\u68c0\u67e5\u8be6\u60c5\uff0c\u518d\u5728 Ledger \u8bbe\u5907\u5c4f\u5e55\u4e0a\u6838\u5bf9\u4ea4\u6613\uff0c\u4e4b\u540e\u624d\u8fdb\u884c\u5b9e\u4f53\u786e\u8ba4\u3002","l_return":"\u786e\u8ba4 EON \u5728 MetaMask \u4e2d\u53ef\u89c1\uff0c\u5e76\u4f7f\u7528\u540c\u4e00 Ledger \u8d26\u6237\u8fd4\u56de Energon\u3002\u9884\u671f Guardian \u72b6\u6001\u4e3a COHERENT\uff08\u4e00\u81f4\uff09\uff1a\u6070\u597d\u6301\u6709\u4e00\u4e2a Energon Cube\u3002","security_start":"\u5f00\u59cb\u524d\uff1a\u4ec5\u4ece\u94b1\u5305\u5b98\u65b9\u7f51\u7ad9\u6216\u5b98\u65b9\u5e94\u7528\u5546\u5e97\u9875\u9762\u5b89\u88c5\u94b1\u5305\u3002\u5199\u4e0b\u6062\u590d\u52a9\u8bb0\u8bcd\u5e76\u79bb\u7ebf\u4fdd\u5b58\u3002\u7edd\u4e0d\u8981\u53d1\u9001\u7ed9\u4efb\u4f55\u4eba\uff0c\u7edd\u4e0d\u8981\u8f93\u5165 Energon\uff0c\u4e5f\u7edd\u4e0d\u8981\u5728\u4efb\u4f55\u7f51\u7ad9\u4e0a\u8f93\u5165\u3002","security_url":"\u5b89\u5168\uff1a\u59cb\u7ec8\u786e\u8ba4\u94f8\u9020\u7f51\u5740\u5b8c\u5168\u7b49\u4e8e [[0]] \u3002Energon \u7edd\u4e0d\u4f1a\u7d22\u53d6\u60a8\u7684\u6062\u590d\u52a9\u8bb0\u8bcd\u6216\u79c1\u94a5\u3002","fund_note":"\u8d44\u91d1\u51c6\u5907\uff1a\u60a8\u9700\u8981 Flare \u4e3b\u7f51\u4e0a\u7684 FLR \u652f\u4ed8\u7f51\u7edc\u8d39\u7528\u53ca\u94f8\u9020\u4ea4\u6613\u3002\u901a\u8fc7\u4ea4\u6613\u6240\u63d0\u53d6 FLR \u65f6\uff0c\u786e\u8ba4\u63d0\u5e01\u7f51\u7edc\u4e3a Flare\u3002\u9996\u6b21\u8f6c\u8d26\u53ef\u8003\u8651\u5148\u53d1\u9001\u5c11\u91cf\u8d44\u91d1\u6d4b\u8bd5\u3002","guardian":"Guardian \u89c4\u5219\uff1a\u96f6\u4e2a Cube = SILENT\uff08\u9759\u9ed8\uff09\uff1b\u6070\u597d\u4e00\u4e2a = COHERENT\uff08\u4e00\u81f4\uff09\uff1b\u4e24\u4e2a\u6216\u4ee5\u4e0a = FRACTURED\uff08\u5206\u88c2\uff09\u3002\u5982\u679c\u8be5\u94b1\u5305\u5df2\u6301\u6709\u4e00\u4e2a Energon Cube\uff0c\u8bf7\u52ff\u5728\u540c\u4e00\u94b1\u5305\u4e2d\u518d\u6b21\u94f8\u9020\u3002","m_note":"MetaMask \u7f51\u7edc\u8bbe\u7f6e\u56e0\u8bbe\u5907\u800c\u5f02\u3002\u5728\u53e6\u4e00\u53f0\u8bbe\u5907\u4f7f\u7528\u540c\u4e00\u8d26\u6237\u65f6\uff0c\u53ef\u80fd\u9700\u8981\u5728\u8be5\u8bbe\u5907\u4e0a\u5355\u72ec\u6dfb\u52a0 Flare Mainnet\u3002","l_note":"\u7edd\u4e0d\u8981\u5c06 Ledger \u6062\u590d\u52a9\u8bb0\u8bcd\u8f93\u5165 MetaMask\u3001Energon\u3001\u6d4f\u89c8\u5668\u6216\u4efb\u4f55\u7f51\u7ad9\u3002Energon \u7edd\u4e0d\u4f1a\u8981\u6c42\u63d0\u4f9b\u5b83\u3002","l_intro":"Ledger \u5c06\u4ea4\u6613\u7b7e\u540d\u4fdd\u7559\u5728\u786c\u4ef6\u8bbe\u5907\u4e0a\u3002\u5728\u6b64\u8bbe\u7f6e\u4e2d\uff0c\u4f7f\u7528 Ledger \u914d\u5408 MetaMask \u4e0e Flare \u548c Energon \u4ea4\u4e92\u3002","review_label":"\u672c\u5730\u9884\u89c8 \u00b7 \u591a\u8bed\u8a00\u6307\u5357\u5f85\u5ba1\u6838\u3002\u4e0d\u8fde\u63a5\u94b1\u5305\uff0c\u4e0d\u6267\u884c\u4ea4\u6613\u3002","app_ios":"iOS App Store","app_android":"Android / Google Play","app_desktop":"\u684c\u9762\u7aef\uff0f\u6d4f\u89c8\u5668\u6269\u5c55\u7a0b\u5e8f","app_explorer":"\u5728 Explorer \u4e2d\u6253\u5f00 CUBE","app_referral":"\u53ef\u9009\u8d2d\u4e70 Ledger \u2014 \u63a8\u8350\u94fe\u63a5","app_ledger":"Ledger \u5b98\u65b9\u5e94\u7528\u4e0b\u8f7d"}}, guideMap={"bifrost":["b_install","backup","b_account","b_network","b_receive","fund","wait_balance","b_token","b_browser","mint_url","connect","account_network","no_cube","mint_one","review","wait_mint","explorer","visible_eon","return"],"metamask":["m_install","backup","m_custom","m_switch","m_account","fund","wait_balance","m_token","m_browser","mint_url","connect","account_network","no_cube","mint_one","review","wait_mint","explorer","visible_eon","return"],"ledger":["l_init","l_eth","l_connect_hw","l_account","l_network","l_check","l_fund","wait_balance","l_token","l_open","l_verify","l_no_cube","mint_one","l_review","wait_mint","explorer","l_return"]}, guideNotes={"Before You Begin:":"security_start","Security:":"security_url","Funding:":"fund_note","Guardian Rule:":"guardian","MetaMask network settings":"m_note","Never enter your Ledger recovery phrase":"l_note"}, guideLinkLabels={"iOS App Store":"app_ios","Android / Google Play":"app_android","Desktop / Browser Extension":"app_desktop","Open CUBE on Explorer":"app_explorer","Optional Ledger Purchase \u2014 Referral Link":"app_referral","Official Ledger App Download":"app_ledger"};
+const contentBlocks=[];
+function rememberContent(el,key,wallet=''){
+ const original=[...el.childNodes].map(n=>n.cloneNode(true));
+ const codes=[...el.querySelectorAll('code')].map(n=>n.cloneNode(true));
+ const links=[...el.querySelectorAll('a')].map(n=>n.cloneNode(true));
+ contentBlocks.push({el,key,wallet,original,codes,links});
+}
+for(const [wallet,keys] of Object.entries(guideMap)){
+ const items=[...document.querySelectorAll('#'+wallet+' li')];
+ if(items.length!==keys.length)throw Error('Guide inventory mismatch');
+ items.forEach((el,i)=>rememberContent(el,keys[i],wallet==='bifrost'?'Bifrost':wallet==='metamask'?'MetaMask':'Ledger'));
+}
+for(const el of document.querySelectorAll('.note')){
+ const t=el.textContent.trim().replace(/\s+/g,' ');
+ const match=Object.entries(guideNotes).find(([p])=>t.startsWith(p));
+ if(!match)throw Error('Note inventory mismatch');rememberContent(el,match[1]);
+}
+const ledgerParagraphs=[...document.querySelectorAll('#ledger .phase-text > p:not(.intro)')];
+if(ledgerParagraphs.length!==2)throw Error('Ledger introduction mismatch');
+rememberContent(ledgerParagraphs[0],'l_intro');rememberContent(ledgerParagraphs[1],'l_referral');
+function applyGuideContent(){
+ for(const b of contentBlocks){
+  if(locale==='en'){b.el.replaceChildren(...b.original.map(n=>n.cloneNode(true)));b.el.lang='en';continue;}
+  const dict=guideTranslations[locale];
+  const value=b.key==='l_referral'?'':dict[b.key].replaceAll('@W@',b.wallet);
+  const frag=document.createDocumentFragment();
+  for(const part of value.split(/(\[\[\d+\]\])/)){
+   const m=part.match(/^\[\[(\d+)\]\]$/);
+   if(m)frag.append(b.codes[Number(m[1])].cloneNode(true));else if(part)frag.append(document.createTextNode(part));
+  }
+  for(const a of b.links){const link=a.cloneNode(true);const k=guideLinkLabels[a.textContent.trim().replace(/\s+/g,' ')];link.textContent=dict[k];frag.append(document.createTextNode(' '),link);}
+  b.el.replaceChildren(frag);b.el.lang=locale;
+ }
+}
+
+function applyLocale(){applyGuideContent();document.documentElement.lang=locale;select.value=locale;for(const [n,k,a,b] of texts)n.nodeValue=a+tr(k)+b;for(const [el,k] of attrs)el.setAttribute('aria-label',tr(k));document.title=tr('ENERGON \u2014 Wallet Setup');document.querySelector('meta[name=description]').content=tr('Wallet setup guide for Energon on Flare Mainnet.');document.getElementById('prev').textContent=tr('\u2190 Previous');document.getElementById('copy-status').textContent='';try{localStorage.setItem(localeKey,locale)}catch(e){}render();}
+select.addEventListener('change',()=>{locale=valid(select.value)||'en';try{const u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.delete('lang');history.replaceState(history.state,'',u.href);}}catch(e){}applyLocale();});
+const keys=['bifrost','metamask','ledger'];const cards=[...document.querySelectorAll('[data-wallet]')];const guides=[...document.querySelectorAll('.wallet-guide')];const stages=[...document.querySelectorAll('.step-btn')];let selected=keys.includes(location.hash.slice(1))?location.hash.slice(1):'bifrost',phase=0,all=false;const prev=document.getElementById('prev'),next=document.getElementById('next'),full=document.getElementById('full'),status=document.getElementById('guide-status');function render(){for(const g of guides){g.hidden=g.id!==selected;for(const p of g.querySelectorAll('.phase'))p.hidden=!all&&Number(p.dataset.stage)!==phase;}for(const c of cards)c.setAttribute('aria-current',String(c.dataset.wallet===selected));for(const b of stages){if(!all&&Number(b.dataset.stage)===phase)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');}prev.disabled=all||phase===0;next.disabled=all||phase===5;next.textContent=tr(phase===5?'Final stage':'Next Step →');full.textContent=tr(all?'Show guided steps':'View full guide');full.setAttribute('aria-pressed',String(all));status.textContent=(selected==='bifrost'?'Bifrost':selected==='metamask'?'MetaMask':'Ledger')+' · '+(all?tr('Full guide'):tr('Stage {n} of 6').replace('{n}',String(phase+1)))+' — '+tr('instructions only');}for(const c of cards)c.addEventListener('click',()=>{selected=c.dataset.wallet;phase=0;all=false;render()});window.addEventListener('hashchange',()=>{const key=location.hash.slice(1);if(keys.includes(key)&&key!==selected){selected=key;phase=0;all=false;render();}});for(const b of stages)b.addEventListener('click',()=>{phase=Number(b.dataset.stage);all=false;render()});for(const a of document.querySelectorAll('[data-phase]'))a.addEventListener('click',()=>{phase=Number(a.dataset.phase);all=false;render()});prev.addEventListener('click',()=>{if(phase>0){phase--;render()}});next.addEventListener('click',()=>{if(phase<5){phase++;render()}});full.addEventListener('click',()=>{all=!all;render()});for(const b of document.querySelectorAll('.copy'))b.addEventListener('click',async()=>{const value=b.parentElement.querySelector('code').textContent;const note=document.getElementById('copy-status');try{await navigator.clipboard.writeText(value);note.textContent=tr('Public value copied. Verify before use.')}catch{note.textContent=tr('Copy unavailable. Select and copy the displayed public value manually.')}});document.addEventListener('click',e=>{for(const d of document.querySelectorAll('.navlinks details[open]'))if(!d.contains(e.target))d.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const d of document.querySelectorAll('.navlinks details[open]')){d.open=false;d.querySelector('summary').focus()}});document.documentElement.classList.add('enhanced');applyLocale()})();
+</script></body></html>
