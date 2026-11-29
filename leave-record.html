@@ -1,2280 +1,316 @@
-<!doctype html>
-<html lang="en">
-
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-
-  <title>ENERGON — Leave a Record</title>
-
-  <meta name="description" content="Coherent Guardians may leave a record for the Guardian Chronicle." />
-
-  <meta name="robots" content="index,follow" />
-
-  <link rel="canonical" href="https://guardian.energon.app/leave-record.html" />
-
-  <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
-  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
-
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-
-  <meta property="og:title" content="ENERGON — Leave a Record" />
-  <meta property="og:description" content="Coherent Guardians may leave a record for the Guardian Chronicle." />
-  <meta property="og:url" content="https://guardian.energon.app/leave-record.html" />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://red-secret-dragonfly-529.mypinata.cloud/ipfs/bafybeiccfdp4aez6gqva5yx5cmixc7dugqxl6eee5nhb54sdhpnidpmt7u" />
-  <meta name="twitter:card" content="summary" />
-
-  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
-
-  <style>
-    :root {
-      --fg: rgba(255, 255, 255, 0.92);
-      --muted: rgba(255, 255, 255, 0.66);
-      --blue: #57b8ff;
-      --green: #86f0a8;
-      --red: #ff7070;
-      --stroke: rgba(255, 255, 255, 0.10);
-      --panelA: rgba(12, 18, 36, 0.78);
-      --panelB: rgba(5, 8, 18, 0.88);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      color: var(--fg);
-
-      font-family:
-        ui-sans-serif,
-        system-ui,
-        -apple-system,
-        Segoe UI,
-        Roboto,
-        Helvetica,
-        Arial;
-
-      background:
-        radial-gradient(circle at 30% 10%,
-          rgba(27, 42, 90, 0.95) 0%,
-          rgba(5, 6, 11, 1) 55%,
-          #000 100%);
-
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .wrap {
-      max-width: 880px;
-      margin: 0 auto;
-      padding: 54px 16px 80px;
-    }
-
-    .sheet {
-      border: 1px solid var(--stroke);
-      border-radius: 22px;
-
-      background:
-        linear-gradient(180deg,
-          var(--panelA),
-          var(--panelB));
-
-      box-shadow: 0 18px 56px rgba(0, 0, 0, 0.42);
-      overflow: hidden;
-      backdrop-filter: blur(10px);
-    }
-
-    .inner {
-      padding: 28px;
-    }
-
-    .top {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-
-    .sigil {
-      width: 120px;
-      height: 120px;
-      object-fit: cover;
-      border-radius: 24px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34);
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 38px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-    }
-
-    h2 {
-      margin: 8px 0 0;
-      font-size: 13px;
-      color: var(--muted);
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-    }
-
-    p {
-      line-height: 1.72;
-      color: rgba(255, 255, 255, 0.82);
-      font-size: 15.5px;
-    }
-
-    .box {
-      margin: 18px 0;
-      padding: 18px;
-      border-radius: 16px;
-      border: 1px solid rgba(87, 184, 255, 0.18);
-      background: rgba(255, 255, 255, 0.045);
-    }
-
-    .securityBox {
-      border-color: rgba(134, 240, 168, 0.28);
-      background: rgba(10, 40, 24, 0.18);
-    }
-
-    .accessBox {
-      border-color: rgba(134, 240, 168, 0.34);
-      box-shadow: 0 0 28px rgba(134, 240, 168, 0.08);
-    }
-
-    .statusTitle {
-      font-size: 12px;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.58);
-      font-weight: 850;
-      margin-bottom: 12px;
-    }
-
-    .line {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 8px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-      font-size: 14px;
-    }
-
-    .line:last-child {
-      border-bottom: 0;
-    }
-
-    .line span:first-child {
-      color: rgba(255, 255, 255, 0.55);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      font-size: 11px;
-      font-weight: 850;
-    }
-
-    .good {
-      color: var(--green);
-    }
-
-    .bad {
-      color: var(--red);
-    }
-
-    .blue {
-      color: var(--blue);
-    }
-
-    button,
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 24px;
-      border-radius: 16px;
-      border: 1px solid rgba(87, 184, 255, 0.50);
-
-      background:
-        radial-gradient(circle at 18% 30%,
-          rgba(87, 184, 255, 0.16),
-          transparent 42%),
-        linear-gradient(180deg,
-          rgba(16, 48, 108, 0.55),
-          rgba(6, 16, 42, 0.96));
-
-      color: white;
-      font-size: 12px;
-      font-weight: 850;
-      letter-spacing: 1.6px;
-      text-transform: uppercase;
-      cursor: pointer;
-      text-decoration: none;
-      box-shadow: 0 0 24px rgba(87, 184, 255, 0.14);
-    }
-
-    button:hover,
-    .button:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 0 30px rgba(87, 184, 255, 0.28);
-    }
-
-    button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: center;
-      margin: 22px 0;
-    }
-
-    textarea,
-    input {
-      display: block;
-      width: 100%;
-      max-width: 100%;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(0, 0, 0, 0.24);
-      color: white;
-      padding: 14px;
-      font: inherit;
-      outline: none;
-    }
-
-    textarea {
-      min-height: 160px;
-      resize: vertical;
-      line-height: 1.6;
-      overflow-wrap: anywhere;
-    }
-
-    textarea::placeholder,
-    input::placeholder {
-      color: rgba(255, 255, 255, 0.48);
-      opacity: 1;
-    }
-
-    label {
-      display: block;
-      margin: 16px 0 8px;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 1.4px;
-      color: rgba(255, 255, 255, 0.65);
-      font-weight: 850;
-    }
-
-    .recordPrompt {
-      display: block;
-      width: 100%;
-      max-width: 100%;
-      margin: 0 0 16px;
-      padding: 0;
-      color: rgba(255, 255, 255, 0.68);
-      font-size: 13px;
-      line-height: 1.7;
-      white-space: normal;
-      overflow-wrap: anywhere;
-      word-break: normal;
-    }
-
-    .recordPrompt strong {
-      display: block;
-      margin-bottom: 7px;
-      color: rgba(255, 255, 255, 0.90);
-      font-size: 14px;
-      line-height: 1.5;
-      font-weight: 750;
-    }
-
-    .check {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      margin: 14px 0;
-      color: rgba(255, 255, 255, 0.78);
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    .check input {
-      width: auto;
-      margin-top: 3px;
-    }
-
-    .hidden {
-      display: none;
-    }
-
-    .center {
-      text-align: center;
-    }
-
-    .recorded {
-      text-align: center;
-      padding: 18px 0;
-    }
-
-    .recordedTitle {
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: 2.4px;
-      text-transform: uppercase;
-      color: var(--green);
-      text-shadow: 0 0 22px rgba(134, 240, 168, 0.25);
-      margin-bottom: 12px;
-    }
-
-    .receiptBox {
-      max-width: 680px;
-      margin: 24px auto;
-      padding: 20px;
-      border-radius: 18px;
-      border: 1px solid rgba(134, 240, 168, 0.30);
-
-      background:
-        linear-gradient(180deg,
-          rgba(10, 40, 24, 0.22),
-          rgba(0, 0, 0, 0.18));
-
-      box-shadow:
-        0 0 30px rgba(134, 240, 168, 0.08),
-        inset 0 0 24px rgba(255, 255, 255, 0.02);
-
-      text-align: left;
-    }
-
-    .receiptTitle {
-      margin-bottom: 14px;
-      color: rgba(255, 255, 255, 0.62);
-      font-size: 12px;
-      font-weight: 850;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-    }
-
-    .receiptLine {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 18px;
-      padding: 10px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    .receiptLine:last-child {
-      border-bottom: 0;
-    }
-
-    .receiptLine span:first-child {
-      flex: 0 0 auto;
-      color: rgba(255, 255, 255, 0.52);
-      font-size: 11px;
-      font-weight: 850;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .receiptLine strong {
-      text-align: right;
-      overflow-wrap: anywhere;
-    }
-
-    .receiptEntry {
-      color: var(--green);
-    }
-
-    .small {
-      display: block;
-      width: 100%;
-      max-width: 100%;
-      color: rgba(255, 255, 255, 0.58);
-      font-size: 12px;
-      line-height: 1.6;
-      white-space: normal;
-      overflow-wrap: anywhere;
-      word-break: normal;
-    }
-
-    .gatewayGrid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 18px;
-      text-align: left;
-    }
-
-    .gatewayCard {
-      padding: 18px;
-      border-radius: 16px;
-      border: 1px solid rgba(87, 184, 255, 0.22);
-      background: rgba(255, 255, 255, 0.035);
-    }
-
-    .gatewayCard.discord {
-      border-color: rgba(134, 240, 168, 0.24);
-    }
-
-    .gatewayTitle {
-      margin-bottom: 8px;
-      color: rgba(255, 255, 255, 0.92);
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-    }
-
-    .gatewayText {
-      min-height: 66px;
-      margin: 0 0 14px;
-      color: rgba(255, 255, 255, 0.66);
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    .gatewayCard .button,
-    .gatewayCard button {
-      width: 100%;
-    }
-
-    .gatewayStatus {
-      margin-top: 14px;
-      min-height: 20px;
-    }
-
-    .discordHandoffActions {
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      flex-wrap:wrap;
-      gap:10px;
-      margin-top:12px;
-    }
-
-    .discordHandoffActions .button,
-    .discordHandoffActions button {
-      width:auto;
-      min-width:190px;
-      margin:0;
-    }
-
-    @media(max-width:640px) {
-      .wrap {
-        padding: 34px 12px 56px;
-      }
-
-      .inner {
-        padding: 22px 16px;
-      }
-
-      h1 {
-        font-size: 30px;
-      }
-
-      .line,
-      .receiptLine {
-        flex-direction: column;
-        gap: 4px;
-      }
-
-      .receiptLine strong {
-        text-align: left;
-      }
-
-      .actions {
-        flex-direction: column;
-      }
-
-      .gatewayGrid {
-        grid-template-columns: 1fr;
-      }
-
-      .gatewayText {
-        min-height: 0;
-      }
-
-      .discordHandoffActions {
-        flex-direction:column;
-        align-items:center;
-      }
-
-      .discordHandoffActions .button,
-      .discordHandoffActions button {
-        width:auto;
-        min-width:240px;
-        max-width:calc(100% - 24px);
-      }
-
-      button,
-      .button {
-        width: 100%;
-      }
-
-      .recordPrompt {
-        font-size: 12.5px;
-        line-height: 1.65;
-      }
-
-      textarea {
-        min-height: 190px;
-      }
-    }
-  </style>
-</head>
-
-<body>
-  <div class="wrap">
-    <div class="sheet">
-      <div class="inner">
-
-        <div class="top">
-          <img class="sigil"
-            src="https://red-secret-dragonfly-529.mypinata.cloud/ipfs/bafybeiccfdp4aez6gqva5yx5cmixc7dugqxl6eee5nhb54sdhpnidpmt7u"
-            alt="Energon Sigil" />
-
-          <h1>ENERGON</h1>
-          <h2>Leave a Guardian Record</h2>
-        </div>
-
-        <div id="intro">
-          <p class="center">
-            Only coherent Guardians may leave a record.
-          </p>
-
-          <div class="box securityBox">
-            <div class="statusTitle">
-              Guardian Safety
-            </div>
-
-            <p class="small center">
-              This page will never ask you to approve assets, enter a
-              seed phrase, reveal a private key, transfer a cube, or
-              send FLR.
-              <br><br>
-              Chronicle access only reads your public Guardian state.
-              Guardian Record submission and Discord verification may request
-              a free wallet signature to prove control of the connected wallet.
-              A message signature is not a blockchain transaction and costs no gas.
-            </p>
-          </div>
-
-          <div id="guardianLawBox" class="box">
-            <div class="statusTitle">
-              Guardian Law
-            </div>
-
-            <div class="line">
-              <span>0 Cubes</span>
-              <strong>Silent</strong>
-            </div>
-
-            <div class="line">
-              <span>1 Cube</span>
-              <strong class="good">
-                Coherent
-              </strong>
-            </div>
-
-            <div class="line">
-              <span>2+ Cubes</span>
-              <strong class="bad">
-                Fractured
-              </strong>
-            </div>
-          </div>
-
-          <p class="center">
-            Connect the wallet that holds your EnergonCube.
-            If the wallet is coherent, verify your cube to unlock
-            the Chronicle.
-          </p>
-
-          <div class="actions">
-            <button id="connectBtn" type="button">
-              Connect Wallet
-            </button>
-
-            <a class="button" href="https://observer.energon.app">
-              Enter Observer
-            </a>
-          </div>
-        </div>
-
-        <div id="statusBox" class="box hidden">
-          <div class="statusTitle">
-            Guardian Status
-          </div>
-
-          <div class="line">
-            <span>Wallet</span>
-            <strong id="walletLine">—</strong>
-          </div>
-
-          <div class="line">
-            <span>Cube Balance</span>
-            <strong id="balanceLine">—</strong>
-          </div>
-
-          <div class="line">
-            <span>State</span>
-            <strong id="stateLine">—</strong>
-          </div>
-
-          <div class="line">
-            <span>EnergonCube</span>
-            <strong id="cubeLine">—</strong>
-          </div>
-
-          <div class="line">
-            <span>Access</span>
-            <strong id="accessLine">—</strong>
-          </div>
-        </div>
-
-        <div id="blockedBox" class="box hidden">
-          <p id="blockedTitle" class="center bad">
-            This wallet is not coherent.
-          </p>
-
-          <p id="blockedMessage" class="center">
-            Guardian access requires exactly one EnergonCube
-            in the connected wallet.
-          </p>
-
-          <p id="blockedAccessMessage" class="center">
-            Without a coherent Guardian state, this wallet cannot
-            leave a Guardian Record or receive the Discord Guardian role.
-          </p>
-
-          <p class="center">
-            <strong>
-              One wallet. One cube. One Guardian.
-            </strong>
-          </p>
-        </div>
-
-        <div id="cubeVerifyBox" class="box hidden">
-          <div class="statusTitle">
-            EnergonCube Verification
-          </div>
-
-          <label for="cubeNumber">
-            EnergonCube Number
-          </label>
-
-          <input id="cubeNumber" inputmode="numeric" pattern="[0-9]*" placeholder="Enter your cube number" />
-
-          <div class="small">
-            Enter the EnergonCube number held by this wallet.
-            The page will verify ownership before the Guardian
-            Record opens.
-          </div>
-
-          <div class="actions">
-            <button id="verifyCubeBtn" type="button">
-              Verify Cube
-            </button>
-          </div>
-
-          <p id="cubeVerifyMessage" class="center small">
-            Access pending.
-          </p>
-        </div>
-
-        <div id="accessBox" class="box accessBox hidden center">
-          <div class="statusTitle">
-            Guardian Gateway
-          </div>
-
-          <p class="good">
-            <strong>Guardian Verified</strong>
-          </p>
-
-          <p>
-            This wallet is coherent and the EnergonCube ownership
-            check has passed. Choose what you want to do next.
-          </p>
-
-          <div class="gatewayGrid">
-            <div class="gatewayCard">
-              <div class="gatewayTitle">
-                Guardian Chronicle
-              </div>
-
-              <p class="gatewayText">
-                Preserve an observation, thought, quote, lesson, or
-                moment in the Guardian Chronicle.
-              </p>
-
-              <button id="leaveRecordBtn" type="button">
-                Leave a Guardian Record
-              </button>
-            </div>
-
-            <div class="gatewayCard discord">
-              <div class="gatewayTitle">
-                Discord Guardian Access
-              </div>
-
-              <p class="gatewayText">
-                Link your Discord account to this verified Guardian
-                wallet and request the Guardian role in EnergonGrid.
-              </p>
-
-              <button id="discordVerifyBtn" type="button">
-                Verify Discord Guardian Role
-              </button>
-            </div>
-          </div>
-
-          <p id="discordVerifyMessage" class="center small gatewayStatus">
-            Guardian verification complete.
-          </p>
-        </div>
-
-        <form id="recordForm" class="hidden">
-          <label for="recordText">
-            Guardian Record
-          </label>
-
-          <div class="recordPrompt">
-            <strong>
-              Record this moment in your own words.
-            </strong>
-
-            Leave a thought, observation, quote, lesson,
-            acknowledgment, or brief account of your journey.
-            This record becomes part of the Guardian Chronicle.
-          </div>
-
-          <textarea id="recordText" maxlength="1000" required
-            placeholder="Record your observation, experience, quote, or message for future Guardians."></textarea>
-
-          <div class="small">
-            Maximum 1000 characters. This record is intended to
-            preserve your moment in the Guardian Chronicle.
-            Do not include seed phrases, private keys, addresses
-            of others, or personal information you do not wish
-            to preserve.
-          </div>
-
-          <label for="guardianName">
-            Guardian Name or Alias Optional
-          </label>
-
-          <input id="guardianName" maxlength="80" placeholder="Guardian alias optional" />
-
-          <div class="check">
-            <input id="publicPermission" type="checkbox" />
-
-            <span>
-              I allow this record to be reviewed for possible
-              inclusion in the public Guardian Chronicle.
-            </span>
-          </div>
-
-          <div class="check">
-            <input id="bookPermission" type="checkbox" />
-
-            <span>
-              I allow excerpts from this record to be considered
-              for future Guardian Chronicle books.
-            </span>
-          </div>
-
-          <div class="actions">
-            <button id="submitBtn" type="submit">
-              Submit Record
-            </button>
-          </div>
-        </form>
-
-        <div id="verifyBox" class="box hidden center">
-          <p id="verifyLine" class="blue">
-            VERIFYING GUARDIAN...
-          </p>
-        </div>
-
-        <div id="recordedWrap" class="recorded hidden">
-          <div class="recordedTitle">
-            Guardian Recorded
-          </div>
-
-          <div class="receiptBox">
-            <div class="receiptTitle">
-              Guardian Chronicle Receipt
-            </div>
-
-            <div class="receiptLine">
-              <span>Chronicle Entry</span>
-
-              <strong id="receiptEntry" class="receiptEntry">
-                #000000
-              </strong>
-            </div>
-
-            <div class="receiptLine">
-              <span>Guardian</span>
-              <strong id="receiptGuardian">—</strong>
-            </div>
-
-            <div class="receiptLine">
-              <span>Cube</span>
-              <strong id="receiptCube">#—</strong>
-            </div>
-
-            <div class="receiptLine">
-              <span>Wallet</span>
-
-              <strong id="receiptWallet" class="good">
-                Verified
-              </strong>
-            </div>
-
-            <div class="receiptLine">
-              <span>Recorded</span>
-              <strong id="receiptRecorded">—</strong>
-            </div>
-
-            <div class="receiptLine">
-              <span>Status</span>
-
-              <strong id="receiptStatus" class="good">
-                Submitted
-              </strong>
-            </div>
-          </div>
-
-          <p>
-            Guardian Record received.
-          </p>
-
-          <p>
-            This observation has entered the Archive.
-          </p>
-
-          <div class="actions">
-            <a id="xButton" class="button" target="_blank" rel="noreferrer">
-              Share on X
-            </a>
-
-            <a id="instagramButton" class="button" target="_blank" rel="noreferrer">
-              Open Instagram
-            </a>
-
-            <a class="button" href="https://observer.energon.app">
-              Enter Observer
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const FLARE_CHAIN_ID_HEX = "0xe";
-
-    const ENERGON_CUBE_ADDRESS =
-      "0x30e1076bDf2B123B54486C2721125388af2d2061";
-
-    const CHRONICLE_API_URL =
-      "https://guardian.energon.app/api/guardian-chronicle";
-
-    // Discord Guardian verification runs through the
-    // production Energon dApp API.
-    const DISCORD_BEGIN_API_URL =
-      "https://mint.energon.app/api/discord/begin-guardian";
-
-    const CUBE_ABI = [
-      "function balanceOf(address owner) view returns (uint256)",
-      "function ownerOf(uint256 tokenId) view returns (address)",
-      "function tokenURI(uint256 tokenId) view returns (string)"
-    ];
-
-    let connectedWallet = "";
-    let cubeBalance = 0n;
-    let verifiedCubeId = "";
-    let isCoherent = false;
-    let cubeVerified = false;
-    let cubeContract = null;
-
-    const discordParams =
-      new URLSearchParams(
-        window.location.search
-      );
-
-    const discordOAuthConnected =
-      discordParams.get("discord") ===
-      "connected";
-
-    const discordProof =
-      discordParams.get("proof") || "";
-
-    const guardianAction =
-      discordParams.get("action") || "";
-
-    const requestedRecord =
-      guardianAction === "record";
-
-    const requestedDiscord =
-      guardianAction === "discord";
-
-    const connectBtn =
-      document.getElementById("connectBtn");
-
-    const verifyCubeBtn =
-      document.getElementById("verifyCubeBtn");
-
-    const leaveRecordBtn =
-      document.getElementById("leaveRecordBtn");
-
-    const discordVerifyBtn =
-      document.getElementById("discordVerifyBtn");
-
-    const discordVerifyMessage =
-      document.getElementById("discordVerifyMessage");
-
-    const guardianLawBox =
-      document.getElementById("guardianLawBox");
-
-    const statusBox =
-      document.getElementById("statusBox");
-
-    const blockedBox =
-      document.getElementById("blockedBox");
-
-    const blockedTitle =
-      document.getElementById("blockedTitle");
-
-    const blockedMessage =
-      document.getElementById("blockedMessage");
-
-    const blockedAccessMessage =
-      document.getElementById("blockedAccessMessage");
-
-    const cubeVerifyBox =
-      document.getElementById("cubeVerifyBox");
-
-    const accessBox =
-      document.getElementById("accessBox");
-
-    const recordForm =
-      document.getElementById("recordForm");
-
-    const verifyBox =
-      document.getElementById("verifyBox");
-
-    const verifyLine =
-      document.getElementById("verifyLine");
-
-    const recordedWrap =
-      document.getElementById("recordedWrap");
-
-    const cubeVerifyMessage =
-      document.getElementById("cubeVerifyMessage");
-
-    const walletLine =
-      document.getElementById("walletLine");
-
-    const balanceLine =
-      document.getElementById("balanceLine");
-
-    const stateLine =
-      document.getElementById("stateLine");
-
-    const cubeLine =
-      document.getElementById("cubeLine");
-
-    const accessLine =
-      document.getElementById("accessLine");
-
-    const receiptEntry =
-      document.getElementById("receiptEntry");
-
-    const receiptGuardian =
-      document.getElementById("receiptGuardian");
-
-    const receiptCube =
-      document.getElementById("receiptCube");
-
-    const receiptWallet =
-      document.getElementById("receiptWallet");
-
-    const receiptRecorded =
-      document.getElementById("receiptRecorded");
-
-    const receiptStatus =
-      document.getElementById("receiptStatus");
-
-    function shortAddr(addr) {
-      return addr
-        ? addr.slice(0, 6) + "..." + addr.slice(-4)
-        : "—";
-    }
-
-    function sameAddr(a, b) {
-      return (
-        String(a || "").toLowerCase() ===
-        String(b || "").toLowerCase()
-      );
-    }
-
-    function buildRecordVerificationMessage({
-      wallet,
-      cubeId,
-      guardianName,
-      recordText,
-      publicPermission,
-      bookPermission
-    }) {
-      return (
-        "Energon Guardian Chronicle Record\n" +
-        JSON.stringify({
-          wallet,
-          cubeId,
-          guardianName,
-          recordText,
-          publicPermission,
-          bookPermission
-        })
-      );
-    }
-
-    function formatEntryNumber(id) {
-      const cleanId =
-        String(id ?? "").trim();
-
-      if (!/^\d+$/.test(cleanId)) {
-        return "#000000";
-      }
-
-      return "#" + cleanId.padStart(6, "0");
-    }
-
-    function formatStatus(status) {
-      const cleanStatus =
-        String(status || "submitted")
-          .trim()
-          .replace(/[_-]+/g, " ");
-
-      if (!cleanStatus) {
-        return "Submitted";
-      }
-
-      return cleanStatus
-        .split(" ")
-        .filter(Boolean)
-        .map((word) => {
-          return (
-            word.charAt(0).toUpperCase() +
-            word.slice(1).toLowerCase()
-          );
-        })
-        .join(" ");
-    }
-
-    function formatUtcTimestamp(value) {
-      if (!value) {
-        return "UTC timestamp unavailable";
-      }
-
-      const date =
-        new Date(value);
-
-      if (Number.isNaN(date.getTime())) {
-        return "UTC timestamp unavailable";
-      }
-
-      const year =
-        date.getUTCFullYear();
-
-      const month =
-        String(
-          date.getUTCMonth() + 1
-        ).padStart(2, "0");
-
-      const day =
-        String(
-          date.getUTCDate()
-        ).padStart(2, "0");
-
-      const hours =
-        String(
-          date.getUTCHours()
-        ).padStart(2, "0");
-
-      const minutes =
-        String(
-          date.getUTCMinutes()
-        ).padStart(2, "0");
-
-      return (
-        year +
-        "-" +
-        month +
-        "-" +
-        day +
-        " " +
-        hours +
-        ":" +
-        minutes +
-        " UTC"
-      );
-    }
-
-    function ipfsToHttps(uri) {
-      if (!uri) {
-        return "";
-      }
-
-      if (uri.startsWith("ipfs://")) {
-        return (
-          "https://ipfs.io/ipfs/" +
-          uri.replace("ipfs://", "")
-        );
-      }
-
-      if (uri.startsWith("/")) {
-        return (
-          "https://mint.energon.app" +
-          uri
-        );
-      }
-
-      if (
-        uri.startsWith("bafy") ||
-        uri.startsWith("Qm")
-      ) {
-        return (
-          "https://ipfs.io/ipfs/" +
-          uri
-        );
-      }
-
-      return uri;
-    }
-
-    async function fetchJsonWithGatewayFallback(url) {
-      if (!url) {
-        throw new Error(
-          "Metadata URL missing."
-        );
-      }
-
-      const gateways = [
-        url,
-
-        url.includes("https://ipfs.io/ipfs/")
-          ? url.replace(
-            "https://ipfs.io/ipfs/",
-            "https://cloudflare-ipfs.com/ipfs/"
-          )
-          : null
-      ].filter(Boolean);
-
-      let lastErr = null;
-
-      for (const gatewayUrl of gateways) {
-        try {
-          const res =
-            await fetch(
-              gatewayUrl,
-              {
-                cache: "force-cache"
-              }
-            );
-
-          if (!res.ok) {
-            throw new Error(
-              "Metadata fetch failed."
-            );
-          }
-
-          return await res.json();
-        } catch (err) {
-          lastErr = err;
-        }
-      }
-
-      throw (
-        lastErr ||
-        new Error("Metadata fetch error.")
-      );
-    }
-
-    function findRarity(metadata) {
-      const attrs =
-        Array.isArray(metadata?.attributes)
-          ? metadata.attributes
-          : [];
-
-      const map = {};
-
-      for (const attr of attrs) {
-        const key =
-          attr?.trait_type ??
-          attr?.traitType ??
-          attr?.key;
-
-        const value =
-          attr?.value;
-
-        if (key) {
-          map[String(key)] = value;
-        }
-      }
-
-      return (
-        map["Rarity Tier"] ||
-        map["Rarity"] ||
-        map["rarityTier"] ||
-        "Common"
-      );
-    }
-
-    async function getCubeLabel(cubeNumber) {
-      if (cubeNumber === "1") {
-        return (
-          "#" +
-          cubeNumber +
-          " — Genesis: The Big Bang"
-        );
-      }
-
-      try {
-        const uri =
-          await cubeContract.tokenURI(
-            BigInt(cubeNumber)
-          );
-
-        const url =
-          ipfsToHttps(uri);
-
-        const metadata =
-          await fetchJsonWithGatewayFallback(
-            url
-          );
-
-        const rarity =
-          findRarity(metadata);
-
-        return (
-          "#" +
-          cubeNumber +
-          " — Rarity: " +
-          rarity
-        );
-      } catch (err) {
-        console.error(
-          "Rarity lookup failed:",
-          err
-        );
-
-        return (
-          "#" +
-          cubeNumber +
-          " — Rarity: Common"
-        );
-      }
-    }
-
-    function resetReceipt() {
-      receiptEntry.textContent =
-        "#000000";
-
-      receiptGuardian.textContent =
-        "—";
-
-      receiptCube.textContent =
-        "#—";
-
-      receiptWallet.textContent =
-        "Verified";
-
-      receiptRecorded.textContent =
-        "—";
-
-      receiptStatus.textContent =
-        "Submitted";
-    }
-
-    function resetAccess() {
-      verifiedCubeId = "";
-      cubeVerified = false;
-
-      cubeLine.textContent =
-        "Enter Cube Number";
-
-      accessLine.textContent =
-        "PENDING";
-
-      accessLine.className =
-        "blue";
-
-      cubeVerifyMessage.textContent =
-        "Access pending.";
-
-      cubeVerifyMessage.className =
-        "center small blue";
-
-      if (discordOAuthConnected) {
-        discordVerifyMessage.textContent =
-          "Discord connected. Verify your Guardian wallet and press Verify Discord Guardian Role to complete access.";
-
-        discordVerifyMessage.className =
-          "center small gatewayStatus blue";
-      } else {
-        discordVerifyMessage.textContent =
-          "Guardian verification complete.";
-
-        discordVerifyMessage.className =
-          "center small gatewayStatus";
-      }
-
-      accessBox.classList.add("hidden");
-      recordForm.classList.add("hidden");
-      recordedWrap.classList.add("hidden");
-
-      resetReceipt();
-    }
-
-    async function switchToFlare() {
-      try {
-        await window.ethereum.request({
-          method: "wallet_switchEthereumChain",
-
-          params: [
-            {
-              chainId: FLARE_CHAIN_ID_HEX
-            }
-          ]
-        });
-      } catch (err) {
-        if (err.code === 4902) {
-          await window.ethereum.request({
-            method: "wallet_addEthereumChain",
-
-            params: [
-              {
-                chainId: FLARE_CHAIN_ID_HEX,
-                chainName: "Flare Mainnet",
-
-                nativeCurrency: {
-                  name: "Flare",
-                  symbol: "FLR",
-                  decimals: 18
-                },
-
-                rpcUrls: [
-                  "https://flare-api.flare.network/ext/C/rpc"
-                ],
-
-                blockExplorerUrls: [
-                  "https://flarescan.com"
-                ]
-              }
-            ]
-          });
-        } else {
-          throw err;
-        }
-      }
-    }
-
-    async function connectWallet() {
-      if (!window.ethereum) {
-        alert(
-          "No wallet detected. Open this page in Bifrost, MetaMask, or another Web3 wallet browser."
-        );
-
-        return;
-      }
-
-      connectBtn.disabled = true;
-      connectBtn.textContent = "Checking...";
-
-      isCoherent = false;
-      cubeVerified = false;
-      verifiedCubeId = "";
-
-      guardianLawBox.classList.add("hidden");
-      accessBox.classList.add("hidden");
-      recordForm.classList.add("hidden");
-      blockedBox.classList.add("hidden");
-      cubeVerifyBox.classList.add("hidden");
-      recordedWrap.classList.add("hidden");
-
-      resetReceipt();
-
-      try {
-        await switchToFlare();
-
-        const accounts =
-          await window.ethereum.request({
-            method: "eth_requestAccounts"
-          });
-
-        if (
-          !Array.isArray(accounts) ||
-          !accounts[0]
-        ) {
-          throw new Error(
-            "No wallet account returned."
-          );
-        }
-
-        connectedWallet =
-          accounts[0];
-
-        const provider =
-          new ethers.BrowserProvider(
-            window.ethereum
-          );
-
-        cubeContract =
-          new ethers.Contract(
-            ENERGON_CUBE_ADDRESS,
-            CUBE_ABI,
-            provider
-          );
-
-        cubeBalance =
-          await cubeContract.balanceOf(
-            connectedWallet
-          );
-
-        walletLine.textContent =
-          shortAddr(connectedWallet);
-
-        balanceLine.textContent =
-          cubeBalance.toString();
-
-        statusBox.classList.remove("hidden");
-
-        if (cubeBalance === 1n) {
-          isCoherent = true;
-
-          stateLine.textContent =
-            "COHERENT";
-
-          stateLine.className =
-            "good";
-
-          resetAccess();
-
-          blockedBox.classList.add("hidden");
-          cubeVerifyBox.classList.remove("hidden");
-        } else {
-          isCoherent = false;
-
-          stateLine.textContent =
-            cubeBalance === 0n
-              ? "SILENT"
-              : "FRACTURED";
-
-          stateLine.className =
-            "bad";
-
-          if (cubeBalance === 0n) {
-            blockedTitle.textContent =
-              "This wallet is silent.";
-
-            blockedMessage.textContent =
-              "Guardian access requires exactly one EnergonCube in the connected wallet.";
-
-            blockedAccessMessage.textContent =
-              "A wallet holding zero cubes cannot leave a Guardian Record or receive the Discord Guardian role.";
-          } else {
-            blockedTitle.textContent =
-              "This wallet is fractured.";
-
-            blockedMessage.textContent =
-              "Guardian access requires exactly one EnergonCube in the connected wallet.";
-
-            blockedAccessMessage.textContent =
-              "A wallet holding two or more cubes cannot leave a Guardian Record or receive the Discord Guardian role.";
-          }
-
-          cubeLine.textContent =
-            "—";
-
-          accessLine.textContent =
-            "DENIED";
-
-          accessLine.className =
-            "bad";
-
-          accessBox.classList.add("hidden");
-          recordForm.classList.add("hidden");
-          cubeVerifyBox.classList.add("hidden");
-          blockedBox.classList.remove("hidden");
-        }
-      } catch (err) {
-        console.error(err);
-
-        alert(
-          err?.message ||
-          "Wallet verification failed."
-        );
-      } finally {
-        connectBtn.disabled = false;
-
-        connectBtn.textContent =
-          "Reconnect Wallet";
-      }
-    }
-
-    async function verifyCubeNumber() {
-      if (
-        !isCoherent ||
-        cubeBalance !== 1n ||
-        !cubeContract
-      ) {
-        alert(
-          "Connect a coherent Guardian wallet first."
-        );
-
-        return;
-      }
-
-      const cubeNumber =
-        document
-          .getElementById("cubeNumber")
-          .value
-          .trim();
-
-      if (!/^[0-9]+$/.test(cubeNumber)) {
-        alert(
-          "Enter your EnergonCube number."
-        );
-
-        return;
-      }
-
-      const cubeNum =
-        Number(cubeNumber);
-
-      if (
-        !Number.isSafeInteger(cubeNum) ||
-        cubeNum < 1 ||
-        cubeNum > 1000000
-      ) {
-        alert(
-          "Enter a valid EnergonCube number between 1 and 1000000."
-        );
-
-        return;
-      }
-
-      verifyCubeBtn.disabled = true;
-
-      verifyCubeBtn.textContent =
-        "Verifying...";
-
-      cubeVerifyMessage.textContent =
-        "Checking cube ownership...";
-
-      cubeVerifyMessage.className =
-        "center small blue";
-
-      try {
-        const owner =
-          await cubeContract.ownerOf(
-            BigInt(cubeNumber)
-          );
-
-        if (
-          !sameAddr(
-            owner,
-            connectedWallet
-          )
-        ) {
-          cubeVerified = false;
-          verifiedCubeId = "";
-
-          cubeLine.textContent =
-            "Invalid Cube Number";
-
-          accessLine.textContent =
-            "DENIED";
-
-          accessLine.className =
-            "bad";
-
-          cubeVerifyMessage.textContent =
-            "That EnergonCube does not belong to this wallet.";
-
-          cubeVerifyMessage.className =
-            "center small bad";
-
-          accessBox.classList.add("hidden");
-          recordForm.classList.add("hidden");
-
-          return;
-        }
-
-        cubeVerified = true;
-        verifiedCubeId = cubeNumber;
-
-        cubeLine.textContent =
-          await getCubeLabel(
-            verifiedCubeId
-          );
-
-        accessLine.textContent =
-          "GRANTED";
-
-        accessLine.className =
-          "good";
-
-        cubeVerifyMessage.textContent =
-          "Cube ownership verified. Guardian gateway unlocked.";
-
-        cubeVerifyMessage.className =
-          "center small good";
-
-        if (discordOAuthConnected) {
-          discordVerifyMessage.textContent =
-            "Discord connected. Guardian wallet and cube verified. Press Verify Discord Guardian Role to complete access.";
-
-          discordVerifyMessage.className =
-            "center small gatewayStatus blue";
-        } else {
-          discordVerifyMessage.textContent =
-            "Guardian verification complete.";
-
-          discordVerifyMessage.className =
-            "center small gatewayStatus good";
-        }
-
-        accessBox.classList.remove("hidden");
-        recordForm.classList.add("hidden");
-
-        if (requestedRecord) {
-          recordForm.classList.remove("hidden");
-
-          discordVerifyMessage.textContent =
-            "Guardian verified. Guardian Record opened.";
-
-          recordForm.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-          });
-        }
-
-        if (requestedDiscord) {
-          discordVerifyMessage.textContent =
-            "Guardian verified. Discord Guardian access is ready.";
-
-          discordVerifyMessage.className =
-            "center small gatewayStatus blue";
-
-          discordVerifyBtn.scrollIntoView({
-            behavior: "smooth",
-            block: "center"
-          });
-        }
-      } catch (err) {
-        console.error(err);
-
-        cubeVerified = false;
-        verifiedCubeId = "";
-
-        cubeLine.textContent =
-          "Invalid Cube Number";
-
-        accessLine.textContent =
-          "DENIED";
-
-        accessLine.className =
-          "bad";
-
-        cubeVerifyMessage.textContent =
-          "Cube number is invalid, not minted, or could not be verified.";
-
-        cubeVerifyMessage.className =
-          "center small bad";
-
-        accessBox.classList.add("hidden");
-        recordForm.classList.add("hidden");
-      } finally {
-        verifyCubeBtn.disabled = false;
-
-        verifyCubeBtn.textContent =
-          "Verify Cube";
-      }
-    }
-
-    function guardianIsVerified() {
-      return (
-        isCoherent &&
-        cubeBalance === 1n &&
-        cubeVerified &&
-        Boolean(verifiedCubeId) &&
-        Boolean(connectedWallet)
-      );
-    }
-
-    function openGuardianRecord() {
-      if (!guardianIsVerified()) {
-        alert(
-          "Verify a coherent Guardian wallet and EnergonCube first."
-        );
-
-        return;
-      }
-
-      recordForm.classList.remove("hidden");
-
-      recordForm.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
-    }
-
-    async function startDiscordVerification() {
-      if (!guardianIsVerified()) {
-        alert(
-          "Verify a coherent Guardian wallet and EnergonCube first."
-        );
-
-        return;
-      }
-
-      discordVerifyBtn.disabled = true;
-
-      discordVerifyBtn.textContent =
-        "Preparing Discord...";
-
-      discordVerifyMessage.textContent =
-        "Confirm wallet ownership before Discord opens.";
-
-      discordVerifyMessage.className =
-        "center small gatewayStatus blue";
-
-      try {
-        const provider =
-          new ethers.BrowserProvider(
-            window.ethereum
-          );
-
-        const signer =
-          await provider.getSigner();
-
-        const signerAddress =
-          await signer.getAddress();
-
-        if (
-          !sameAddr(
-            signerAddress,
-            connectedWallet
-          )
-        ) {
-          throw new Error(
-            "The active wallet changed. Reconnect and verify your EnergonCube again."
-          );
-        }
-
-        const message =
-          "Verify Energon Guardian";
-
-        discordVerifyMessage.textContent =
-          "Sign the free verification message. No transaction or gas is required.";
-
-        const signature =
-          await signer.signMessage(
-            message
-          );
-
-        discordVerifyMessage.textContent =
-          "Guardian confirmed. Preparing Discord authorization...";
-
-        const response =
-          await fetch(
-            DISCORD_BEGIN_API_URL,
-            {
-              method: "POST",
-
-              headers: {
-                "Content-Type":
-                  "application/json"
-              },
-
-              body: JSON.stringify({
-                wallet:
-                  connectedWallet,
-
-                cubeId:
-                  verifiedCubeId,
-
-                message,
-
-                signature
-              })
-            }
-          );
-
-        const result =
-          await response.json();
-
-        if (
-          !response.ok ||
-          !result.ok ||
-          !result.authorizeUrl
-        ) {
-          throw new Error(
-            result?.error ||
-            "Discord Guardian verification could not be started."
-          );
-        }
-
-        discordVerifyMessage.innerHTML = "";
-
-        const continueLink =
-          document.createElement("a");
-
-        continueLink.href =
-          result.authorizeUrl;
-
-        continueLink.target =
-          "_blank";
-
-        continueLink.rel =
-          "noopener noreferrer";
-
-        continueLink.className =
-          "button";
-
-        continueLink.textContent =
-          "Continue to Discord";
-
-        const copyButton =
-          document.createElement("button");
-
-        copyButton.type =
-          "button";
-
-        copyButton.textContent =
-          "Copy Discord Link";
-
-        copyButton.style.marginLeft =
-          "10px";
-
-        copyButton.addEventListener(
-          "click",
-          async () => {
-            try {
-              await navigator.clipboard.writeText(
-                result.authorizeUrl
-              );
-
-              discordVerifyMessage.textContent =
-                "Discord link copied. Open Safari and paste the link to continue Guardian verification.";
-
-              discordVerifyMessage.className =
-                "center small gatewayStatus good";
-            } catch (copyError) {
-              console.error(copyError);
-
-              discordVerifyMessage.textContent =
-                "Could not copy automatically. Press and hold Continue to Discord and open the link in your browser.";
-
-              discordVerifyMessage.className =
-                "center small gatewayStatus blue";
-            }
-          }
-        );
-
-        const handoffText =
-          document.createElement("div");
-
-        handoffText.className =
-          "small";
-
-        handoffText.style.marginBottom =
-          "12px";
-
-        handoffText.textContent =
-          "Guardian verification is complete. Continue with Discord. If Discord does not load inside your wallet browser, copy the link and open it in Safari.";
-
-        discordVerifyMessage.appendChild(
-          handoffText
-        );
-
-        const handoffActions =
-          document.createElement("div");
-
-        handoffActions.className =
-          "discordHandoffActions";
-
-        handoffActions.appendChild(
-          continueLink
-        );
-
-        handoffActions.appendChild(
-          copyButton
-        );
-
-        discordVerifyMessage.appendChild(
-          handoffActions
-        );
-
-        discordVerifyMessage.className =
-          "center small gatewayStatus blue";
-
-        discordVerifyBtn.textContent =
-          "Guardian Confirmed";
-      } catch (err) {
-        console.error(err);
-
-        discordVerifyMessage.textContent =
-          err?.message ||
-          "Discord Guardian verification failed.";
-
-        discordVerifyMessage.className =
-          "center small gatewayStatus bad";
-
-        discordVerifyBtn.textContent =
-          "Verify Discord Guardian Role";
-
-        discordVerifyBtn.disabled = false;
-      }
-    }
-
-    async function waitLine(
-      text,
-      delay = 900
-    ) {
-      verifyLine.textContent =
-        text;
-
-      await new Promise((resolve) => {
-        setTimeout(resolve, delay);
-      });
-    }
-
-    recordForm.addEventListener(
-      "submit",
-
-      async (event) => {
-        event.preventDefault();
-
-        if (
-          !isCoherent ||
-          cubeBalance !== 1n
-        ) {
-          alert(
-            "Guardian Record blocked. Wallet must be coherent."
-          );
-
-          recordForm.classList.add("hidden");
-          blockedBox.classList.remove("hidden");
-
-          return;
-        }
-
-        if (
-          !cubeVerified ||
-          !verifiedCubeId
-        ) {
-          alert(
-            "Verify your EnergonCube number first."
-          );
-
-          recordForm.classList.add("hidden");
-          accessBox.classList.add("hidden");
-          cubeVerifyBox.classList.remove("hidden");
-
-          return;
-        }
-
-        const recordText =
-          document
-            .getElementById("recordText")
-            .value
-            .trim();
-
-        const guardianName =
-          document
-            .getElementById("guardianName")
-            .value
-            .trim();
-
-        const publicPermission =
-          document
-            .getElementById("publicPermission")
-            .checked;
-
-        const bookPermission =
-          document
-            .getElementById("bookPermission")
-            .checked;
-
-        if (!recordText) {
-          alert(
-            "Write your Guardian Record first."
-          );
-
-          return;
-        }
-
-        recordForm.classList.add("hidden");
-        accessBox.classList.add("hidden");
-        cubeVerifyBox.classList.add("hidden");
-        verifyBox.classList.remove("hidden");
-
-        await waitLine(
-          "VERIFYING GUARDIAN..."
-        );
-
-        await waitLine(
-          "VERIFYING CUBE OWNERSHIP..."
-        );
-
-        await waitLine(
-          "VERIFYING COHERENCE..."
-        );
-
-        await waitLine(
-          "ARCHIVE UNLOCKED"
-        );
-
-        await waitLine(
-          "RECORDING OBSERVATION..."
-        );
-
-        try {
-          const provider =
-            new ethers.BrowserProvider(
-              window.ethereum
-            );
-
-          const signer =
-            await provider.getSigner();
-
-          const signerAddress =
-            await signer.getAddress();
-
-          if (
-            !sameAddr(
-              signerAddress,
-              connectedWallet
-            )
-          ) {
-            throw new Error(
-              "The active wallet changed. Reconnect and verify your EnergonCube again."
-            );
-          }
-
-          const verificationMessage =
-            buildRecordVerificationMessage({
-              wallet:
-                connectedWallet.toLowerCase(),
-
-              cubeId:
-                verifiedCubeId,
-
-              guardianName,
-              recordText,
-              publicPermission,
-              bookPermission
-            });
-
-          verifyLine.textContent =
-            "CONFIRM WALLET OWNERSHIP...";
-
-          const signature =
-            await signer.signMessage(
-              verificationMessage
-            );
-
-          verifyLine.textContent =
-            "VERIFYING SIGNATURE...";
-
-          const response =
-            await fetch(
-              CHRONICLE_API_URL,
-              {
-                method: "POST",
-
-                headers: {
-                  "content-type":
-                    "application/json"
-                },
-
-                body: JSON.stringify({
-                  wallet:
-                    connectedWallet,
-
-                  cubeId:
-                    verifiedCubeId,
-
-                  guardianName,
-                  recordText,
-                  publicPermission,
-                  bookPermission,
-                  verificationMessage,
-                  signature
-                })
-              }
-            );
-
-          const result =
-            await response.json();
-
-          if (
-            !response.ok ||
-            !result.ok
-          ) {
-            throw new Error(
-              result.error ||
-              "Guardian record could not be saved."
-            );
-          }
-
-          const savedRecord =
-            result.record;
-
-          if (!savedRecord) {
-            throw new Error(
-              "The saved Guardian Record was not returned."
-            );
-          }
-
-          if (
-            savedRecord.id === undefined ||
-            !savedRecord.created_at
-          ) {
-            throw new Error(
-              "The Guardian Record receipt is missing its entry number or timestamp."
-            );
-          }
-
-          const savedCubeId =
-            String(
-              savedRecord.cube_id ??
-              result.cubeId ??
-              verifiedCubeId
-            );
-
-          const savedGuardian =
-            String(
-              savedRecord.guardian_name ||
-              guardianName ||
-              "Anonymous Guardian"
-            );
-
-          const savedStatus =
-            formatStatus(
-              savedRecord.status
-            );
-
-          const entryNumber =
-            formatEntryNumber(
-              savedRecord.id
-            );
-
-          const recordedTime =
-            formatUtcTimestamp(
-              savedRecord.created_at
-            );
-
-          const cubeLabel =
-            await getCubeLabel(
-              savedCubeId
-            );
-
-          receiptEntry.textContent =
-            entryNumber;
-
-          receiptGuardian.textContent =
-            savedGuardian;
-
-          receiptCube.textContent =
-            "#" + savedCubeId;
-
-          receiptWallet.textContent =
-            "Verified";
-
-          receiptRecorded.textContent =
-            recordedTime;
-
-          receiptStatus.textContent =
-            savedStatus;
-
-          verifyBox.classList.add("hidden");
-          recordedWrap.classList.remove("hidden");
-
-          const shareText =
-            encodeURIComponent(
-              `Guardian Chronicle Entry ${entryNumber}\n` +
-              `Guardian: ${savedGuardian}\n` +
-              `EnergonCube: ${cubeLabel}\n` +
-              `Wallet: Verified\n` +
-              `Recorded: ${recordedTime}\n` +
-              `Status: ${savedStatus}\n\n` +
-              `Guardian Record received.\n\n` +
-              `One wallet. One cube. One Guardian.\n\n` +
-              `#Energon #Flare #EON`
-            );
-
-          document
-            .getElementById("xButton")
-            .href =
-            "https://twitter.com/intent/tweet?text=" +
-            shareText;
-
-          document
-            .getElementById("instagramButton")
-            .href =
-            "https://www.instagram.com/energongrid/";
-        } catch (err) {
-          console.error(err);
-
-          verifyBox.classList.add("hidden");
-          cubeVerifyBox.classList.remove("hidden");
-          accessBox.classList.remove("hidden");
-          recordForm.classList.remove("hidden");
-
-          alert(
-            err?.message ||
-            "Guardian record could not be saved."
-          );
-        }
-      }
-    );
-
-    connectBtn.addEventListener(
-      "click",
-      connectWallet
-    );
-
-    verifyCubeBtn.addEventListener(
-      "click",
-      verifyCubeNumber
-    );
-
-    leaveRecordBtn.addEventListener(
-      "click",
-      openGuardianRecord
-    );
-
-    discordVerifyBtn.addEventListener(
-      "click",
-      startDiscordVerification
-    );
-  </script>
-</body>
-
-</html>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="noindex,nofollow" name="robots"/><meta content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://mint.energon.app; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'" http-equiv="Content-Security-Policy"/><title>ENERGON — Guardian Gateway</title><meta content="Coherent Guardians may leave a record for the Guardian Chronicle." name="description"/><link href="https://guardian.energon.app/leave-record.html" rel="canonical"/><link href="/favicon.ico" rel="icon" sizes="any"/><link href="/favicon.svg" rel="icon" type="image/svg+xml"/><link href="/favicon-96x96.png" rel="icon" sizes="96x96" type="image/png"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><meta content="ENERGON — Leave a Record" property="og:title"/><meta content="Coherent Guardians may leave a record for the Guardian Chronicle." property="og:description"/><meta content="https://guardian.energon.app/leave-record.html" property="og:url"/><meta content="website" property="og:type"/><meta content="https://red-secret-dragonfly-529.mypinata.cloud/ipfs/bafybeiccfdp4aez6gqva5yx5cmixc7dugqxl6eee5nhb54sdhpnidpmt7u" property="og:image"/><meta content="summary" name="twitter:card"/><meta name="referrer" content="no-referrer"/><style>
+:root{color-scheme:dark;--bg:#050c16;--panel:#0d1d30;--text:#eaf2ff;--muted:#b8c9da;--cyan:#22bde9;--green:#40e9ae;--gold:#ffd166;--violet:#9563ef;--pink:#ff477d}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 60% 20%,#0d1c31 0%,var(--bg) 64%);color:var(--text);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}button,summary,a{touch-action:manipulation}button{font:inherit;color:inherit;cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px}[hidden]{display:none!important}.wrap{max-width:1600px;margin:auto;padding:0 34px}.top{background:#07101c;border-bottom:1px solid #234058}.nav{min-height:69px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:flex;align-items:center;gap:12px;flex:none}.brand img{width:43px;height:43px;object-fit:contain}.brand b{display:block;font-size:18px;letter-spacing:.16em}.brand small{display:block;font-size:9px;letter-spacing:.24em}.navlinks,.navend{display:flex;align-items:center;gap:18px;font-weight:650}.navlinks details{position:relative}.navlinks summary{cursor:pointer;white-space:nowrap}.drop{position:absolute;z-index:5;top:100%;left:0;min-width:190px;background:#0d1d30;border:1px solid #386180;border-radius:9px;padding:8px;box-shadow:0 12px 25px #0009}.drop a{display:block;padding:7px 10px;white-space:nowrap}.navend{gap:12px;white-space:nowrap}.locale{border:1px solid #355a75;border-radius:8px;padding:9px 13px;font-size:13px;color:var(--muted)}.btn,.returnButton{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 16px;border:1px solid #3f7191;border-radius:9px;background:#0e2136;font-weight:700;text-decoration:none!important}.primary{background:linear-gradient(#116698,#0a3059);border-color:#24c7ee;box-shadow:inset 0 0 10px #1cb7fa33,0 0 15px #039fe222}.review{font-size:12px;text-align:center;padding:4px 15px;border-bottom:1px solid #254158;color:var(--muted)}main{padding-top:12px!important}.hero{position:relative;min-height:245px;display:flex;align-items:center;isolation:isolate;overflow:hidden;padding:20px 24px 22px}.hero-art{position:absolute;right:0;top:0;width:54%;height:100%;object-fit:contain;object-position:right center;z-index:-1}.hero-copy{width:58%;border-left:3px solid var(--cyan);padding-left:20px;position:relative}.kicker,.section-head h2,.recordTitle,.lawTitle{letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:var(--cyan);font-size:13px;margin:0 0 5px}.hero h1{text-transform:uppercase;font-size:clamp(28px,3.5vw,50px);letter-spacing:.025em;line-height:1.12;margin:0 0 8px}.hero p{max-width:620px;font-size:17px;color:var(--muted);margin:0 0 15px}.hero-actions,.guardianActions{display:flex;gap:12px;flex-wrap:wrap}.hero-actions .btn{padding:10px 19px}.overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #406681;border-radius:12px;background:linear-gradient(115deg,#102239,#091827);padding:14px 0}.overview article{display:flex;align-items:center;gap:14px;padding:0 22px}.overview article+article{border-left:1px solid #31516b}.overview h3,.gateway h3{margin:0 0 3px;font-size:17px}.overview p,.gateway p{margin:0;color:var(--muted);font-size:14px}.glyph{width:43px;flex:none;font-size:35px;line-height:1;color:var(--cyan);text-align:center;text-shadow:0 0 16px currentColor}.overview article:nth-child(2) .glyph{color:var(--violet)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:17px 0 10px}.section-head h2{font-size:19px;color:var(--text);margin:0;line-height:1.2;border-left:4px solid var(--cyan);padding-left:10px}.section-head h2 span{color:var(--cyan);font-size:.8em}.section-head p{margin:5px 0 0 14px;color:var(--muted);font-size:14px}.states{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.state{--accent:#8caed2;position:relative;display:flex;align-items:center;text-align:left;min-height:135px;padding:9px 15px 9px 8px;border:1px solid var(--accent);border-radius:12px;gap:12px;background:linear-gradient(135deg,#14283b,#0a1726);transition:box-shadow .2s,transform .2s}.state[data-mode=coherent]{--accent:var(--green);background:linear-gradient(135deg,#0c332e,#091d25)}.state[data-mode=fractured]{--accent:var(--pink);background:linear-gradient(135deg,#35182d,#191525)}.state[aria-pressed=true]{box-shadow:inset 0 0 22px color-mix(in srgb,var(--accent) 20%,transparent),0 0 12px color-mix(in srgb,var(--accent) 35%,transparent);outline:1px solid var(--accent);outline-offset:-3px}.state:hover{transform:translateY(-2px)}.state img{width:43%;max-width:165px;height:110px;object-fit:contain}.state strong{display:block;font-size:29px;color:var(--accent);line-height:1}.state b{display:block;font-size:15px;color:var(--accent);letter-spacing:.10em;margin:6px 0}.state small{display:block;font-size:13px;color:var(--text)}.lawstrip{text-align:center;font-size:14px;letter-spacing:.17em;font-weight:800;margin:12px 0 5px}.lawstrip span{color:var(--green)}.state-status{text-align:center;margin:0 0 12px;color:var(--muted);font-size:13px;min-height:19px}.gateways{display:grid;grid-template-columns:1fr 1fr;gap:14px}.gateway{display:flex;align-items:center;gap:15px;padding:15px 20px;border:1px solid var(--gold);border-radius:12px;background:linear-gradient(110deg,#342d20,#101d2a);box-shadow:inset 0 0 15px #ffd16612}.gateway.discord{border-color:var(--violet);background:linear-gradient(110deg,#282142,#101b2a);box-shadow:inset 0 0 15px #9563ef18}.gateway .glyph{color:var(--gold)}.gateway.discord .glyph{color:var(--violet)}.gateway .arrow{margin-left:auto;color:var(--gold);font-size:25px}.gateway.discord .arrow{color:var(--violet)}.timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;position:relative;text-align:center;margin:13px 0 8px}.timeline:before{content:"";position:absolute;left:16%;right:16%;height:2px;top:24px;background:linear-gradient(90deg,var(--cyan),var(--green),var(--violet));box-shadow:0 0 10px var(--cyan)}.milestone{z-index:1;min-width:0}.milestone .node{width:48px;height:48px;border:1px solid var(--cyan);border-radius:50%;background:#0b1b2d;display:grid;place-items:center;margin:0 auto 5px;font-size:24px;color:var(--cyan);box-shadow:0 0 12px #22bde955}.milestone:nth-child(2) .node{border-color:var(--green);color:var(--green)}.milestone:nth-child(3) .node{border-color:var(--gold);color:var(--gold)}.milestone h3{font-size:16px;margin:0 0 2px}.milestone p{margin:3px 0;color:var(--muted);font-size:13px}.archive{margin:12px 0 18px;border:1px solid #325574;border-radius:12px;background:#0b1b2c;padding:10px 16px}.archive>summary{cursor:pointer;font-weight:700;color:var(--cyan);padding:5px 0}.archiveContent{max-width:950px;margin:12px auto 10px;font-size:16px}.archiveContent p{margin:12px 0}.recordBox,.law,.quote,.returnBlock{border:1px solid #31516c;border-radius:10px;padding:15px;margin:16px 0;background:#0d2033}.recordLine{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #243e54;padding:7px 0}.recordLine:last-child{border:0}.law{text-align:center;border-color:var(--green)}.lawTitle{color:var(--green)}.lawText{font-weight:800;letter-spacing:.08em}.quote{border-left:3px solid var(--gold);color:#f1dfb8}.foot,.returnCopy{color:var(--muted);font-size:14px}.returnCopy{margin-bottom:10px}.guardianRoleButton{border-color:var(--violet)}.mode-panel{padding:22px;border:1px solid #4c6b8a;border-radius:12px;text-align:center;background:#0b1727;margin:12px 0 22px}.mode-panel h3{margin:0 0 5px}.mode-panel p{margin:0;color:var(--muted)}body[data-mode=fractured] .mode-panel{border-color:var(--pink);background:repeating-linear-gradient(130deg,#211425,#211425 12px,#281829 13px,#211425 14px)}body[data-mode=silent] .mode-panel{background:#080e18}footer{border-top:1px solid #2b465c;margin-top:20px;color:var(--muted);font-size:13px}footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:15px;padding-bottom:18px}footer nav{display:flex;gap:14px;flex-wrap:wrap}
+@media(max-width:1200px){.nav{flex-wrap:wrap;gap:12px;padding-top:10px;padding-bottom:10px}.navlinks{gap:12px}.hero h1{text-transform:uppercase;font-size:clamp(27px,3.6vw,45px)}.hero-copy{width:61%}.hero-art{width:48%}.state{gap:6px;padding:8px}.state img{height:90px}.state b{font-size:13px}}@media(max-width:760px){.wrap{padding-left:16px;padding-right:16px}.nav{gap:12px}.brand img{width:36px;height:36px}.navlinks{order:3;width:100%;flex-wrap:wrap;font-size:13px;gap:10px 15px}.navend{margin-left:auto}.navend .btn{padding:8px;font-size:12px}.locale{padding:7px}.drop{left:0;min-width:155px}.navlinks details:last-child .drop{left:auto;right:0}.hero{padding:12px 0;display:flex;flex-direction:column-reverse;align-items:stretch;gap:0;min-height:0}.hero-art{position:static;width:100%;height:185px;object-position:center;max-width:600px;margin:auto}.hero-copy{width:100%;padding-left:12px}.hero h1{font-size:32px}.hero p{font-size:15px}.hero-actions .btn{flex:1 1 160px;font-size:13px}.overview,.states,.gateways{grid-template-columns:1fr}.overview{padding:0 14px}.overview article{padding:10px 2px}.overview article+article{border-left:0;border-top:1px solid #31516b}.state{min-height:105px;padding:7px 12px;gap:16px}.state img{width:112px;height:90px}.state b{font-size:15px}.state strong{font-size:26px}.section-head h2{font-size:17px}.section-head p{font-size:13px}.lawstrip{font-size:12px;letter-spacing:.08em}.timeline{grid-template-columns:1fr;text-align:left;gap:13px}.timeline:before{display:none}.milestone{display:grid;grid-template-columns:48px 1fr;gap:0 12px;align-items:center}.milestone .node{grid-row:span 2;margin:0}.milestone h3,.milestone p{grid-column:2}.gateway{padding:13px}.archiveContent{font-size:15px}.recordLine{flex-wrap:wrap}footer .wrap{flex-direction:column}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* G04B: gateway interaction parity */
+.gateway{--accent:var(--gold);transition:box-shadow .2s,transform .2s;text-decoration:none}
+.gateway.discord{--accent:var(--violet)}
+.gateway:hover,.gateway:focus-visible{outline:1px solid var(--accent);outline-offset:-3px;box-shadow:inset 0 0 22px color-mix(in srgb,var(--accent) 20%,transparent),0 0 12px color-mix(in srgb,var(--accent) 35%,transparent);text-decoration:none}
+.gateway:hover{transform:translateY(-2px)}
+.gateway:hover *,.gateway:focus-visible *{text-decoration:none}
+.archiveContent .guardianActions{display:none}
+#full-chronicle,#state-heading{scroll-margin-top:18px}
+@media(prefers-reduced-motion:reduce){.gateway:hover{transform:none}}
+/* G04C: state cards match gateway hover / focus glow */
+.state:hover,.state:focus-visible{outline:1px solid var(--accent);outline-offset:-3px;box-shadow:inset 0 0 22px color-mix(in srgb,var(--accent) 20%,transparent),0 0 12px color-mix(in srgb,var(--accent) 35%,transparent);text-decoration:none}
+@media(prefers-reduced-motion:reduce){.state:hover{transform:none}}
+
+/* G05B — isolated gateway styles */
+.hero .lawstrip{text-align:left;margin:8px 0 0}.hero{min-height:225px}.hero p{margin:0 0 8px}.hero-art{width:51%}.journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #406681;border-radius:12px;background:linear-gradient(110deg,#102239,#091827);margin-bottom:18px;overflow:hidden}.journey article{padding:13px;display:flex;gap:12px;align-items:start;min-width:0}.journey article+article{border-left:1px solid #31516b}.journey b{display:block}.journey small{color:var(--muted);display:block}.journey .num{color:var(--cyan);border:1px solid var(--cyan);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;flex:none;font-weight:800}.journey article[data-active=true]{background:#0c3548}.journey article[data-complete=true] .num{color:var(--green);border-color:var(--green)}.workspace{display:grid;grid-template-columns:1.12fr 1fr;gap:16px}.panel{min-width:0;border:1px solid #406681;border-radius:12px;background:linear-gradient(135deg,#102239,#091827);padding:16px}.panel h2{font-size:17px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 14px;border-left:3px solid var(--cyan);padding-left:10px}.panel h3{margin:0 0 6px}.panel p{margin:6px 0;color:var(--muted)}.connect-line{border:1px solid #31516b;border-radius:10px;padding:16px;display:flex;align-items:center;gap:15px;justify-content:space-between;background:#102338}.connect-line .btn{flex:none}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.stats>div{border:1px solid #31516b;border-radius:8px;padding:10px;overflow-wrap:anywhere}.stats small{display:block;color:var(--muted)}.stats strong{display:block}.refcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.refcards .state{display:flex;flex-direction:column;text-align:center;padding:10px 5px;min-height:0;gap:5px;transform:none;cursor:default}.refcards .state img{width:100%;height:100px;max-width:130px}.refcards .state small{font-size:12px}.refcards .state b{font-size:13px}.refcards .state[data-current=true]{outline:1px solid var(--accent);outline-offset:-3px;box-shadow:inset 0 0 22px color-mix(in srgb,var(--accent) 20%,transparent),0 0 12px color-mix(in srgb,var(--accent) 35%,transparent)}.gateways{margin:18px 0}.gateway{width:100%;text-align:left;color:var(--text)}.gateway:disabled{opacity:.62;cursor:not-allowed;transform:none;box-shadow:none;outline:none}.gateway:disabled:hover{transform:none;box-shadow:none;outline:none}.gateway:not(:disabled):hover{transform:translateY(-2px)}.safety{border-color:#b9436c;margin:14px 0;background:linear-gradient(115deg,#291929,#121c2a)}.safety h2{border-color:var(--pink);color:#ffb4ca}.demo{margin:12px 0 0;padding:10px;border:1px dashed #52718a;border-radius:8px;font-size:13px}.demo label{display:inline-block;margin-right:8px}.demo select{max-width:100%}.mockbox{margin-top:14px}.mockbox label,.record label{display:block;font-weight:650;margin:10px 0 5px}input,textarea,select{font:inherit;color:var(--text);background:#091522;border:1px solid #426785;border-radius:7px;padding:9px}input:not([type=checkbox]),textarea{width:100%;max-width:100%}textarea{min-height:120px;resize:vertical}input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--cyan)}.checkrow{display:flex!important;gap:9px;align-items:start;font-weight:400!important}.checkrow input{flex:none;margin-top:4px;accent-color:var(--cyan)}.record{margin:14px 0}.record .btn{margin-top:10px}.notice{padding:10px;border:1px solid #406681;border-radius:8px;color:var(--muted);margin-top:10px;overflow-wrap:anywhere}.notice.good{border-color:var(--green);color:var(--green)}.notice.bad{border-color:var(--pink);color:#ffafc7}.muted{color:var(--muted)}.receipt dl{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin:0}.receipt dd{margin:0;overflow-wrap:anywhere}.bottomlinks{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.statusline{font-size:13px;color:var(--muted);margin-top:8px}.btn:disabled{opacity:.55;cursor:not-allowed}.demo-tag{font-size:12px;color:var(--gold);letter-spacing:.08em;font-weight:750}
+@media(max-width:1050px){.workspace{grid-template-columns:1fr}.journey{grid-template-columns:repeat(2,minmax(0,1fr))}.journey article:nth-child(3){border-left:0}.journey article:nth-child(n+3){border-top:1px solid #31516b}}@media(max-width:760px){.hero .lawstrip{font-size:12px;letter-spacing:.08em}.hero-art{width:100%;height:185px}.journey article{padding:10px;gap:7px}.journey small{font-size:12px}.journey b{font-size:13px}.journey .num{width:25px;height:25px}.connect-line{flex-wrap:wrap;padding:12px}.stats{grid-template-columns:1fr}.panel{padding:12px}.refcards{gap:6px}.refcards .state img{height:74px}.refcards .state b{font-size:10px;letter-spacing:0}.refcards .state small{font-size:11px}.refcards .state strong{font-size:23px}.gateway{padding:12px;gap:9px}.gateway .glyph{width:32px}.receipt dl{grid-template-columns:1fr 1fr}}@media(prefers-reduced-motion:reduce){.gateway:hover{transform:none}}
+
+/* G05B.1 — layout only; safety stays adjacent to reference cards */
+.workspace{align-items:start}
+.workspace .safety{margin:14px 0 0;padding:14px}
+.workspace .safety h2{margin-bottom:10px}
+.workspace .safety p:last-child{margin-bottom:0}
+.gateways{margin:14px 0}
+@media(max-width:760px){.workspace .safety{padding:12px}}
+
+/* G05C.3 recognition — visual layer only; existing state logic is authoritative. */
+.states[data-recognition],.refcards[data-recognition]{margin-top:15px}
+.state[data-recognized=true],.refcards .state[data-recognized=true]{z-index:1;outline:2px solid var(--accent);outline-offset:-2px;border-color:var(--accent);box-shadow:inset 0 0 26px color-mix(in srgb,var(--accent) 27%,transparent),0 0 6px var(--accent),0 0 20px color-mix(in srgb,var(--accent) 62%,transparent);animation:guardian-recognize .85s ease-out both}
+.state[data-recognized=true] img{filter:brightness(1.32) saturate(1.12) drop-shadow(0 0 8px color-mix(in srgb,var(--accent) 48%,transparent))}
+.state[data-recognized=false] img{filter:brightness(.76) saturate(.8)}
+.state[data-recognized=false]:hover img,.state[data-recognized=false]:focus-visible img{filter:none}
+.state img{transition:filter .2s ease}
+.state .recognition-tag{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);white-space:nowrap;border:1px solid var(--accent);border-radius:999px;padding:2px 10px;font-size:10px;line-height:1.4;font-weight:800;letter-spacing:.07em;background:#081520;color:var(--accent);box-shadow:0 0 8px color-mix(in srgb,var(--accent) 55%,transparent);pointer-events:none}
+.recognition-status{--recognition-color:#8caed2;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 7px;text-align:center;margin:16px auto 8px;padding:8px 12px;border:1px solid var(--recognition-color);border-radius:12px;background:color-mix(in srgb,var(--recognition-color) 9%,#08111e);box-shadow:0 0 12px color-mix(in srgb,var(--recognition-color) 30%,transparent);font-size:13px;color:var(--text);overflow-wrap:anywhere;max-width:100%}
+.recognition-status[data-mode=coherent]{--recognition-color:var(--green)}
+.recognition-status[data-mode=fractured]{--recognition-color:var(--pink)}
+.recognition-status strong{color:var(--recognition-color);font-weight:800;letter-spacing:.05em}
+.recognition-status .recognition-copy{color:var(--muted)}
+@keyframes guardian-recognize{0%{box-shadow:inset 0 0 10px color-mix(in srgb,var(--accent) 12%,transparent),0 0 4px color-mix(in srgb,var(--accent) 30%,transparent)}45%{box-shadow:inset 0 0 32px color-mix(in srgb,var(--accent) 40%,transparent),0 0 10px var(--accent),0 0 28px color-mix(in srgb,var(--accent) 65%,transparent)}100%{box-shadow:inset 0 0 26px color-mix(in srgb,var(--accent) 27%,transparent),0 0 6px var(--accent),0 0 20px color-mix(in srgb,var(--accent) 62%,transparent)}}
+@media(max-width:760px){.states[data-recognition]{row-gap:18px}.state .recognition-tag{padding:2px 6px;letter-spacing:.02em;font-size:9px}.recognition-status{font-size:12px;margin-top:13px;padding:7px 8px}}
+@media(prefers-reduced-motion:reduce){.state[data-recognized=true],.refcards .state[data-recognized=true]{animation:none}.state img{transition:none}}
+
+/* G05C.4: reserve the recognition glow for completed ownership verification. */
+.refcards .state[data-current=true]:not([data-recognized=true]){outline:none;box-shadow:none}
+.recognition-status[data-phase]{box-shadow:none;--recognition-color:#8caed2;background:#0d1b2a}
+.recognition-status[data-phase=denied]{--recognition-color:#ff819f}
+.recognition-status[hidden]{display:none}
+
+/* G05C.5 — neutral until explicit verification outcome; reference labels stay readable. */
+.refcards .state:not([data-recognized=true]){filter:grayscale(1);background:#121c28;border-color:#526174;outline:none;box-shadow:none;animation:none}
+.refcards .state:not([data-recognized=true]) img,.refcards .state:not([data-recognized=true]):hover img{filter:grayscale(1) brightness(.52) saturate(0)}
+.refcards .state:not([data-recognized=true]) strong,.refcards .state:not([data-recognized=true]) b{color:#a5b2c2}
+.refcards .state:not([data-recognized=true]) small{color:#b7c3d0}
+.refcards .state[data-recognized=true]{filter:none}
+.refcards .state[data-recognized=true] .recognition-tag{color:var(--accent)}
+/* G05D — local mock record panel only */
+.g05d-record{border-color:#9d8046}.g05d-record h2{border-left-color:#ffd166;color:#ffd166}.g05d-record fieldset{border:0;padding:0;margin:0;min-width:0}.g05d-record code{overflow-wrap:anywhere;white-space:normal}.g05d-record textarea,.g05d-record input:not([type=checkbox]),.g05d-record select{max-width:100%;box-sizing:border-box}.g05d-record .notice{margin:10px 0}.g05d-record .checkrow{align-items:start}.g05d-record .checkrow input{flex:none}.g05d-actions{display:flex;flex-wrap:wrap;gap:8px}.g05d-record dl{margin-top:14px}.g05d-record dt{color:var(--muted)}.g05d-record [disabled]{cursor:not-allowed}.g05d-record[hidden]{display:none!important}
+/* G05E.4D — isolated Discord mock panel */
+.g05e-discord{border-color:#9563ef}.g05e-discord h2{border-left-color:#9563ef;color:#b99aff}.g05e-discord[hidden],.g05e-discord [hidden]{display:none!important}.g05e-discord .notice{margin:10px 0}.g05e-discord select{width:100%;max-width:100%;box-sizing:border-box}.g05e-discord pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:13px;color:#d7c8fa;margin:8px 0}.discord-steps{display:grid;gap:7px;padding-left:24px;color:#a5b2c2}.discord-steps li[data-done=true]{color:#40e9ae}.discord-steps li[data-active=true]{color:#c6aaff;font-weight:700}.g05e-actions{display:flex;gap:8px;flex-wrap:wrap}.g05e-discord .primary{background:#9563ef;color:#080e1b;border-color:#b99aff}.gateways .discord:not(:disabled){border-color:#9563ef;box-shadow:0 0 15px #9563ef55,inset 0 0 12px #9563ef24}.gateways .discord:not(:disabled):hover{box-shadow:0 0 24px #9563efaa,inset 0 0 14px #9563ef33}.g05e-discord #discord-result{border-color:#40e9ae;color:#40e9ae}
+</style></head><body><header class="top"><nav aria-label="Main navigation" class="nav wrap"><a class="brand" href="https://energon.app/"><img alt="" src="/assets/home-v2/official-logo.png"/><span><b>ENERGON</b><small>DETERMINISTIC PROTOCOL</small></span></a><div class="navlinks"><a href="https://energon.app/">Home</a><details><summary>Protocol</summary><div class="drop"><a href="https://energon.app/#protocol">Protocol overview</a><a href="https://why.energon.app/why-1-cube.html">Why One Cube</a><a href="https://flare-explorer.flare.network/address/0x9458Cbb2e7DafFE6b3cf4d6F2AC75f2d2e0F7d79">EON Explorer</a><a href="https://flare-explorer.flare.network/token/0x30e1076bDf2B123B54486C2721125388af2d2061">Cube Explorer</a></div></details><details><summary>Ecosystem</summary><div class="drop"><a href="https://mint.energon.app/mint">Energon Cube</a><a href="https://mint.energon.app/evault">EMP / EVault</a><a href="https://github.com/EnergonGrid/Energon-Project-Adapter">Energon Network</a><a href="https://earth.energon.app">E.A.R.T.H.</a><a href="https://dashboard.energon.app/dashboard">Main dashboard</a><a href="https://observer.energon.app/observer">Observer</a></div></details><details><summary>Resources</summary><div class="drop"><a href="https://wallet.energon.app/wallet-setup.html">Wallet Setup</a><a href="https://docs.energon.app/docs/energon-whitepaper.pdf">Whitepaper</a><a href="https://docs.energon.app/docs/energon-emp.pdf">EMP reference</a><a href="https://energon.app/#documentation">All documentation</a></div></details><details><summary>Community</summary><div class="drop"><a href="guardian.html">Guardian Chronicle</a><a href="https://x.com/EnergonProtocol">X - @EnergonProtocol</a><a href="https://discord.gg/9fP8sr55Zw">Discord - EnergonGrid</a></div></details></div><div class="navend"><span class="locale" title="English">◎ EN</span><a class="btn primary" href="https://energon.app/#ecosystem">Enter Energon →</a></div></nav></header>
+<div class="review">Guardian eligibility is verified at the observed block. Record submission and Discord role requests require explicit consent.</div>
+<main class="wrap"><section class="hero"><img alt="" class="hero-art" src="/assets/guardian-v2/gateway-hero.webp"/><div class="hero-copy"><div class="kicker">The Guardian Gateway</div><h1>Guardian Gateway</h1><p>Verify your EnergonCube, observe your Guardian state and access the Chronicle as a Guardian.</p><div class="lawstrip">ONE WALLET. ONE <span>CUBE.</span> ONE GUARDIAN.</div></div></section>
+<section aria-label="Verification journey" class="journey"><article data-step="1"><span class="num">1</span><div><b>Connect Wallet</b><small>Connect and confirm Flare Mainnet.</small></div></article><article data-step="2"><span class="num">2</span><div><b>Observe Guardian State</b><small>Read the connected wallet's EnergonCube balance.</small></div></article><article data-step="3"><span class="num">3</span><div><b>Verify EnergonCube</b><small>Confirm ownership of the entered Cube number.</small></div></article><article data-step="4"><span class="num">4</span><div><b>Confirm Guardian Eligibility</b><small>Confirm eligibility before requesting Guardian access.</small></div></article></section>
+<div class="workspace"><section class="panel"><h2>Wallet &amp; Guardian State</h2><div class="connect-line"><div><h3 id="wallet-title">No Wallet Connected</h3><p id="wallet-copy">Connect your wallet to read its public Guardian state.</p></div><button class="btn primary" id="connect" type="button">Connect Wallet</button></div><div class="stats"><div><small>Network (required)</small><strong>Flare Mainnet · 14</strong><small id="network">Not checked</small></div><div><small>Cube Balance</small><strong id="balance">—</strong></div><div><small>Guardian State</small><strong id="state">—</strong></div></div><div class="statusline">Wallet: <span id="wallet">—</span> · Cube: <span id="cube">—</span> · Access: <span id="access">Pending</span> · Observed block: <span id="block">—</span></div><div class="demo"><span class="demo-tag">READ-ONLY VERIFICATION</span><p>Select Flare Mainnet (Chain ID 14) in your wallet before connecting. No automatic network switch.</p><button class="btn" id="reset" type="button">Clear local verification</button><p>Clearing this page does not revoke wallet site permissions. Verification is a snapshot, not continuous monitoring.</p></div><div class="mockbox" hidden="" id="verify"><label for="cube-number">EnergonCube Number</label><input id="cube-number" inputmode="numeric" maxlength="7" placeholder="Enter your Cube number"/><p>Enter the Cube number to check (1–1,000,000). Wallets with zero or multiple Cubes will be denied.</p><button class="btn primary" id="verify-btn" type="button">Verify Cube</button></div><div class="notice" id="status" role="status">Wallet connection pending.</div></section>
+<section class="panel"><h2>Guardian States <span style="color:var(--cyan)">(Reference)</span></h2><div class="refcards"><article class="state" data-mode="silent"><img alt="" src="/assets/guardian-v2/silent.webp"/><strong>0</strong><b>SILENT</b><small>No Cube<br/>Access denied</small></article><article class="state" data-mode="coherent"><img alt="" src="/assets/guardian-v2/coherent.webp"/><strong>1</strong><b>COHERENT</b><small>Exactly one Cube<br/>Eligible for verification</small></article><article class="state" data-mode="fractured"><img alt="" src="/assets/guardian-v2/fractured.webp"/><strong>2+</strong><b>FRACTURED</b><small>Multiple Cubes<br/>Access denied</small></article></div><div aria-atomic="true" aria-live="polite" class="recognition-status" hidden="" id="guardian-recognition" role="status"><span class="recognition-prefix"></span><strong></strong><span class="recognition-copy"></span></div><p>Reference only. A visual state card never establishes ownership or access.</p><section class="panel safety"><h2>Guardian Safety</h2><p>This page will never ask you to approve assets, enter a seed phrase, reveal a private key, transfer a cube, or send FLR.</p><p>Guardian Record submission and Discord verification may request a free wallet signature to prove control of your wallet. A message signature is not a blockchain transaction and costs no gas. A protected preview never requests a signature or submits a record.</p></section></section></div>
+<button class="btn" id="discord-previous" hidden type="button">Check previous Guardian role request</button><div class="gateways"><button class="gateway" disabled="" id="record-btn" type="button"><span aria-hidden="true" class="glyph">✒</span><div><h3>Leave a Record</h3><p>Preserve a thought, observation, quote, lesson or moment in the Chronicle.</p><small id="record-lock">Locked · Verify wallet and Cube</small></div><span class="arrow">→</span></button><button class="gateway discord" disabled="" id="discord-btn" type="button"><span aria-hidden="true" class="glyph">◇</span><div><h3>Verify Guardian Role</h3><p>Verify your Discord identity and request the Guardian role after wallet and Cube verification.</p><small id="discord-lock">Locked · Verify wallet and Cube</small></div><span class="arrow">→</span></button></div>
+<section class="panel record g05d-record" hidden="" id="record"><h2>Leave a Guardian Record</h2><div class="notice">Your record and selected permissions are included in the signed message. Review the record and both permissions before signing. A signature does not transfer assets.</div><form autocomplete="off" id="record-form" novalidate=""><fieldset disabled="" id="record-fields"><label for="record-text">Guardian Record</label><p><strong>Record this moment in your own words.</strong> Leave a thought, observation, quote, lesson, acknowledgment, or brief account of your journey.</p><textarea id="record-text" maxlength="1000" minlength="3" placeholder="Write your Guardian observation…" required=""></textarea><small id="count">0 / 1000</small><p>Maximum 1,000 characters. Do not include seed phrases, private keys, addresses of others, or personal information you do not wish to preserve.</p><label for="alias">Guardian Name or Alias (optional)</label><input id="alias" maxlength="80" placeholder="Optional Guardian alias"/><label class="checkrow"><input id="public" type="checkbox"/>I allow this record to be reviewed for possible inclusion in the public Guardian Chronicle.</label><label class="checkrow"><input id="book" type="checkbox"/>I allow excerpts from this record to be considered for future Guardian Chronicle books.</label></fieldset><div class="g05d-actions"><button class="btn primary" disabled="" id="record-submit" type="submit">Sign and Submit Record</button><button class="btn" id="record-close" type="button">Close / discard draft</button></div><p aria-live="polite" class="notice" id="record-status" role="status">No submission started.</p></form></section>
+<section class="panel receipt record g05d-record" hidden="" id="receipt"><h2>Guardian Chronicle Receipt</h2><div class="notice good">Receipt confirmed by the Chronicle API.</div><dl><dt>Chronicle Entry</dt><dd id="receipt-entry">—</dd><dt>Guardian</dt><dd id="receipt-name">—</dd><dt>Cube</dt><dd id="receipt-cube">—</dd><dt>Wallet</dt><dd>Verified by the Chronicle API</dd><dt>Recorded (UTC)</dt><dd id="receipt-recorded">—</dd><dt>Public permission</dt><dd id="receipt-public">—</dd><dt>Book permission</dt><dd id="receipt-book">—</dd><dt>Status</dt><dd>Submitted</dd></dl><div class="g05d-actions"><button class="btn" id="record-again" type="button">Leave another record</button><a id="receipt-x" class="btn" hidden rel="noreferrer">Share on X</a><a id="receipt-ig" class="btn" hidden rel="noreferrer">Open Instagram</a></div><p>Sharing is optional. Only the receipt summary is shared, never the record text or wallet address.</p></section>
+<section aria-labelledby="discord-heading" class="panel record g05e-discord" hidden="" id="discord"><h2 id="discord-heading">Discord Guardian Access</h2><p>Sign a time-limited wallet challenge, authorize your Discord account, then return to this same browser. Reconnect and verify the same Cube after returning. Confirm the Discord account ID before requesting the role.</p><p>Discord account ID: <strong id="discord-identity">—</strong></p><div class="g05d-actions"><button id="discord-start" class="btn primary" type="button" disabled>Start verification</button><button id="discord-check" class="btn" type="button" disabled>Check Discord identity</button><button id="discord-confirm" class="btn primary" type="button" disabled>Confirm Guardian role</button><button id="discord-recover" class="btn" type="button" disabled>Check request receipt</button><button id="discord-cancel" class="btn" type="button" disabled>Cancel pending verification</button><button id="discord-reset" class="btn" type="button" disabled>Clear stale browser access</button></div><p aria-live="polite" role="status" class="notice" id="discord-status">Verification not started.</p><p>Use the original wallet browser. Do not close it while verification is pending. If authorization opens elsewhere, the original browser is still needed. A role reflects eligibility when assigned, not ongoing ownership.</p></section>
+<div class="bottomlinks"><a class="btn" href="guardian.html">← Guardian Chronicle</a><a class="btn" href="https://observer.energon.app">Enter Observer</a></div></main><footer><div class="wrap"><span>ENERGON · One wallet. One cube. One Guardian.</span><nav><a href="https://energon.app/">Home</a><a href="guardian.html">Guardian Chronicle</a><a href="https://why.energon.app/why-1-cube.html">Why One Cube</a></nav></div></footer>
+<script>(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const CONTRACT='0x30e1076bDf2B123B54486C2721125388af2d2061';
+const CHAIN=14n, ADDR=/^0x[0-9a-fA-F]{40}$/, WORD=/^0x[0-9a-fA-F]{64}$/, QUANTITY=/^0x(?:0|[1-9a-fA-F][0-9a-fA-F]*)$/;
+let epoch=0,provider=null,account=null,coherent=false,busy=false,listeners=[];
+const message=(s,c='')=>{$('status').textContent=s;$('status').className='notice '+c};
+function steps(n,done=false){for(const el of document.querySelectorAll('[data-step]')){const k=Number(el.dataset.step);el.dataset.active=String(k===n&&!done);el.dataset.complete=String(k<n||done)}}
+function lock(){ clearRecord(); clearDiscord(); document.querySelector('.refcards').removeAttribute('data-outcome'); $('record-btn').disabled=true;$('discord-btn').disabled=true;$('record-lock').textContent=$('discord-lock').textContent='Locked · Verify wallet and Cube';$('cube').textContent='—';$('access').textContent='Pending';$('block').textContent='—'; }
+function reset(reason='Wallet connection pending.',bad=false){epoch++;busy=false;account=null;coherent=false;lock();$('connect').disabled=false;$('connect').textContent='Connect Wallet';$('verify-btn').disabled=false;$('wallet-title').textContent='No Wallet Verified';$('wallet-copy').textContent='Connect your wallet to read its public Guardian state.';$('wallet').textContent=$('balance').textContent=$('state').textContent='—';$('wallet').removeAttribute('title');$('network').textContent='Not checked';$('verify').hidden=true;$('cube-number').value='';for(const el of document.querySelectorAll('.refcards .state'))el.dataset.current='false';steps(1);message(recordOutcomeUnknown ? reason+' Previous record submission may have reached the archive. Do not submit it again until its status is checked.' : reason,bad||recordOutcomeUnknown?'bad':'');}
+function unbind(){for(const [p,event,fn] of listeners){try{p.removeListener(event,fn)}catch{}}listeners=[];provider=null;}
+function bind(p){if(p===provider)return;unbind();if(typeof p.on!=='function'||typeof p.removeListener!=='function')throw Error('Wallet does not support account and network change notifications.');provider=p;for(const event of ['accountsChanged','chainChanged','disconnect']){const fn=()=>{if(provider===p)reset('Wallet or network changed. Reconnect to verify again.',true)};p.on(event,fn);listeners.push([p,event,fn]);}}
+function current(ticket,p){if(ticket!==epoch||provider!==p)throw Error('Stale wallet operation.');}
+// The only RPC methods in this checkpoint. No signing, sending, switching or API client.
+async function rpc(p,ticket,method,params){current(ticket,p);if(!['eth_requestAccounts','eth_accounts','eth_chainId','eth_blockNumber','eth_call'].includes(method))throw Error('Method not permitted.');let timer;try{const req=params===undefined?{method}:{method,params};const result=await Promise.race([p.request(req),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Wallet read timed out.')),30000)})]);current(ticket,p);return result;}finally{clearTimeout(timer)}}
+function quantity(x){if(typeof x!=='string'||!QUANTITY.test(x))throw Error('Invalid network or block response.');return BigInt(x)}
+function first(x){if(!Array.isArray(x)||typeof x[0]!=='string'||!ADDR.test(x[0])||/^0x0{40}$/i.test(x[0]))throw Error('No valid wallet account returned.');return x[0].toLowerCase()}
+async function snapshot(p,ticket){const a=first(await rpc(p,ticket,'eth_accounts'));const chain=quantity(await rpc(p,ticket,'eth_chainId'));if(chain!==CHAIN)throw Error('Wrong network. Select Flare Mainnet (Chain ID 14) in your wallet, then reconnect.');return a;}
+async function same(p,ticket,a){if(await snapshot(p,ticket)!==a)throw Error('Wallet account changed. Reconnect to verify again.');}
+async function block(p,ticket){const x=await rpc(p,ticket,'eth_blockNumber');quantity(x);return x;}
+async function word(p,ticket,selector,arg,at){const r=await rpc(p,ticket,'eth_call',[{to:CONTRACT,data:selector+arg},at]);if(typeof r!=='string'||!WORD.test(r))throw Error('Invalid contract read response.');return r;}
+async function balance(p,ticket,a,at){return BigInt(await word(p,ticket,'0x70a08231',a.slice(2).padStart(64,'0'),at));}
+async function owner(p,ticket,id,at){const x=await word(p,ticket,'0x6352211e',id.toString(16).padStart(64,'0'),at);if(!/^0x0{24}[0-9a-fA-F]{40}$/.test(x))throw Error('Invalid owner response.');return '0x'+x.slice(-40).toLowerCase();}
+function displayBalance(b,at){const s=b===0n?'silent':b===1n?'coherent':'fractured';$('balance').textContent=b.toString();$('state').textContent=s.toUpperCase();$('block').textContent=BigInt(at).toString();for(const el of document.querySelectorAll('.refcards .state'))el.dataset.current=String(el.dataset.mode===s);coherent=b===1n;}
+function denied(){ $('verify').hidden=false;$('access').textContent='Denied';steps(2);message('Exactly one EnergonCube is required. Access denied.','bad'); }
+async function connect(){if(busy)return;reset();const ticket=epoch;busy=true;$('connect').disabled=true;$('connect').textContent='Checking…';message('Waiting for wallet connection…');try{const p=window.ethereum;if(!p||typeof p.request!=='function')throw Error('No injected wallet detected. Open in MetaMask or a supported wallet browser.');if(Array.isArray(p.providers)&&p.providers.length>1)throw Error('Multiple wallet providers detected. Use a browser profile with one wallet provider enabled.');bind(p);const a=first(await rpc(p,ticket,'eth_requestAccounts'));await same(p,ticket,a);const at=await block(p,ticket);const b=await balance(p,ticket,a,at);await same(p,ticket,a);current(ticket,p);account=a;$('wallet').textContent=a.slice(0,6)+'…'+a.slice(-4);$('wallet').title=a;$('wallet-title').textContent='Wallet Connected';$('wallet-copy').textContent='Public contract reads only. No signature or transaction requested.';$('network').textContent='Flare confirmed · 14';displayBalance(b,at);$('verify').hidden=false;steps(3);if(!coherent){$('access').textContent='Denied';message('Balance observed. Enter a Cube number and select Verify Cube to confirm the access outcome. Exactly one EnergonCube is required.','bad');}else message('Coherent at the observed block. Enter your Cube number to verify ownership.');}catch(e){if(ticket===epoch)reset(e?.code===4001?'Wallet connection declined.':String(e?.message||'Wallet verification failed.'),true);}finally{if(ticket===epoch){busy=false;$('connect').disabled=false;$('connect').textContent=account?'Reconnect Wallet':'Connect Wallet';}}}
+async function verify(){if(busy||!account||!provider)return;lock();steps(3);const v=$('cube-number').value.trim();if(!/^\d{1,7}$/.test(v)||BigInt(v)<1n||BigInt(v)>1000000n){message('Enter a Cube number between 1 and 1,000,000.','bad');return;}const id=BigInt(v),p=provider,a=account,ticket=++epoch;busy=true;$('verify-btn').disabled=true;$('connect').disabled=true;message('Reading balance and ownership at the same Flare block…');try{await same(p,ticket,a);const at=await block(p,ticket);const b=await balance(p,ticket,a,at);await same(p,ticket,a);displayBalance(b,at);if(!coherent){denied();document.querySelector('.refcards').dataset.outcome=b===0n?'silent':'fractured';return;}const o=await owner(p,ticket,id,at);await same(p,ticket,a);current(ticket,p);if(o!==a){$('access').textContent='Denied';message('That EnergonCube does not belong to this wallet.','bad');return;}$('cube').textContent='#'+id.toString();$('access').textContent='Verified at observed block';$('record-lock').textContent=$('discord-lock').textContent='Ownership verified';steps(4,true);document.querySelector('.refcards').dataset.outcome='coherent';grantRecord(p,ticket,a,id);grantDiscord();message('Cube ownership and exactly-one balance verified at block '+BigInt(at).toString()+'. Guardian Record and Discord verification controls available.','good');}catch(e){if(ticket===epoch)reset('Verification stopped: '+String(e?.message||'Contract read failed.'),true);}finally{if(ticket===epoch){busy=false;$('verify-btn').disabled=false;$('connect').disabled=false;}}}
+
+// Phase B source integration. Preview is permanently write-locked until final reviewed release.
+const CHRONICLE_API_URL='https://guardian.energon.app/api/guardian-chronicle';
+const RELEASE_READY=false; // Review lock: change only in separately approved final release.
+const liveRecord=()=>RELEASE_READY && location.origin==='https://guardian.energon.app';
+let recordGrant=null,recordBusy=false,recordSerial=0,recordOutcomeUnknown=false;
+function buildRecordVerificationMessage({wallet,cubeId,guardianName,recordText,publicPermission,bookPermission}){
+ return 'Energon Guardian Chronicle Record\n'+JSON.stringify({wallet,cubeId,guardianName,recordText,publicPermission,bookPermission});
+}
+function recordStatus(text,kind=''){ $('record-status').textContent=text;$('record-status').className='notice '+kind; }
+function clearRecord(){
+ recordGrant=null;recordBusy=false;recordSerial++;
+ $('record').hidden=true;$('receipt').hidden=true;for(const id of ['receipt-x','receipt-ig']){$(id).hidden=true;$(id).removeAttribute('href');}$('record-form').reset();$('count').textContent='0 / 1000';
+ $('record-fields').disabled=true;$('record-submit').disabled=true;$('record-close').disabled=false;
+ for(const id of ['receipt-entry','receipt-name','receipt-cube','receipt-recorded','receipt-public','receipt-book'])$(id).textContent='—';
+ recordStatus('No submission started.');
+}
+function recordReady(g=recordGrant){return !!g&&g===recordGrant&&g.ticket===epoch&&g.p===provider&&g.a===account&&coherent&&!busy&&/^\d{1,7}$/.test($('cube-number').value.trim())&&BigInt($('cube-number').value.trim())===g.id;}
+function grantRecord(p,ticket,a,id){recordGrant=Object.freeze({p,ticket,a,id});$('record-btn').disabled=false;$('record-lock').textContent=liveRecord()?'Ownership verified · Record available':'Ownership verified · Review record form';}
+function openRecord(){if(!recordReady()||recordBusy)return;$('receipt').hidden=true;$('record').hidden=false;$('record-fields').disabled=false;$('record-submit').disabled=!liveRecord()||recordOutcomeUnknown;recordStatus(recordOutcomeUnknown?'A previous submission may have reached the archive. Do not repeat it until checked.':liveRecord()?'Review your record and permissions, then sign to submit.':'Local review: record signing and submission are disabled.');$('record').scrollIntoView({block:'start'});}
+async function fresh(g){await same(g.p,g.ticket,g.a);const at=await block(g.p,g.ticket);const b=await balance(g.p,g.ticket,g.a,at);await same(g.p,g.ticket,g.a);if(b!==1n)throw Error('Wallet no longer holds exactly one Cube.');const o=await owner(g.p,g.ticket,g.id,at);await same(g.p,g.ticket,g.a);if(o!==g.a)throw Error('Cube ownership changed.');}
+function validateReceipt(result,p){
+ const r=result?.record;
+ if(result?.ok!==true||!r||!/^[1-9]\d*$/.test(String(r.id))||typeof r.created_at!=='string'||!Number.isFinite(Date.parse(r.created_at))||r.wallet!==p.wallet||String(r.cube_id)!==p.cubeId||r.cube_balance!==1||r.guardian_name!==(p.guardianName||null)||r.record_text!==p.recordText||r.public_permission!==p.publicPermission||r.book_permission!==p.bookPermission||r.status!=='submitted'||String(result.cubeId)!==p.cubeId)throw Error('Unconfirmed receipt.');
+ return r;
+}
+async function signRecord(g,text){
+ if(!liveRecord())throw Error('Signing disabled.');
+ const hex='0x'+Array.from(new TextEncoder().encode(text),b=>b.toString(16).padStart(2,'0')).join('');
+ current(g.ticket,g.p);const sig=await g.p.request({method:'personal_sign',params:[hex,g.a]});current(g.ticket,g.p);
+ if(typeof sig!=='string'||!/^0x(?:[0-9a-fA-F]{128}|[0-9a-fA-F]{130})$/.test(sig))throw Error('Invalid signature.');return sig;
+}
+async function submitRecord(e){
+ e.preventDefault();const g=recordGrant;if(!liveRecord()||!recordReady(g)||recordBusy||discordBusy||recordOutcomeUnknown||$('record').hidden)return;
+ const recordText=$('record-text').value.trim(),guardianName=$('alias').value.trim(),publicPermission=$('public').checked,bookPermission=$('book').checked;
+ if(recordText.length<3||recordText.length>1000||guardianName.length>80){recordStatus('Record must contain 3–1,000 characters; alias maximum 80.','bad');return;}
+ const p={wallet:g.a,cubeId:g.id.toString(),guardianName,recordText,publicPermission,bookPermission};
+ const serial=++recordSerial;recordBusy=true;$('record-fields').disabled=true;$('record-submit').disabled=true;$('record-close').disabled=true;
+ const still=()=>recordReady(g)&&serial===recordSerial;
+ let sent=false,timer;
+ try{
+  recordStatus('Rechecking wallet eligibility…');await fresh(g);if(!still())return;
+  const verificationMessage=buildRecordVerificationMessage(p);
+  recordStatus('Confirm the record and permissions in your wallet. No transaction or gas is required.');
+  const signature=await signRecord(g,verificationMessage);if(!still())return;
+  await fresh(g);if(!still()||!liveRecord())return;
+  const ac=new AbortController();timer=setTimeout(()=>ac.abort(),25000);
+  // Once sent, never silently retry or claim a failed response proves no write occurred.
+  sent=true;recordOutcomeUnknown=true;recordStatus('Submitting your signed record…');
+  const response=await fetch(CHRONICLE_API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...p,verificationMessage,signature}),credentials:'omit',cache:'no-store',redirect:'error',signal:ac.signal});
+  if(!still())return;
+  if(response.status===409){recordStatus('This record may already exist. Do not resubmit it.','bad');return;}
+  if([400,403,405].includes(response.status)){recordOutcomeUnknown=false;recordStatus('The Chronicle API rejected this submission. Recheck the record and wallet eligibility.','bad');return;}
+  if(response.status!==200)throw Error('Unconfirmed response.');
+  const result=await response.json();if(!still())return;
+  const r=validateReceipt(result,p);recordOutcomeUnknown=false;
+  $('receipt-entry').textContent='#'+String(r.id).padStart(6,'0');$('receipt-name').textContent=r.guardian_name||'Anonymous Guardian';$('receipt-cube').textContent='#'+r.cube_id;$('receipt-recorded').textContent=new Date(r.created_at).toISOString().replace('T',' ').replace('Z',' UTC');$('receipt-public').textContent=r.public_permission?'Allowed':'Not allowed';$('receipt-book').textContent=r.book_permission?'Allowed':'Not allowed';
+  const shareText='Guardian Chronicle Entry '+$('receipt-entry').textContent+'\nGuardian: '+$('receipt-name').textContent+'\nEnergonCube: '+$('receipt-cube').textContent+'\nWallet: Verified\nRecorded: '+$('receipt-recorded').textContent+'\nStatus: Submitted\n\nGuardian Record received.\n\nOne wallet. One cube. One Guardian.\n\n#Energon #Flare #EON';$('receipt-x').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText);$('receipt-ig').href='https://www.instagram.com/energongrid/';$('receipt-x').hidden=false;$('receipt-ig').hidden=false;
+  $('record-form').reset();$('count').textContent='0 / 1000';$('record').hidden=true;$('receipt').hidden=false;$('receipt').scrollIntoView({block:'start'});
+ }catch(err){if(still())recordStatus(sent?'Submission outcome could not be confirmed. Do not repeat it until checked.':err?.code===4001?'Wallet signature declined. No request was sent.':'Record verification or signature failed before submission. Reconnect and verify again.','bad');}
+ finally{clearTimeout(timer);if(serial===recordSerial){recordBusy=false;$('record-fields').disabled=!recordReady(g);$('record-submit').disabled=!liveRecord()||!recordReady(g)||recordOutcomeUnknown;$('record-close').disabled=false;}}
+}
+$('record-btn').addEventListener('click',openRecord);
+$('record-text').addEventListener('input',()=>{$('count').textContent=$('record-text').value.length+' / 1000'});
+$('record-form').addEventListener('submit',submitRecord);
+$('record-close').addEventListener('click',()=>{if(recordBusy)return;recordSerial++;$('record-form').reset();$('count').textContent='0 / 1000';$('record').hidden=true;$('receipt').hidden=true;$('record-fields').disabled=true;$('record-submit').disabled=true;recordStatus('No submission started.');});
+$('record-again').addEventListener('click',openRecord);
+// Do not enable the legacy role endpoint or present a mock success.
+// Same-tab Discord flow: only temporary browser capabilities in sessionStorage; no signature, OAuth code or token is stored.
+const DISCORD_API='https://mint.energon.app/api/discord/';
+const FLOW_KEY='energon.guardian.discord.v3';
+const tok=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
+const snow=x=>typeof x==='string'&&/^[1-9][0-9]{16,19}$/.test(x)&&BigInt(x)<=18446744073709551615n;
+const liveDiscord=()=>liveRecord();
+let discordBusy=false,discordSerial=0,displayedIdentity=null;
+function flowRead(){try{const raw=sessionStorage.getItem(FLOW_KEY);if(raw===null)return null;const v=JSON.parse(raw);if(!v||!tok(v.csrf)||typeof v.wallet!=='string'||!/^0x[0-9a-f]{40}$/.test(v.wallet)||!Number.isSafeInteger(v.cube)||v.cube<1||v.cube>1000000||!(v.session===null||tok(v.session))||typeof v.used!=='boolean'||!(v.receipt===null||tok(v.receipt))||typeof v.done!=='boolean'||(v.used&&(!v.session||!v.receipt))||(!v.used&&v.receipt!==null))throw Error();return v;}catch{throw Error('Browser session is unavailable. Use the original wallet browser.');}}
+function flowWrite(v){sessionStorage.setItem(FLOW_KEY,JSON.stringify(v));if(sessionStorage.getItem(FLOW_KEY)!==JSON.stringify(v))throw Error('Session could not be retained.');$('discord-previous').hidden=!liveDiscord()||!v.used||!v.receipt;}
+function discordStatus(text,kind=''){$('discord-status').textContent=text;$('discord-status').className='notice '+kind;}
+function clearDiscord(){discordSerial++;displayedIdentity=null;$('discord').hidden=true;$('discord-btn').disabled=true;$('discord-lock').textContent='Locked · Verify wallet and Cube';for(const id of ['discord-start','discord-check','discord-confirm','discord-recover','discord-cancel','discord-reset'])$(id).disabled=true;$('discord-identity').textContent='—';}
+function grantDiscord(){$('discord-btn').disabled=false;$('discord-lock').textContent=liveDiscord()?'Ownership verified · Role verification available':'Ownership verified · Review verification panel';}
+function boundFlow(v,g){return v&&v.wallet===g.a&&v.cube===Number(g.id);}
+function renderDiscord(){
+ const g=recordGrant,eligible=recordReady(g)&&liveDiscord()&&!discordBusy;let v=null;try{v=flowRead();}catch{discordStatus('Session storage is unavailable. Continue only in the original wallet browser.','bad');}
+ const pending=v?.session&&!v.done;const match=boundFlow(v,g??{});
+ $('discord-start').disabled=!eligible||!!pending;
+ $('discord-check').disabled=!eligible||!pending||!match||v.used;
+ $('discord-confirm').disabled=!eligible||!pending||!match||v.used||!displayedIdentity;
+ $('discord-recover').disabled=!liveDiscord()||discordBusy||!v?.used||!v?.receipt;
+ $('discord-cancel').disabled=!eligible||!pending||!match||v.used;
+ $('discord-reset').disabled=!eligible||!!pending||!!v?.used&&!v.done;
+}
+function openDiscord(){let previous=false;try{const v=flowRead();previous=!!v?.used&&!!v?.receipt;}catch{}if((!recordReady()&&!previous)||discordBusy)return;$('discord').hidden=false;displayedIdentity=null;$('discord-identity').textContent='—';try{const v=flowRead();discordStatus(!liveDiscord()?'Review only. This preview cannot request a signature or contact Discord.':v?.used&&!v.done?'A previous role request may have been dispatched. Check its receipt; do not send another request.':v?.session&&!v.done?'Resume the existing verification in this browser. Check Discord identity before confirming.':'Start a wallet challenge to authorize your Discord identity.');}catch{discordStatus('Browser session unavailable.','bad');}renderDiscord();$('discord').scrollIntoView({block:'start'});}
+async function api(name,body,csrf,credential=true){
+ const headers={'Content-Type':'application/json'};if(csrf!==null)headers['X-Guardian-CSRF']=csrf;
+ const r=await fetch(DISCORD_API+name,{method:'POST',headers,body:JSON.stringify(body),credentials:credential?'include':'omit',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(60000)});
+ const data=await r.json();if(!r.ok||data?.ok!==true){const e=Error('Verification request denied or unavailable.');e.code=data?.code;throw e;}return data;
+}
+function guardianMessage(g,c){
+ if(!tok(c.challengeId)||!Number.isSafeInteger(c.expires))throw Error('Invalid challenge.');const issued=c.expires-300,now=Math.floor(Date.now()/1000);
+ if(issued>now+10||c.expires<=now||c.expires>now+310)throw Error('Expired challenge.');
+ return ['Energon Guardian Discord Verification V3','Domain: guardian.energon.app','Wallet: '+g.a,'Chain ID: 14','Contract: '+CONTRACT.toLowerCase(),'Cube: '+g.id.toString(),'Purpose: Verify eligibility and authorize a Discord Guardian role request','Nonce: '+c.challengeId,'Issued: '+issued,'Expires: '+c.expires,'Message only. No transaction, asset approval or transfer. Confirm Discord identity separately.'].join('\n');
+}
+function oauthUrl(r){
+ if(!tok(r.sessionId)||!tok(r.state)||!Number.isSafeInteger(r.expires)||typeof r.authorizationUrl!=='string')throw Error('Invalid authorization response.');
+ const u=new URL(r.authorizationUrl);const p=u.searchParams,fields=['client_id','response_type','redirect_uri','scope','state','code_challenge','code_challenge_method'];
+ if(u.origin!=='https://discord.com'||u.pathname!=='/oauth2/authorize'||u.username||u.password||u.hash||[...p.keys()].length!==fields.length||!fields.every(k=>p.getAll(k).length===1)||!snow(p.get('client_id'))||p.get('response_type')!=='code'||p.get('redirect_uri')!=='https://mint.energon.app/api/discord/callback'||p.get('scope')!=='identify'||p.get('state')!==r.state||p.get('code_challenge_method')!=='S256'||!/^[A-Za-z0-9_-]{43}$/.test(p.get('code_challenge')))throw Error('Invalid Discord authorization URL.');return u.href;
+}
+async function discordAction(action){
+ if(!liveDiscord()||discordBusy||recordBusy||$('discord').hidden)return;
+ const g=recordGrant,serial=discordSerial;const currentFlow=()=>serial===discordSerial&&recordReady(g);
+ if(action!=='recover'&&!currentFlow())return;
+ discordBusy=true;renderDiscord();
+ try{let v=flowRead();
+  if(action==='start'){
+   if(v?.session&&!v.done)throw Error();await fresh(g);if(!currentFlow())return;
+   // Probe storage before any wallet prompt. Only new browser capability or rotation of the old one.
+   sessionStorage.setItem(FLOW_KEY+'.probe','1');sessionStorage.removeItem(FLOW_KEY+'.probe');
+   const b=await api('session',{},v?.csrf??null);if(!tok(b.csrf))throw Error();
+   v={csrf:b.csrf,wallet:g.a,cube:Number(g.id),session:null,receipt:null,used:false,done:false};flowWrite(v);if(!currentFlow())return;
+   const c=await api('challenge',{wallet:g.a,cubeId:v.cube},v.csrf);if(!currentFlow()||c.message!==guardianMessage(g,c))throw Error();
+   discordStatus('Review and sign the Guardian eligibility challenge in your wallet. No transaction is requested.');
+   const sig=await signRecord(g,c.message);if(!currentFlow())return;
+   await fresh(g);if(!currentFlow())return;
+   const r=await api('begin-guardian',{challengeId:c.challengeId,message:c.message,signature:sig},v.csrf);if(!currentFlow())return;
+   const url=oauthUrl(r);v.session=r.sessionId;flowWrite(v);discordStatus('Continuing to Discord. Return to this same browser to confirm your identity.');location.assign(url);return;
+  }
+  if(action==='reset'){
+   if(v?.session&&!v.done||v?.used&&!v.done)throw Error();if(!window.confirm('Clear stale Guardian browser access? This cannot cancel a previously dispatched role request.'))return;
+   if(v?.csrf){try{await api('cancel',{},v.csrf);}catch{}}
+   await api('reset-browser',{},null);sessionStorage.removeItem(FLOW_KEY);discordStatus('Browser access cleared. Start verification again.');return;
+  }
+  if(!v?.session)throw Error();
+  if(action==='recover'){
+   if(!v.used||!tok(v.receipt))throw Error();const s=await api('recover-operation',{sessionId:v.session,receipt:v.receipt},null,false);showDiscordResult(v,s.status);return;
+  }
+  if(!boundFlow(v,g)||v.used||v.done)throw Error();
+  if(action==='cancel'){await api('cancel',{},v.csrf);v.done=true;flowWrite(v);if(currentFlow())discordStatus('Verification cancelled. No role request sent.');return;}
+  if(action==='check'){
+   const s=await api('status',{sessionId:v.session},v.csrf);if(!currentFlow())return;
+   if(s.status==='identity_ready'&&snow(s.identity)){displayedIdentity=s.identity;$('discord-identity').textContent=s.identity;discordStatus('Confirm this Discord account ID belongs to you. No role has been assigned.');}
+   else if(['cancelled','expired','failed','denied'].includes(s.status)){v.done=true;flowWrite(v);discordStatus('Verification ended without a confirmed role. You may start again.','bad');}
+   else discordStatus('Discord identity has not been confirmed. Return from the authorization page and check again.');return;
+  }
+  if(action==='confirm'){
+   const expected=displayedIdentity;if(!snow(expected))throw Error();const s=await api('status',{sessionId:v.session},v.csrf);if(!currentFlow()||s.status!=='identity_ready'||s.identity!==expected)throw Error();
+   if(!window.confirm('Request the Guardian role for Discord account ID '+expected+'?'))return;
+   await fresh(g);if(!currentFlow())return;
+   const p=await api('prepare-recovery',{sessionId:v.session},v.csrf);if(!currentFlow()||!tok(p.receipt))throw Error();
+   // Persist recovery capability and mark used before sending the only confirmation request. No automatic replay.
+   v.receipt=p.receipt;v.used=true;flowWrite(v);discordStatus('Guardian role request in progress. Do not submit again.');
+   const r=await api('confirm',{sessionId:v.session,identity:expected},v.csrf);if(currentFlow())showDiscordResult(v,r.status);return;
+  }
+ }catch(e){if(action==='recover'||currentFlow()){let v;try{v=flowRead();}catch{}discordStatus(v?.used&&!v.done?'Role outcome not confirmed. Use Check request receipt. Do not submit again.':e?.code==='BROWSER_DENIED'?'Browser access is stale. Clear stale access only if no request is pending.':e?.code==='RATE_LIMITED'?'Verification is rate-limited. Try checking again later.':e?.code===4001?'Wallet signature declined. No role request sent.':'Verification could not continue. No success has been confirmed.','bad');}}
+ finally{discordBusy=false;renderDiscord();}
+}
+function showDiscordResult(v,status){
+ if(['assigned','failed','denied','cancelled'].includes(status)){v.done=true;flowWrite(v);}
+ discordStatus(status==='assigned'?'Guardian role acknowledged by Discord. Eligibility was verified at the time of assignment.':status==='failed'||status==='denied'||status==='cancelled'?'Role request was not completed.': 'Role outcome is not confirmed. Check the receipt; do not submit a new request.',status==='assigned'?'good':'bad');
+}
+$('discord-btn').addEventListener('click',openDiscord);$('discord-previous').addEventListener('click',openDiscord);
+for(const k of ['start','check','confirm','recover','cancel','reset'])$('discord-'+k).addEventListener('click',()=>discordAction(k));
+$('connect').addEventListener('click',connect);$('reset').addEventListener('click',()=>{unbind();reset('Local verification cleared. Wallet permissions are unchanged.');});$('verify-btn').addEventListener('click',verify);$('cube-number').addEventListener('input',()=>{epoch++;busy=false;lock();$('verify-btn').disabled=false;$('connect').disabled=false;steps(3);message('Cube number changed. Verify ownership again.');});window.addEventListener('pagehide',()=>{unbind();reset();});window.addEventListener('pageshow',e=>{if(e.persisted)reset();});
+document.addEventListener('click',e=>{for(const d of document.querySelectorAll('.navlinks details[open]'))if(!d.contains(e.target))d.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const d of document.querySelectorAll('.navlinks details[open]')){d.open=false;d.querySelector('summary').focus()}});reset();try{const v=flowRead();$('discord-previous').hidden=!liveDiscord()||!v?.used||!v?.receipt;}catch{}if(location.hash==='#discord-return'){message('Returned from Discord. Reconnect the same wallet and verify the same Cube, then open Verify Guardian Role to check your Discord identity.');history.replaceState(null,'',location.pathname);}})();
+</script><script>
+(()=>{'use strict';
+// Presentation only. No provider, network, transaction, signature or submission access.
+const banner=document.getElementById('guardian-recognition');
+const grid=document.querySelector('.refcards')||document.querySelector('.states');
+const live=grid.classList.contains('refcards');
+const cards=[...grid.querySelectorAll('.state[data-mode]')];
+const modes=['silent','coherent','fractured'];
+const simulated={silent:'No Cube — access denied in simulation.',coherent:'Exactly one Cube is required. No wallet has been verified.',fractured:'Multiple Cubes — access denied in simulation.'};
+const observed={silent:'Zero Cubes at the observed block — access denied.',coherent:'Exactly one Cube at the observed block. Cube ownership verification is required for access.',fractured:'Multiple Cubes at the observed block — access denied.'};
+let active=null;
+for(const card of cards){const badge=document.createElement('span');badge.className='recognition-tag';badge.textContent=live?'VERIFIED':'SIMULATED';badge.hidden=true;badge.setAttribute('aria-hidden','true');card.append(badge);}
+function paint(mode){
+ if(!modes.includes(mode))mode=null;
+ if(mode===active)return;
+ active=mode;
+ if(mode)grid.dataset.recognition=mode;else delete grid.dataset.recognition;
+ for(const card of cards){const selected=mode===card.dataset.mode;if(mode)card.dataset.recognized=String(selected);else delete card.dataset.recognized;card.querySelector('.recognition-tag').hidden=!selected;}
+ if(!mode){banner.hidden=true;delete banner.dataset.mode;for(const child of banner.children)child.textContent='';return;}
+ banner.dataset.mode=mode;banner.querySelector('.recognition-prefix').textContent=live?'Detected Guardian state:':'Simulated Guardian state:';banner.querySelector('strong').textContent=mode.toUpperCase();banner.querySelector('.recognition-copy').textContent=(live?observed:simulated)[mode];banner.hidden=false;
+}
+if(live){
+ // G05C.5: the completed explicit verification attempt is the recognition authority.
+ const access=document.getElementById('access'),cube=document.getElementById('cube'),block=document.getElementById('block'),balance=document.getElementById('balance'),state=document.getElementById('state');
+ const sync=()=>{
+  const mode=grid.dataset.outcome;
+  const number=cube.textContent.trim(),at=block.textContent.trim(),b=balance.textContent.trim(),a=access.textContent.trim();
+  const observed=/^[0-9]+$/.test(at)&&/^[0-9]+$/.test(b);
+  const coherent=observed&&mode==='coherent'&&state.textContent.trim()==='COHERENT'&&b==='1'&&a==='Verified at observed block'&&/^#[1-9][0-9]{0,6}$/.test(number)&&Number(number.slice(1))<=1000000;
+  const denied=observed&&a==='Denied'&&((mode==='silent'&&b==='0'&&state.textContent.trim()==='SILENT')||(mode==='fractured'&&BigInt(b)>=2n&&state.textContent.trim()==='FRACTURED'));
+  if(coherent||denied){
+   paint(mode);delete banner.dataset.phase;
+   const tag=cards.find(card=>card.dataset.mode===mode).querySelector('.recognition-tag');tag.textContent=coherent?'VERIFIED':'DETECTED';
+   banner.querySelector('.recognition-prefix').textContent=coherent?'Verified Guardian state:':'Detected Guardian state:';
+   banner.querySelector('.recognition-copy').textContent=coherent?'Cube '+number+' ownership and exactly-one balance verified at block '+at+'. Record form available. Secure Discord integration is pending.':(mode==='silent'?'No EnergonCube at the observed block.':'Multiple EnergonCubes at the observed block.')+' Exactly one Cube is required. Access denied.';
+   return;
+  }
+  paint(null);delete banner.dataset.mode;banner.dataset.phase='pending';
+  banner.querySelector('.recognition-prefix').textContent='Guardian recognition pending';
+  banner.querySelector('strong').textContent='';
+  banner.querySelector('.recognition-copy').textContent=a==='Denied'&&b==='1'?'Cube ownership not verified. Check the Cube number and try again.':'Connect a wallet on Flare and select Verify Cube to reveal the result.';
+  banner.hidden=false;
+ };
+ const observer=new MutationObserver(sync);
+ observer.observe(grid,{attributes:true,attributeFilter:['data-outcome']});
+ for(const el of [access,cube,block,balance,state])observer.observe(el,{childList:true,characterData:true,subtree:true});
+ sync();
+}else{
+ // The Chronicle remains public and simulation-only. No new effect until an explicit selection.
+ for(const card of cards)card.addEventListener('click',()=>{const selected=cards.filter(c=>c.getAttribute('aria-pressed')==='true');paint(selected.length===1?selected[0].dataset.mode:null);});
+}
+})();
+</script></body></html>
