@@ -101,7 +101,7 @@ async function verify(){if(busy||!account||!provider)return;lock();steps(3);cons
 
 // Phase B source integration. Preview is permanently write-locked until final reviewed release.
 const CHRONICLE_API_URL='https://guardian.energon.app/api/guardian-chronicle';
-const RELEASE_READY=false; // Review lock: change only in separately approved final release.
+const RELEASE_READY=true; // Approved production release; exact-origin lock retained.
 const liveRecord=()=>RELEASE_READY && location.origin==='https://guardian.energon.app';
 let recordGrant=null,recordBusy=false,recordSerial=0,recordOutcomeUnknown=false;
 function buildRecordVerificationMessage({wallet,cubeId,guardianName,recordText,publicPermission,bookPermission}){
@@ -295,7 +295,7 @@ if(live){
    paint(mode);delete banner.dataset.phase;
    const tag=cards.find(card=>card.dataset.mode===mode).querySelector('.recognition-tag');tag.textContent=coherent?'VERIFIED':'DETECTED';
    banner.querySelector('.recognition-prefix').textContent=coherent?'Verified Guardian state:':'Detected Guardian state:';
-   banner.querySelector('.recognition-copy').textContent=coherent?'Cube '+number+' ownership and exactly-one balance verified at block '+at+'. Record form available. Secure Discord integration is pending.':(mode==='silent'?'No EnergonCube at the observed block.':'Multiple EnergonCubes at the observed block.')+' Exactly one Cube is required. Access denied.';
+   banner.querySelector('.recognition-copy').textContent=coherent?'Cube '+number+' ownership and exactly-one balance verified at block '+at+'. Record and Discord verification options available.':(mode==='silent'?'No EnergonCube at the observed block.':'Multiple EnergonCubes at the observed block.')+' Exactly one Cube is required. Access denied.';
    return;
   }
   paint(null);delete banner.dataset.mode;banner.dataset.phase='pending';
